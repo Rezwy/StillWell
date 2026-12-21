@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Next.js
+frontend/.next/
+frontend/out/
+frontend/build/
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Foundry / Contracts
+contracts/cache/
+contracts/out/
+contracts/broadcast/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
