@@ -33,19 +33,26 @@ select.select-clean::-ms-expand {
   display: none;
 }
 
-/* Subtle animated beam flowing along SVG connector paths (Magic UI inspired) */
-@keyframes stillwell-beam {
+/* Subtle dot-grid architectural surface for flow canvases (Linear / Stripe inspired) */
+.bg-dot-subtle {
+  background-color: #faf9f7;
+  background-image: radial-gradient(#d6d3d1 0.8px, transparent 0.8px);
+  background-size: 16px 16px;
+}
+
+/* Smooth animated energy pulse along SVG flow beams (Magic UI inspired) */
+@keyframes stillwell-beam-pulse {
   0% {
-    stroke-dashoffset: 36;
+    stroke-dashoffset: 64;
   }
   100% {
     stroke-dashoffset: 0;
   }
 }
 
-.animate-beam {
-  stroke-dasharray: 8 10;
-  animation: stillwell-beam 1.6s linear infinite;
+.animate-beam-pulse {
+  stroke-dasharray: 14 50;
+  animation: stillwell-beam-pulse 2.2s linear infinite;
 }
 
 /* Subtle text shimmer for active ZK/ASP stages (Motion Primitives inspired) */

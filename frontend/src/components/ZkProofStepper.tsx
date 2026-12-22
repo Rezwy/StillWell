@@ -69,15 +69,27 @@ export function ZkProofStepper({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-lg border p-3.5 ${
+      className={`relative overflow-hidden rounded-xl bg-white p-4 shadow-[0_1px_3px_rgba(28,25,23,0.04)] ring-1 ${
         progress.stage === "error"
-          ? "border-red-200 bg-red-50/60"
+          ? "ring-red-500/25"
           : progress.stage === "confirmed"
-            ? "border-teal-200 bg-teal-50/60"
-            : "border-stone-200 bg-[#f7f6f4]"
+            ? "ring-teal-600/25"
+            : "ring-stone-950/[0.08]"
       }`}
     >
       <BorderBeam active={isWorking} />
+      {progress.stage === "error" && (
+        <span
+          aria-hidden="true"
+          className="absolute inset-y-3 left-0 w-[3px] rounded-r-full bg-red-600"
+        />
+      )}
+      {progress.stage === "confirmed" && (
+        <span
+          aria-hidden="true"
+          className="absolute inset-y-3 left-0 w-[3px] rounded-r-full bg-teal-600"
+        />
+      )}
 
       <div className="relative z-10">
         <div className="flex items-center justify-between gap-2">

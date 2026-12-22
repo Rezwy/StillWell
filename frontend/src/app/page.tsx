@@ -2,14 +2,13 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Droplets, ArrowUpRight, Plus } from "lucide-react";
+import { Droplets, ArrowUpRight, Plus, ShieldCheck } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { HeroWater3D } from "@/components/HeroWater3D";
 import { PrivacyComparison } from "@/components/PrivacyComparison";
 import { HeroAnnouncementPill } from "@/components/ui/HeroAnnouncementPill";
 import { SlidingTabs } from "@/components/ui/SlidingTabs";
-import { StatusBadge } from "@/components/ui/StatusBadge";
 import { useCampaigns } from "@/hooks/useCampaigns";
 import type { CampaignCategory } from "@/lib/campaigns";
 import { formatUsd } from "@/lib/tokens";
@@ -129,13 +128,14 @@ export default function HomePage() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <StatusBadge tone="neutral">
+                      <span className="text-xs font-medium text-stone-500">
                         {campaign.category}
-                      </StatusBadge>
+                      </span>
                       {campaign.aspVerified && (
-                        <StatusBadge tone="verified" dot>
+                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-teal-800">
+                          <ShieldCheck className="h-3.5 w-3.5 text-teal-600" />
                           ASP clean-funds
-                        </StatusBadge>
+                        </span>
                       )}
                     </div>
 
@@ -159,8 +159,8 @@ export default function HomePage() {
                           </span>
                         )}
                       </div>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-teal-50/70 px-2 py-0.5 font-mono text-[11px] font-medium text-teal-800 ring-1 ring-inset ring-teal-600/15 tabular-nums">
-                        <Droplets className="h-3 w-3" />
+                      <span className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-teal-800 tabular-nums">
+                        <Droplets className="h-3 w-3 text-teal-600" />
                         {formatUsd(campaign.yieldPrincipalUsd)} ppUSDT
                       </span>
                     </div>
