@@ -1,0 +1,199 @@
+"use client";
+
+import { useState } from "react";
+import {
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Circle,
+  Loader2,
+  AlertCircle,
+  ExternalLink,
+} from "lucide-react";
+import type { ProofProgress, ProofStage } from "@/hooks/usePoolSession";
+import { BNB_DEPLOYMENT, BNB_EXTRA_CONTRACTS } from "@/lib/privacy-pools";
+import { SDK_PACKAGE_LABEL } from "@/lib/constants";
+
+const STAGES: { key: Exclude<ProofStage, "idle" | "error" | "confirmed">; label: string }[] = [
+  { key: "generating_proof", label: "Generating Groth16 proof (local)" },
+  { key: "checking_asp", label: "Checking ASP approved root" },
+  { key: "confirming_chain", label: "Confirmed on BNB Chain" },
+];
+
+function stageIndex(stage: ProofStage): number {
+  if (stage === "generating_proof") return 0;
+  if (stage === "checking_asp") return 1;
+  if (stage === "confirming_chain") return 2;
+  if (stage === "confirmed") return 3;
+  return -1;
+}
+
+export function ZkProofStepper({
+  progress,
+  compact = false,
+}: {
+  progress: ProofProgress;
+  compact?: boolean;
+}) {
+  const [drawerOpen, setDrawerOpen] = useState(false);
+
+  if (progress.stage === "idle" && !compact) {
+    return (
+      <div className="rounded-lg border border-stone-200 bg-[#f7f6f4] px-3.5 py-2.5">
+        <button
+          type="button"
+          onClick={() => setDrawerOpen((v) => !v)}
+          className="flex w-full items-center justify-between text-left text-xs font-medium text-stone-700"
+        >
+          <span>Technical proof details</span>
+          {drawerOpen ? (
+            <ChevronUp className="h-3.5 w-3.5 text-stone-500" />
+          ) : (
+            <ChevronDown className="h-3.5 w-3.5 text-stone-500" />
+          )}
+        </button>
+        {drawerOpen && <TechnicalProofDrawerContent progress={progress} />}
+      </div>
+    );
+  }
+
+  if (progress.stage === "idle") return null;
+
+  const activeIdx = stageIndex(progress.stage);
+
+  return (
+    <div
+      className={`rounded-lg border p-3.5 ${
+        progress.stage === "error"
+          ? "border-red-200 bg-red-50/60"
+          : progress.stage === "confirmed"
+            ? "border-teal-200 bg-teal-50/60"
+            : "border-stone-200 bg-[#f7f6f4]"
+      }`}
+    >
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-xs font-semibold text-stone-900">
+          {progress.operation || "Privacy operation"}
+        </p>
+        <span className="text-[11px] font-medium text-stone-500">
+          {progress.stage === "confirmed"
+            ? "Complete"
+            : progress.stage === "error"
+              ? "Action halted"
+              : "In progress"}
+        </span>
+      </div>
+
+      <ol className="mt-3 space-y-2">
+        {STAGES.map((step, idx) => {
+          const done = progress.stage === "confirmed" || activeIdx > idx;
+          const current = progress.stage !== "error" && activeIdx === idx;
+          return (
+            <li key={step.key} className="flex items-center gap-2 text-xs">
+              {done ? (
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-teal-600" />
+              ) : current ? (
+                <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-[#c2410c]" />
+              ) : (
+                <Circle className="h-3.5 w-3.5 shrink-0 text-stone-300" />
+              )}
+              <span
+                className={
+                  done
+                    ? "font-medium text-stone-900"
+                    : current
+                      ? "font-medium text-[#9a3412]"
+                      : "text-stone-500"
+                }
+              >
+                {idx + 1}. {step.label}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+
+      {progress.message && (
+        <p
+          className={`mt-2.5 flex items-start gap-1.5 text-xs leading-relaxed ${
+            progress.stage === "error" ? "text-red-800" : "text-stone-600"
+          }`}
+        >
+          {progress.stage === "error" && (
+            <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+          )}
+          <span>{progress.message}</span>
+        </p>
+      )}
+
+      {progress.txHash && (
+        <a
+          href={`https://bscscan.com/tx/${progress.txHash}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 inline-flex items-center gap-1 font-mono text-[11px] font-medium text-teal-700 hover:underline"
+        >
+          View on BscScan
+          <ExternalLink className="h-3 w-3" />
+        </a>
+      )}
+
+      <div className="mt-3 border-t border-stone-200/80 pt-2">
+        <button
+          type="button"
+          onClick={() => setDrawerOpen((v) => !v)}
+          className="flex w-full items-center justify-between text-left text-[11px] font-medium text-stone-600 hover:text-stone-900"
+        >
+          <span>Technical proof details</span>
+          {drawerOpen ? (
+            <ChevronUp className="h-3 w-3" />
+          ) : (
+            <ChevronDown className="h-3 w-3" />
+          )}
+        </button>
+        {drawerOpen && <TechnicalProofDrawerContent progress={progress} />}
+      </div>
+    </div>
+  );
+}
+
+function TechnicalProofDrawerContent({ progress }: { progress: ProofProgress }) {
+  return (
+    <dl className="mt-2.5 space-y-1.5 font-mono text-[11px] text-stone-600 tabular-nums">
+      <div className="flex flex-wrap justify-between gap-2">
+        <dt className="text-stone-500">SDK</dt>
+        <dd className="text-stone-800">{SDK_PACKAGE_LABEL}</dd>
+      </div>
+      <div className="flex flex-wrap justify-between gap-2">
+        <dt className="text-stone-500">Proving</dt>
+        <dd className="text-stone-800">Groth16 (ppv2-ceremony)</dd>
+      </div>
+      <div className="flex flex-wrap justify-between gap-2">
+        <dt className="text-stone-500">Artifacts</dt>
+        <dd className="text-stone-800">/circuits (SHA-256 verified)</dd>
+      </div>
+      <div className="flex flex-wrap justify-between gap-2">
+        <dt className="text-stone-500">PoolVault</dt>
+        <dd className="break-all text-stone-800">{BNB_DEPLOYMENT.poolAddress}</dd>
+      </div>
+      <div className="flex flex-wrap justify-between gap-2">
+        <dt className="text-stone-500">ASPRegistry</dt>
+        <dd className="break-all text-stone-800">
+          {BNB_DEPLOYMENT.aspRegistryAddress}
+        </dd>
+      </div>
+      <div className="flex flex-wrap justify-between gap-2">
+        <dt className="text-stone-500">PrivacyPoolRelay</dt>
+        <dd className="break-all text-stone-800">
+          {BNB_EXTRA_CONTRACTS.privacyPoolRelay}
+        </dd>
+      </div>
+      {progress.txHash && (
+        <div className="flex flex-wrap justify-between gap-2">
+          <dt className="text-stone-500">Tx Hash</dt>
+          <dd className="break-all text-teal-800">{progress.txHash}</dd>
+        </div>
+      )}
+    </dl>
+  );
+}

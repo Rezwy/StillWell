@@ -1,63 +1,199 @@
-import { ShieldCheck, Droplets, ArrowRightLeft } from "lucide-react";
-import { BNB_CHAIN_CONTRACTS_COUNT, SDK_PACKAGE_LABEL } from "@/lib/constants";
+"use client";
+
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import { ShieldCheck, Droplets, ArrowUpRight } from "lucide-react";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { PrivacyComparison } from "@/components/PrivacyComparison";
+import { useCampaigns } from "@/hooks/useCampaigns";
+import type { CampaignCategory } from "@/lib/campaigns";
+
+const CATEGORIES: Array<"All" | CampaignCategory> = [
+  "All",
+  "Open Source",
+  "Security",
+  "Research",
+  "Public Goods",
+];
 
 export default function HomePage() {
+  const { campaigns } = useCampaigns();
+  const [selectedCategory, setSelectedCategory] = useState<
+    "All" | CampaignCategory
+  >("All");
+
+  const filteredCampaigns = useMemo(() => {
+    if (selectedCategory === "All") return campaigns;
+    return campaigns.filter((c) => c.category === selectedCategory);
+  }, [campaigns, selectedCategory]);
+
   return (
-    <main className="mx-auto flex min-h-screen max-w-5xl flex-col justify-center px-6 py-20">
-      <div className="inline-flex w-fit items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-medium text-teal-800">
-        <ShieldCheck className="h-3.5 w-3.5" />
-        Phase 1 Initialized · BNB Chain (56)
-      </div>
+    <div className="flex min-h-screen flex-col bg-white">
+      <Navbar />
 
-      <h1 className="mt-6 text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
-        Fund public goods quietly.
-        <br />
-        <span className="text-teal-600">Keep your principal earning.</span>
-      </h1>
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6">
+        {/* Editorial Hero */}
+        <section className="py-16 sm:py-20">
+          <div className="max-w-2xl">
+            <p className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-medium text-teal-800">
+              <ShieldCheck className="h-3.5 w-3.5" />
+              Privacy Pools v2 on BNB Chain
+            </p>
 
-      <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600">
-        StillWell is a shielded patronage and no-loss private grants platform on
-        BNB Chain powered by{" "}
-        <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-sm text-slate-800">
-          {SDK_PACKAGE_LABEL}
-        </code>
-        . Deliver ASP-verified clean funds without exposing patron wallets.
-      </p>
+            <h1 className="mt-5 text-4xl font-bold tracking-tight text-stone-900 sm:text-5xl">
+              Fund public goods quietly. Keep your principal earning.
+            </h1>
 
-      <div className="mt-10 grid gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
-          <ShieldCheck className="h-5 w-5 text-teal-600" />
-          <h2 className="mt-3 text-sm font-semibold text-slate-900">
-            ASP Clean-Funds
-          </h2>
-          <p className="mt-1 text-xs leading-relaxed text-slate-500">
-            Only deposits approved by 0xbow Association Set Provider become
-            spendable notes.
-          </p>
-        </div>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-stone-600">
+              StillWell lets patrons support open-source builders, researchers,
+              and civic projects without exposing their primary wallet—while
+              ASP screening guarantees recipients only receive clean funds.
+            </p>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
-          <Droplets className="h-5 w-5 text-emerald-600" />
-          <h2 className="mt-3 text-sm font-semibold text-slate-900">
-            No-Loss Yield (ppUSDT)
-          </h2>
-          <p className="mt-1 text-xs leading-relaxed text-slate-500">
-            Park principal privately in yield-bearing shares and route only
-            accrued yield.
-          </p>
-        </div>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href="#campaigns"
+                className="rounded-md bg-[#c2410c] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#9a3412]"
+              >
+                Explore campaigns
+              </a>
+              <Link
+                href="/patron"
+                className="rounded-md border border-stone-300 bg-white px-4 py-2.5 text-sm font-medium text-stone-800 transition-colors hover:bg-[#f7f6f4]"
+              >
+                Open Shielded Well
+              </Link>
+              <Link
+                href="/recipient"
+                className="px-2 py-2 text-sm font-medium text-stone-600 hover:text-stone-900"
+              >
+                Create campaign
+              </Link>
+            </div>
+          </div>
+        </section>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
-          <ArrowRightLeft className="h-5 w-5 text-slate-700" />
-          <h2 className="mt-3 text-sm font-semibold text-slate-900">
-            {BNB_CHAIN_CONTRACTS_COUNT} Verified Contracts
-          </h2>
-          <p className="mt-1 text-xs leading-relaxed text-slate-500">
-            Explicit BNB Chain (56) deployment config ready for PoolVault,
-            RelaySwaps, and PrivacyPoolRelay.
-          </p>
-        </div>
-      </div>
-    </main>
+        {/* Interactive Public vs Shielded Comparison */}
+        <PrivacyComparison />
+
+        {/* Campaign Catalog */}
+        <section id="campaigns" className="mt-16">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="text-2xl font-semibold tracking-tight text-stone-900">
+                Active campaigns
+              </h2>
+              <p className="mt-1 text-sm text-stone-600">
+                Support with a direct shielded gift or park USDT in ppUSDT to
+                route Aave-backed yield.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {CATEGORIES.map((category) => {
+                const active = selectedCategory === category;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    onClick={() => setSelectedCategory(category)}
+                    className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                      active
+                        ? "bg-stone-900 text-white"
+                        : "border border-stone-200 bg-white text-stone-600 hover:bg-[#f7f6f4] hover:text-stone-900"
+                    }`}
+                  >
+                    {category}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {filteredCampaigns.map((campaign) => {
+              const progressPct = campaign.targetUsd
+                ? Math.min(
+                    100,
+                    Math.round((campaign.raisedUsd / campaign.targetUsd) * 100),
+                  )
+                : 0;
+
+              return (
+                <article
+                  key={campaign.slug}
+                  className="flex flex-col justify-between rounded-xl border border-stone-200 bg-white p-6 transition-colors hover:border-stone-300"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="rounded bg-[#f7f6f4] px-2 py-0.5 text-xs font-medium text-stone-700">
+                        {campaign.category}
+                      </span>
+                      {campaign.aspVerified && (
+                        <span className="inline-flex items-center gap-1 text-xs font-medium text-teal-700">
+                          <ShieldCheck className="h-3.5 w-3.5" />
+                          ASP clean-funds
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 className="mt-3.5 text-lg font-semibold text-stone-900">
+                      {campaign.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-stone-600">
+                      {campaign.summary}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 border-t border-stone-100 pt-4">
+                    <div className="flex items-baseline justify-between gap-4 text-xs">
+                      <div>
+                        <span className="font-mono text-sm font-semibold text-stone-900 tabular-nums">
+                          ${campaign.raisedUsd.toLocaleString()}
+                        </span>
+                        {campaign.targetUsd && (
+                          <span className="ml-1 text-stone-500">
+                            of ${campaign.targetUsd.toLocaleString()} direct
+                          </span>
+                        )}
+                      </div>
+                      <span className="inline-flex items-center gap-1 font-mono text-teal-800 tabular-nums">
+                        <Droplets className="h-3.5 w-3.5" />$
+                        {campaign.yieldPrincipalUsd.toLocaleString()} ppUSDT
+                      </span>
+                    </div>
+
+                    {campaign.targetUsd && (
+                      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-stone-100">
+                        <div
+                          className="h-full bg-[#c2410c]"
+                          style={{ width: `${progressPct}%` }}
+                        />
+                      </div>
+                    )}
+
+                    <div className="mt-4 flex items-center justify-between">
+                      <span className="text-xs text-stone-500">
+                        {campaign.recipientLabel}
+                      </span>
+                      <Link
+                        href={`/campaign/${campaign.slug}`}
+                        className="inline-flex items-center gap-1 text-sm font-medium text-[#c2410c] hover:text-[#9a3412]"
+                      >
+                        Support privately
+                        <ArrowUpRight className="h-4 w-4" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
   );
 }

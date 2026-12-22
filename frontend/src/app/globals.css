@@ -2,11 +2,14 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #0f172a;
-  --accent: #0d9488;
-  --accent-emerald: #059669;
-  --muted: #64748b;
-  --border: #e2e8f0;
+  --surface-subtle: #f7f6f4;
+  --border: #e7e5e4;
+  --foreground: #1c1917;
+  --muted: #57534e;
+  --brand: #c2410c;
+  --brand-hover: #9a3412;
+  --asp-verified: #0d9488;
+  --asp-verified-dark: #047857;
 }
 
 body {
@@ -14,4 +17,18 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
