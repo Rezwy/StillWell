@@ -9,6 +9,10 @@ frontend/out/
 frontend/build/
 *.tsbuildinfo
 
+# Local ZK circuit binaries (download via `node frontend/scripts/download-circuits.mjs`)
+frontend/public/circuits/*
+!frontend/public/circuits/.gitkeep
+
 # Environment variables
 .env
 .env.local

@@ -14,8 +14,13 @@ const nextConfig: NextConfig = {
         util: false,
         assert: false,
         events: false,
+        "@react-native-async-storage/async-storage": false,
       };
     }
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      "@react-native-async-storage/async-storage": false,
+    };
     return config;
   },
   // Serve circuit artifacts with long-lived immutable cache headers in dev/prod
