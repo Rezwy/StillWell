@@ -23,6 +23,86 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* Subtle animated beam flowing along SVG connector paths (Magic UI inspired) */
+@keyframes stillwell-beam {
+  0% {
+    stroke-dashoffset: 36;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-beam {
+  stroke-dasharray: 8 10;
+  animation: stillwell-beam 1.6s linear infinite;
+}
+
+/* Subtle text shimmer for active ZK/ASP stages (Motion Primitives inspired) */
+@keyframes stillwell-shimmer {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+.animate-text-shimmer {
+  background: linear-gradient(
+    90deg,
+    #9a3412 0%,
+    #ea580c 40%,
+    #0d9488 55%,
+    #9a3412 100%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: stillwell-shimmer 2.4s linear infinite;
+}
+
+/* Gentle border sweep for active proving containers (Magic UI Border Beam inspired) */
+@keyframes stillwell-border-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-border-spin {
+  animation: stillwell-border-spin 4s linear infinite;
+}
+
+/* Ambient concentric water-ripple pulse for hero (calm "still well" motif) */
+@keyframes stillwell-ripple {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(0.92);
+    opacity: 0.45;
+  }
+}
+
+.animate-ripple-slow {
+  transform-origin: center;
+  animation: stillwell-ripple 9s ease-in-out infinite;
+}
+
+.animate-ripple-slower {
+  transform-origin: center;
+  animation: stillwell-ripple 13s ease-in-out infinite 2.5s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

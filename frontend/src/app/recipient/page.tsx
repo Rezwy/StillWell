@@ -9,6 +9,8 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PrivacyLeakageGuard } from "@/components/PrivacyLeakageGuard";
 import { ZkProofStepper } from "@/components/ZkProofStepper";
+import { SlidingTabs } from "@/components/ui/SlidingTabs";
+import { Switch } from "@/components/ui/Switch";
 import { usePoolSession } from "@/hooks/usePoolSession";
 import { useCampaigns } from "@/hooks/useCampaigns";
 import { usePrivacyGuard } from "@/hooks/usePrivacyGuard";
@@ -138,31 +140,19 @@ export default function RecipientDeskPage() {
             </p>
           </div>
 
-          <div className="inline-flex w-fit rounded-lg border border-stone-200 bg-[#f7f6f4] p-0.5">
-            <button
-              type="button"
-              onClick={() => setTab("claim")}
-              className={`rounded-md px-3.5 py-2 text-xs font-semibold ${
-                tab === "claim"
-                  ? "bg-white text-stone-900 shadow-xs"
-                  : "text-stone-600 hover:text-stone-900"
-              }`}
-            >
-              Relayed claim
-            </button>
-            <button
-              type="button"
-              onClick={() => setTab("create")}
-              className={`inline-flex items-center gap-1 rounded-md px-3.5 py-2 text-xs font-semibold ${
-                tab === "create"
-                  ? "bg-white text-stone-900 shadow-xs"
-                  : "text-stone-600 hover:text-stone-900"
-              }`}
-            >
-              <Plus className="h-3.5 w-3.5" />
-              Create campaign
-            </button>
-          </div>
+          <SlidingTabs
+            layoutId="recipient-desk-tab"
+            value={tab}
+            onChange={setTab}
+            options={[
+              { value: "claim", label: "Relayed claim" },
+              {
+                value: "create",
+                label: "Create campaign",
+                icon: <Plus className="h-3.5 w-3.5" />,
+              },
+            ]}
+          />
         </div>
 
         <div className="mt-8 grid gap-8 lg:grid-cols-12">
@@ -217,15 +207,23 @@ export default function RecipientDeskPage() {
                     >
                       Amount (USD equivalent)
                     </label>
-                    <input
-                      id="claim-amount"
-                      type="number"
-                      min="1"
-                      step="any"
-                      value={withdrawAmount}
-                      onChange={(e) => setWithdrawAmount(e.target.value)}
-                      className="mt-1.5 w-full rounded-md border border-stone-200 px-3 py-2 font-mono text-sm text-stone-900 focus:border-[#c2410c] focus:outline-none tabular-nums"
-                    />
+                    <div className="relative mt-1.5">
+                      <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 font-mono text-xs text-stone-400">
+                        $
+                      </span>
+                      <input
+                        id="claim-amount"
+                        type="number"
+                        min="1"
+                        step="any"
+                        value={withdrawAmount}
+                        onChange={(e) => setWithdrawAmount(e.target.value)}
+                        className="w-full rounded-md border border-stone-200 py-2 pl-7 pr-14 font-mono text-sm text-stone-900 focus:border-[#c2410c] focus:outline-none focus:ring-2 focus:ring-orange-700/15 tabular-nums"
+                      />
+                      <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 font-mono text-[11px] font-medium text-stone-400">
+                        USD
+                      </span>
+                    </div>
                     <div className="mt-1.5 flex flex-wrap gap-1">
                       {STANDARD_PRIVACY_TIERS.map((tier) => (
                         <button
@@ -258,43 +256,49 @@ export default function RecipientDeskPage() {
                   />
                 </div>
 
-                <div className="space-y-2.5 rounded-lg border border-stone-200 bg-[#f7f6f4] p-3.5 text-xs">
-                  <label className="flex items-start gap-2.5 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={useRelayer}
-                      onChange={(e) => setUseRelayer(e.target.checked)}
-                      className="mt-0.5 accent-teal-700"
-                    />
-                    <span>
-                      <strong className="text-stone-900">
+                <div className="space-y-3.5 rounded-lg border border-stone-200 bg-[#f7f6f4] p-4 text-xs">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <label
+                        htmlFor="switch-relayer"
+                        className="cursor-pointer font-semibold text-stone-900"
+                      >
                         Use PrivacyPoolRelay (recommended)
-                      </strong>
-                      <span className="block text-stone-600">
+                      </label>
+                      <p className="mt-0.5 text-stone-600">
                         Relayer submits the claim and covers BNB gas so you can
                         withdraw to a brand-new address.
-                      </span>
-                    </span>
-                  </label>
-
-                  <label className="flex items-start gap-2.5 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={extraGas}
-                      onChange={(e) => setExtraGas(e.target.checked)}
-                      disabled={!useRelayer}
-                      className="mt-0.5 accent-teal-700"
+                      </p>
+                    </div>
+                    <Switch
+                      id="switch-relayer"
+                      checked={useRelayer}
+                      onCheckedChange={setUseRelayer}
+                      ariaLabel="Use PrivacyPoolRelay"
                     />
-                    <span>
-                      <strong className="text-stone-900">
+                  </div>
+
+                  <div className="flex items-start justify-between gap-4 border-t border-stone-200/70 pt-3">
+                    <div>
+                      <label
+                        htmlFor="switch-extra-gas"
+                        className="cursor-pointer font-semibold text-stone-900"
+                      >
                         Request small BNB gas top-up
-                      </strong>
-                      <span className="block text-stone-600">
+                      </label>
+                      <p className="mt-0.5 text-stone-600">
                         Optional relayer top-up priced into the quote fee so the
                         fresh wallet can move ERC-20 tokens afterwards.
-                      </span>
-                    </span>
-                  </label>
+                      </p>
+                    </div>
+                    <Switch
+                      id="switch-extra-gas"
+                      checked={extraGas}
+                      onCheckedChange={setExtraGas}
+                      disabled={!useRelayer}
+                      ariaLabel="Request small BNB gas top-up"
+                    />
+                  </div>
                 </div>
 
                 <button

@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Eye, EyeOff, ShieldCheck, AlertTriangle } from "lucide-react";
+import { Eye, EyeOff, ShieldCheck, AlertTriangle, Wallet } from "lucide-react";
+import { SlidingTabs } from "@/components/ui/SlidingTabs";
+import { DecryptedText } from "@/components/ui/DecryptedText";
 
 const PRIVACY_MATRIX = [
   {
@@ -69,9 +71,10 @@ const LEAKAGE_RISKS = [
 
 export function PrivacyComparison() {
   const [view, setView] = useState<"shielded" | "public">("shielded");
+  const isShielded = view === "shielded";
 
   return (
-    <section className="rounded-xl border border-stone-200 bg-white">
+    <section className="overflow-hidden rounded-xl border border-stone-200 bg-white">
       <div className="flex flex-col gap-4 border-b border-stone-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-base font-semibold text-stone-900">
@@ -82,101 +85,227 @@ export function PrivacyComparison() {
           </p>
         </div>
 
-        <div className="inline-flex w-fit shrink-0 rounded-lg border border-stone-200 bg-[#f7f6f4] p-0.5">
-          <button
-            type="button"
-            onClick={() => setView("public")}
-            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-              view === "public"
-                ? "bg-white text-stone-900 shadow-xs"
-                : "text-stone-600 hover:text-stone-900"
-            }`}
-          >
-            <Eye className="h-3.5 w-3.5 shrink-0" />
-            Public BscScan
-          </button>
-          <button
-            type="button"
-            onClick={() => setView("shielded")}
-            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-              view === "shielded"
-                ? "bg-white text-stone-900 shadow-xs"
-                : "text-stone-600 hover:text-stone-900"
-            }`}
-          >
-            <EyeOff className="h-3.5 w-3.5 shrink-0" />
-            StillWell shielded
-          </button>
-        </div>
+        <SlidingTabs
+          layoutId="privacy-comparison-view"
+          value={view}
+          onChange={setView}
+          options={[
+            {
+              value: "public",
+              label: "Public BscScan",
+              icon: <Eye className="h-3.5 w-3.5 shrink-0" />,
+            },
+            {
+              value: "shielded",
+              label: "StillWell shielded",
+              icon: <EyeOff className="h-3.5 w-3.5 shrink-0" />,
+            },
+          ]}
+        />
       </div>
 
-      {view === "public" ? (
-        <div className="grid gap-4 p-5 sm:grid-cols-3">
-          <div className="rounded-lg border border-red-200 bg-red-50/50 p-4">
-            <p className="text-xs font-medium text-red-900">Patron wallet</p>
-            <p className="mt-1 font-mono text-xs text-red-800">
-              0x71C...9A21 (balance exposed)
+      {/* Animated Beam Flow Diagram (Magic UI inspired, pure lightweight SVG) */}
+      <div className="p-5">
+        <div className="grid items-center gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
+          {/* Node 1: Patron */}
+          <div
+            className={`rounded-xl border p-4 transition-colors duration-300 ${
+              isShielded
+                ? "border-teal-200 bg-teal-50/45"
+                : "border-red-200 bg-red-50/45"
+            }`}
+          >
+            <div className="flex items-center gap-2">
+              <span
+                className={`inline-flex h-7 w-7 items-center justify-center rounded-lg ${
+                  isShielded
+                    ? "bg-teal-100 text-teal-800"
+                    : "bg-red-100 text-red-800"
+                }`}
+              >
+                <Wallet className="h-3.5 w-3.5" />
+              </span>
+              <p
+                className={`text-xs font-semibold ${
+                  isShielded ? "text-teal-950" : "text-red-950"
+                }`}
+              >
+                {isShielded ? "Patron well" : "Patron wallet"}
+              </p>
+            </div>
+            <p
+              className={`mt-2.5 font-mono text-xs tabular-nums ${
+                isShielded ? "text-teal-800" : "text-red-800"
+              }`}
+            >
+              <DecryptedText
+                text={
+                  isShielded
+                    ? "0x9f3a...c10b · shielded"
+                    : "0x71C2...9A21 · exposed"
+                }
+              />
             </p>
-            <p className="mt-2 text-xs text-red-800/90">
-              Anyone can trace total net worth, past trades, and linked ENS.
+            <p
+              className={`mt-1.5 text-xs leading-relaxed ${
+                isShielded ? "text-teal-900/80" : "text-red-800/90"
+              }`}
+            >
+              {isShielded
+                ? "Source address and remaining wealth stay hidden from recipients."
+                : "Anyone can trace total net worth, past trades, and linked ENS."}
             </p>
           </div>
-          <div className="flex flex-col justify-center rounded-lg border border-red-200 bg-red-50/50 p-4">
-            <p className="text-xs font-medium text-red-900">Direct transfer</p>
-            <p className="mt-1 font-mono text-xs text-red-800 tabular-nums">
-              $100.00 USDT · exact link
+
+          {/* Beam 1 */}
+          <div className="hidden items-center justify-center md:flex" aria-hidden="true">
+            <svg width="56" height="24" viewBox="0 0 56 24" fill="none">
+              <line
+                x1="2"
+                y1="12"
+                x2="50"
+                y2="12"
+                stroke={isShielded ? "#99f6e4" : "#fecaca"}
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <line
+                x1="2"
+                y1="12"
+                x2="50"
+                y2="12"
+                stroke={isShielded ? "#0d9488" : "#dc2626"}
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                className="animate-beam"
+              />
+              <path
+                d="M46 7L52 12L46 17"
+                stroke={isShielded ? "#0d9488" : "#dc2626"}
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+
+          {/* Node 2: Middle Proof / Direct Link */}
+          <div
+            className={`rounded-xl border p-4 transition-colors duration-300 ${
+              isShielded
+                ? "border-teal-300/80 bg-white ring-1 ring-teal-100"
+                : "border-red-200 bg-red-50/45"
+            }`}
+          >
+            <div className="flex items-center gap-2">
+              <span
+                className={`inline-flex h-7 w-7 items-center justify-center rounded-lg ${
+                  isShielded
+                    ? "bg-teal-600 text-white"
+                    : "bg-red-600 text-white"
+                }`}
+              >
+                {isShielded ? (
+                  <ShieldCheck className="h-3.5 w-3.5" />
+                ) : (
+                  <Eye className="h-3.5 w-3.5" />
+                )}
+              </span>
+              <p
+                className={`text-xs font-semibold ${
+                  isShielded ? "text-stone-900" : "text-red-950"
+                }`}
+              >
+                {isShielded ? "PoolVault + ASP proof" : "Direct public transfer"}
+              </p>
+            </div>
+            <p
+              className={`mt-2.5 font-mono text-xs tabular-nums ${
+                isShielded ? "text-teal-800" : "text-red-800"
+              }`}
+            >
+              <DecryptedText
+                text={
+                  isShielded
+                    ? "Groth16 · link broken"
+                    : "$100.00 USDT · traced"
+                }
+              />
             </p>
-            <p className="mt-2 text-xs text-red-800/90">
-              Permanent public graph connects donor identity to the campaign.
+            <p
+              className={`mt-1.5 text-xs leading-relaxed ${
+                isShielded ? "text-stone-600" : "text-red-800/90"
+              }`}
+            >
+              {isShielded
+                ? "Only ASP-approved deposits can fund grants or ppUSDT yield pledges."
+                : "Permanent on-chain graph connects donor identity to the campaign."}
             </p>
           </div>
-          <div className="rounded-lg border border-stone-200 bg-[#f7f6f4] p-4">
-            <p className="text-xs font-medium text-stone-800">Recipient</p>
-            <p className="mt-1 font-mono text-xs text-stone-700">
-              No ASP clean-funds proof
+
+          {/* Beam 2 */}
+          <div className="hidden items-center justify-center md:flex" aria-hidden="true">
+            <svg width="56" height="24" viewBox="0 0 56 24" fill="none">
+              <line
+                x1="2"
+                y1="12"
+                x2="50"
+                y2="12"
+                stroke={isShielded ? "#99f6e4" : "#fecaca"}
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <line
+                x1="2"
+                y1="12"
+                x2="50"
+                y2="12"
+                stroke={isShielded ? "#0d9488" : "#dc2626"}
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                className="animate-beam"
+              />
+              <path
+                d="M46 7L52 12L46 17"
+                stroke={isShielded ? "#0d9488" : "#dc2626"}
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+
+          {/* Node 3: Recipient */}
+          <div className="rounded-xl border border-stone-200 bg-[#f7f6f4] p-4">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-stone-900 text-white">
+                {isShielded ? (
+                  <ShieldCheck className="h-3.5 w-3.5" />
+                ) : (
+                  <AlertTriangle className="h-3.5 w-3.5" />
+                )}
+              </span>
+              <p className="text-xs font-semibold text-stone-900">
+                {isShielded ? "Fresh recipient" : "Recipient wallet"}
+              </p>
+            </div>
+            <p className="mt-2.5 font-mono text-xs text-stone-700 tabular-nums">
+              <DecryptedText
+                text={
+                  isShielded
+                    ? "PrivacyPoolRelay · 0 BNB"
+                    : "Unscreened donor funds"
+                }
+              />
             </p>
-            <p className="mt-2 text-xs text-stone-600">
-              Must manually screen unknown donors for regulatory risk.
+            <p className="mt-1.5 text-xs leading-relaxed text-stone-600">
+              {isShielded
+                ? "Claims ASP-verified clean funds without personal gas funding."
+                : "Must manually screen unknown donors for regulatory risk."}
             </p>
           </div>
         </div>
-      ) : (
-        <div className="grid gap-4 p-5 sm:grid-cols-3">
-          <div className="rounded-lg border border-teal-200 bg-teal-50/50 p-4">
-            <p className="flex items-center gap-1.5 text-xs font-medium text-teal-900">
-              <EyeOff className="h-3.5 w-3.5" />
-              Patron well
-            </p>
-            <p className="mt-1 font-mono text-xs text-teal-800">
-              Shielded note · ppUSDT principal
-            </p>
-            <p className="mt-2 text-xs text-teal-900/80">
-              Source address and remaining wealth stay hidden from recipients.
-            </p>
-          </div>
-          <div className="flex flex-col justify-center rounded-lg border border-teal-200 bg-teal-50/50 p-4">
-            <p className="flex items-center gap-1.5 text-xs font-medium text-teal-900">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              PoolVault + ASP proof
-            </p>
-            <p className="mt-1 font-mono text-xs text-teal-800 tabular-nums">
-              Groth16 proof · link broken
-            </p>
-            <p className="mt-2 text-xs text-teal-900/80">
-              Only ASP-approved deposits can fund grants or yield pledges.
-            </p>
-          </div>
-          <div className="rounded-lg border border-stone-200 bg-[#f7f6f4] p-4">
-            <p className="text-xs font-medium text-stone-900">Fresh recipient</p>
-            <p className="mt-1 font-mono text-xs text-stone-700 tabular-nums">
-              PrivacyPoolRelay · 0 BNB ready
-            </p>
-            <p className="mt-2 text-xs text-stone-600">
-              Claims clean funds to a fresh wallet without personal gas funding.
-            </p>
-          </div>
-        </div>
-      )}
+      </div>
 
       <div className="grid gap-6 border-t border-stone-200 bg-[#f7f6f4]/60 p-5 lg:grid-cols-2">
         <div>

@@ -13,6 +13,8 @@ import { useAccount } from "wagmi";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ZkProofStepper } from "@/components/ZkProofStepper";
+import { SlidingTabs } from "@/components/ui/SlidingTabs";
+import { NumberTicker } from "@/components/ui/NumberTicker";
 import { useCampaigns } from "@/hooks/useCampaigns";
 import { usePoolSession } from "@/hooks/usePoolSession";
 import {
@@ -283,31 +285,20 @@ export default function CampaignDetailPage({
           {/* Right: Dual Patronage Box */}
           <aside className="lg:col-span-5">
             <div className="sticky top-24 rounded-xl border border-stone-200 bg-white p-5">
-              <div className="grid grid-cols-2 rounded-lg border border-stone-200 bg-[#f7f6f4] p-1">
-                <button
-                  type="button"
-                  onClick={() => setTab("direct")}
-                  className={`rounded-md py-2 text-xs font-semibold transition-colors ${
-                    tab === "direct"
-                      ? "bg-white text-stone-900 shadow-xs"
-                      : "text-stone-600 hover:text-stone-900"
-                  }`}
-                >
-                  Direct gift
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setTab("yield")}
-                  className={`inline-flex items-center justify-center gap-1 rounded-md py-2 text-xs font-semibold transition-colors ${
-                    tab === "yield"
-                      ? "bg-white text-teal-900 shadow-xs"
-                      : "text-stone-600 hover:text-stone-900"
-                  }`}
-                >
-                  <Droplets className="h-3.5 w-3.5" />
-                  No-loss yield
-                </button>
-              </div>
+              <SlidingTabs
+                layoutId="campaign-patronage-mode"
+                fullWidth
+                value={tab}
+                onChange={setTab}
+                options={[
+                  { value: "direct", label: "Direct gift" },
+                  {
+                    value: "yield",
+                    label: "No-loss yield",
+                    icon: <Droplets className="h-3.5 w-3.5 text-teal-700" />,
+                  },
+                ]}
+              />
 
               {tab === "direct" ? (
                 <div className="mt-5 space-y-4">
@@ -367,15 +358,23 @@ export default function CampaignDetailPage({
                       })}
                     </div>
 
-                    <input
-                      type="number"
-                      min="1"
-                      step="any"
-                      value={customAmount}
-                      onChange={(e) => setCustomAmount(e.target.value)}
-                      placeholder="Or enter a custom amount"
-                      className="mt-2.5 w-full rounded-md border border-stone-200 px-3 py-2 font-mono text-sm text-stone-900 placeholder:text-stone-400 focus:border-[#c2410c] focus:outline-none tabular-nums"
-                    />
+                    <div className="relative mt-2.5">
+                      <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 font-mono text-xs text-stone-400">
+                        $
+                      </span>
+                      <input
+                        type="number"
+                        min="1"
+                        step="any"
+                        value={customAmount}
+                        onChange={(e) => setCustomAmount(e.target.value)}
+                        placeholder="Or enter a custom amount"
+                        className="w-full rounded-md border border-stone-200 py-2 pl-7 pr-14 font-mono text-sm text-stone-900 placeholder:text-stone-400 focus:border-[#c2410c] focus:outline-none focus:ring-2 focus:ring-orange-700/15 tabular-nums"
+                      />
+                      <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 font-mono text-[11px] font-medium text-stone-400">
+                        USD
+                      </span>
+                    </div>
 
                     {isCustomRisk && (
                       <p className="mt-2 flex items-start gap-1.5 rounded-md border border-amber-200 bg-amber-50 p-2 text-xs text-amber-900">
@@ -455,7 +454,11 @@ export default function CampaignDetailPage({
                         Estimated routed yield
                       </span>
                       <span className="font-mono text-lg font-semibold text-teal-900 tabular-nums">
-                        +${projectedYield}
+                        <NumberTicker
+                          value={Number(projectedYield)}
+                          decimals={2}
+                          prefix="+$"
+                        />
                       </span>
                     </div>
                     <p className="mt-1 text-[11px] text-teal-800/80">

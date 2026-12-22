@@ -6,6 +6,7 @@ import { ShieldCheck, Droplets, ArrowUpRight } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PrivacyComparison } from "@/components/PrivacyComparison";
+import { SlidingTabs } from "@/components/ui/SlidingTabs";
 import { useCampaigns } from "@/hooks/useCampaigns";
 import type { CampaignCategory } from "@/lib/campaigns";
 import { formatUsd } from "@/lib/tokens";
@@ -34,9 +35,56 @@ export default function HomePage() {
       <Navbar />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6">
-        {/* Editorial Hero */}
-        <section className="py-16 sm:py-20">
-          <div className="max-w-2xl">
+        {/* Editorial Hero with calm concentric "still well" water ripple */}
+        <section className="relative overflow-hidden py-16 sm:py-20">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 600 400"
+            fill="none"
+            className="pointer-events-none absolute -right-24 -top-12 hidden h-[440px] w-[620px] opacity-70 lg:block"
+          >
+            <circle
+              cx="360"
+              cy="195"
+              r="76"
+              stroke="#E7E5E4"
+              strokeWidth="1.2"
+              className="animate-ripple-slow"
+            />
+            <circle
+              cx="360"
+              cy="195"
+              r="128"
+              stroke="#E7E5E4"
+              strokeWidth="1"
+              className="animate-ripple-slower"
+            />
+            <circle
+              cx="360"
+              cy="195"
+              r="182"
+              stroke="#F5F5F4"
+              strokeWidth="1"
+            />
+            <circle
+              cx="360"
+              cy="195"
+              r="236"
+              stroke="#F5F5F4"
+              strokeWidth="1"
+            />
+            {/* Quiet warm terracotta droplet anchor echoing the StillWell logo */}
+            <path
+              d="M360 176C360 176 347 191.5 347 200.5C347 207.7 352.8 213.5 360 213.5C367.2 213.5 373 207.7 373 200.5C373 191.5 360 176 360 176Z"
+              fill="#C2410C"
+              fillOpacity="0.14"
+              stroke="#C2410C"
+              strokeOpacity="0.35"
+              strokeWidth="1.2"
+            />
+          </svg>
+
+          <div className="relative z-10 max-w-2xl">
             <p className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-medium text-teal-800">
               <ShieldCheck className="h-3.5 w-3.5" />
               Privacy Pools v2 on BNB Chain
@@ -91,24 +139,17 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-1.5">
-              {CATEGORIES.map((category) => {
-                const active = selectedCategory === category;
-                return (
-                  <button
-                    key={category}
-                    type="button"
-                    onClick={() => setSelectedCategory(category)}
-                    className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-                      active
-                        ? "bg-stone-900 text-white"
-                        : "border border-stone-200 bg-white text-stone-600 hover:bg-[#f7f6f4] hover:text-stone-900"
-                    }`}
-                  >
-                    {category}
-                  </button>
-                );
-              })}
+            <div className="overflow-x-auto pb-1">
+              <SlidingTabs
+                layoutId="campaign-category-filter"
+                variant="dark"
+                value={selectedCategory}
+                onChange={setSelectedCategory}
+                options={CATEGORIES.map((category) => ({
+                  value: category,
+                  label: category,
+                }))}
+              />
             </div>
           </div>
 

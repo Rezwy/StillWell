@@ -14,6 +14,7 @@ import type { ProofProgress, ProofStage } from "@/hooks/usePoolSession";
 import { BNB_DEPLOYMENT, BNB_EXTRA_CONTRACTS } from "@/lib/privacy-pools";
 import { SDK_PACKAGE_LABEL } from "@/lib/constants";
 import { truncateAddress } from "@/lib/tokens";
+import { BorderBeam } from "@/components/ui/BorderBeam";
 
 const STAGES: { key: Exclude<ProofStage, "idle" | "error" | "confirmed">; label: string }[] = [
   { key: "generating_proof", label: "Generating Groth16 proof (local)" },
@@ -61,10 +62,14 @@ export function ZkProofStepper({
   if (progress.stage === "idle") return null;
 
   const activeIdx = stageIndex(progress.stage);
+  const isWorking =
+    progress.stage === "generating_proof" ||
+    progress.stage === "checking_asp" ||
+    progress.stage === "confirming_chain";
 
   return (
     <div
-      className={`rounded-lg border p-3.5 ${
+      className={`relative overflow-hidden rounded-lg border p-3.5 ${
         progress.stage === "error"
           ? "border-red-200 bg-red-50/60"
           : progress.stage === "confirmed"
@@ -72,87 +77,91 @@ export function ZkProofStepper({
             : "border-stone-200 bg-[#f7f6f4]"
       }`}
     >
-      <div className="flex items-center justify-between gap-2">
-        <p className="text-xs font-semibold text-stone-900">
-          {progress.operation || "Privacy operation"}
-        </p>
-        <span className="text-[11px] font-medium text-stone-500">
-          {progress.stage === "confirmed"
-            ? "Complete"
-            : progress.stage === "error"
-              ? "Action halted"
-              : "In progress"}
-        </span>
-      </div>
+      <BorderBeam active={isWorking} />
 
-      <ol className="mt-3 space-y-2">
-        {STAGES.map((step, idx) => {
-          const done = progress.stage === "confirmed" || activeIdx > idx;
-          const current = progress.stage !== "error" && activeIdx === idx;
-          return (
-            <li key={step.key} className="flex items-center gap-2 text-xs">
-              {done ? (
-                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-teal-600" />
-              ) : current ? (
-                <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-[#c2410c]" />
-              ) : (
-                <Circle className="h-3.5 w-3.5 shrink-0 text-stone-300" />
-              )}
-              <span
-                className={
-                  done
-                    ? "font-medium text-stone-900"
-                    : current
-                      ? "font-medium text-[#9a3412]"
-                      : "text-stone-500"
-                }
-              >
-                {idx + 1}. {step.label}
-              </span>
-            </li>
-          );
-        })}
-      </ol>
+      <div className="relative z-10">
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-xs font-semibold text-stone-900">
+            {progress.operation || "Privacy operation"}
+          </p>
+          <span className="text-[11px] font-medium text-stone-500">
+            {progress.stage === "confirmed"
+              ? "Complete"
+              : progress.stage === "error"
+                ? "Action halted"
+                : "In progress"}
+          </span>
+        </div>
 
-      {progress.message && (
-        <p
-          className={`mt-2.5 flex items-start gap-1.5 text-xs leading-relaxed ${
-            progress.stage === "error" ? "text-red-800" : "text-stone-600"
-          }`}
-        >
-          {progress.stage === "error" && (
-            <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-          )}
-          <span>{progress.message}</span>
-        </p>
-      )}
+        <ol className="mt-3 space-y-2">
+          {STAGES.map((step, idx) => {
+            const done = progress.stage === "confirmed" || activeIdx > idx;
+            const current = progress.stage !== "error" && activeIdx === idx;
+            return (
+              <li key={step.key} className="flex items-center gap-2 text-xs">
+                {done ? (
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-teal-600" />
+                ) : current ? (
+                  <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-[#c2410c]" />
+                ) : (
+                  <Circle className="h-3.5 w-3.5 shrink-0 text-stone-300" />
+                )}
+                <span
+                  className={
+                    done
+                      ? "font-medium text-stone-900"
+                      : current
+                        ? "animate-text-shimmer font-semibold"
+                        : "text-stone-500"
+                  }
+                >
+                  {idx + 1}. {step.label}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
 
-      {progress.txHash && (
-        <a
-          href={`https://bscscan.com/tx/${progress.txHash}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-2 inline-flex items-center gap-1 font-mono text-[11px] font-medium text-teal-700 hover:underline"
-        >
-          View on BscScan
-          <ExternalLink className="h-3 w-3" />
-        </a>
-      )}
+        {progress.message && (
+          <p
+            className={`mt-2.5 flex items-start gap-1.5 text-xs leading-relaxed ${
+              progress.stage === "error" ? "text-red-800" : "text-stone-600"
+            }`}
+          >
+            {progress.stage === "error" && (
+              <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+            )}
+            <span>{progress.message}</span>
+          </p>
+        )}
 
-      <div className="mt-3 border-t border-stone-200/80 pt-2">
-        <button
-          type="button"
-          onClick={() => setDrawerOpen((v) => !v)}
-          className="flex w-full items-center justify-between text-left text-[11px] font-medium text-stone-600 hover:text-stone-900"
-        >
-          <span>Technical proof details</span>
-          {drawerOpen ? (
-            <ChevronUp className="h-3 w-3" />
-          ) : (
-            <ChevronDown className="h-3 w-3" />
-          )}
-        </button>
-        {drawerOpen && <TechnicalProofDrawerContent progress={progress} />}
+        {progress.txHash && (
+          <a
+            href={`https://bscscan.com/tx/${progress.txHash}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 inline-flex items-center gap-1 font-mono text-[11px] font-medium text-teal-700 hover:underline"
+          >
+            View on BscScan
+            <ExternalLink className="h-3 w-3" />
+          </a>
+        )}
+
+        <div className="mt-3 border-t border-stone-200/80 pt-2">
+          <button
+            type="button"
+            onClick={() => setDrawerOpen((v) => !v)}
+            className="flex w-full items-center justify-between text-left text-[11px] font-medium text-stone-600 hover:text-stone-900"
+          >
+            <span>Technical proof details</span>
+            {drawerOpen ? (
+              <ChevronUp className="h-3 w-3" />
+            ) : (
+              <ChevronDown className="h-3 w-3" />
+            )}
+          </button>
+          {drawerOpen && <TechnicalProofDrawerContent progress={progress} />}
+        </div>
       </div>
     </div>
   );

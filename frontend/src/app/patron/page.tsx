@@ -17,6 +17,7 @@ import {
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ZkProofStepper } from "@/components/ZkProofStepper";
+import { SlidingTabs } from "@/components/ui/SlidingTabs";
 import { usePoolSession } from "@/hooks/usePoolSession";
 import { useCampaigns } from "@/hooks/useCampaigns";
 import {
@@ -228,31 +229,19 @@ export default function PatronWellPage() {
                 <h2 className="text-base font-semibold text-stone-900">
                   Add clean funds to your well
                 </h2>
-                <div className="inline-flex rounded-lg border border-stone-200 bg-[#f7f6f4] p-0.5">
-                  <button
-                    type="button"
-                    onClick={() => setActionTab("deposit")}
-                    className={`rounded-md px-3 py-1.5 text-xs font-medium ${
-                      actionTab === "deposit"
-                        ? "bg-white text-stone-900 shadow-xs"
-                        : "text-stone-600"
-                    }`}
-                  >
-                    Direct shield
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActionTab("swap")}
-                    className={`inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-xs font-medium ${
-                      actionTab === "swap"
-                        ? "bg-white text-stone-900 shadow-xs"
-                        : "text-stone-600"
-                    }`}
-                  >
-                    <ArrowRightLeft className="h-3 w-3" />
-                    RelaySwaps
-                  </button>
-                </div>
+                <SlidingTabs
+                  layoutId="patron-add-funds-mode"
+                  value={actionTab}
+                  onChange={setActionTab}
+                  options={[
+                    { value: "deposit", label: "Direct shield" },
+                    {
+                      value: "swap",
+                      label: "RelaySwaps",
+                      icon: <ArrowRightLeft className="h-3 w-3" />,
+                    },
+                  ]}
+                />
               </div>
 
               <div className="mt-5 grid gap-4 sm:grid-cols-2">

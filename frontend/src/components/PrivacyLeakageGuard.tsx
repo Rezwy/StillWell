@@ -2,6 +2,7 @@
 
 import { ShieldCheck, AlertTriangle, ShieldAlert } from "lucide-react";
 import type { PrivacyGuardResult } from "@/lib/privacy-guard";
+import { NumberTicker } from "@/components/ui/NumberTicker";
 
 export function PrivacyLeakageGuard({
   result,
@@ -28,7 +29,9 @@ export function PrivacyLeakageGuard({
           };
 
   return (
-    <div className={`rounded-xl border ${tone.border} bg-white p-5`}>
+    <div
+      className={`rounded-xl border ${tone.border} bg-white p-5 transition-colors duration-300`}
+    >
       <div className="flex items-start justify-between gap-3">
         <div>
           <h3 className="text-sm font-semibold text-stone-900">
@@ -41,11 +44,11 @@ export function PrivacyLeakageGuard({
 
         <div className="text-right">
           <p className="font-mono text-2xl font-semibold text-stone-900 tabular-nums">
-            {result.score}
+            <NumberTicker value={result.score} />
             <span className="text-xs font-normal text-stone-500">/100</span>
           </p>
           <span
-            className={`inline-block rounded px-2 py-0.5 text-[11px] font-medium ${tone.badge}`}
+            className={`inline-block rounded px-2 py-0.5 text-[11px] font-medium transition-colors ${tone.badge}`}
           >
             {result.level}
           </span>
@@ -54,7 +57,7 @@ export function PrivacyLeakageGuard({
 
       <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-stone-100">
         <div
-          className={`h-full transition-all duration-300 ${tone.bar}`}
+          className={`h-full transition-all duration-500 ease-out ${tone.bar}`}
           style={{ width: `${result.score}%` }}
         />
       </div>
