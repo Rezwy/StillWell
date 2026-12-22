@@ -8,6 +8,7 @@ import { Footer } from "@/components/Footer";
 import { PrivacyComparison } from "@/components/PrivacyComparison";
 import { useCampaigns } from "@/hooks/useCampaigns";
 import type { CampaignCategory } from "@/lib/campaigns";
+import { formatUsd } from "@/lib/tokens";
 
 const CATEGORIES: Array<"All" | CampaignCategory> = [
   "All",
@@ -150,17 +151,17 @@ export default function HomePage() {
                     <div className="flex items-baseline justify-between gap-4 text-xs">
                       <div>
                         <span className="font-mono text-sm font-semibold text-stone-900 tabular-nums">
-                          ${campaign.raisedUsd.toLocaleString()}
+                          {formatUsd(campaign.raisedUsd)}
                         </span>
                         {campaign.targetUsd && (
                           <span className="ml-1 text-stone-500">
-                            of ${campaign.targetUsd.toLocaleString()} direct
+                            of {formatUsd(campaign.targetUsd)} direct
                           </span>
                         )}
                       </div>
                       <span className="inline-flex items-center gap-1 font-mono text-teal-800 tabular-nums">
-                        <Droplets className="h-3.5 w-3.5" />$
-                        {campaign.yieldPrincipalUsd.toLocaleString()} ppUSDT
+                        <Droplets className="h-3.5 w-3.5" />
+                        {formatUsd(campaign.yieldPrincipalUsd)} ppUSDT
                       </span>
                     </div>
 

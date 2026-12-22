@@ -18,6 +18,7 @@ import { usePoolSession } from "@/hooks/usePoolSession";
 import {
   STANDARD_PRIVACY_TIERS,
   SUPPORTED_TOKEN_LIST,
+  formatUsd,
   isStandardPrivacyTier,
   truncateAddress,
   type SupportedTokenSymbol,
@@ -227,11 +228,11 @@ export default function CampaignDetailPage({
               <div>
                 <p className="text-xs text-stone-500">Direct gifts received</p>
                 <p className="mt-1 font-mono text-xl font-semibold text-stone-900 tabular-nums">
-                  ${campaign.raisedUsd.toLocaleString()}
+                  {formatUsd(campaign.raisedUsd)}
                 </p>
                 {campaign.targetUsd && (
                   <p className="text-xs text-stone-500 tabular-nums">
-                    {progressPct}% of ${campaign.targetUsd.toLocaleString()}
+                    {progressPct}% of {formatUsd(campaign.targetUsd)}
                   </p>
                 )}
               </div>
@@ -240,7 +241,7 @@ export default function CampaignDetailPage({
                   No-loss ppUSDT principal
                 </p>
                 <p className="mt-1 font-mono text-xl font-semibold text-teal-800 tabular-nums">
-                  ${campaign.yieldPrincipalUsd.toLocaleString()}
+                  {formatUsd(campaign.yieldPrincipalUsd)}
                 </p>
                 <p className="text-xs text-stone-500">Stays owned by patrons</p>
               </div>
@@ -458,7 +459,7 @@ export default function CampaignDetailPage({
                       </span>
                     </div>
                     <p className="mt-1 text-[11px] text-teal-800/80">
-                      Principal stays ${principalNumber.toLocaleString()} USDT.
+                      Principal stays {formatUsd(principalNumber)} USDT.
                       Illustrative ~{(ESTIMATED_AAVE_APY * 100).toFixed(1)}% APY.
                     </p>
                   </div>

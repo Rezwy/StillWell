@@ -96,3 +96,8 @@ export function truncateAddress(address: string, head = 6, tail = 4): string {
   if (address.length <= head + tail + 3) return address;
   return `${address.slice(0, head)}...${address.slice(-tail)}`;
 }
+
+/** Deterministic locale formatting so SSR and client hydration always match. */
+export function formatUsd(amount: number): string {
+  return `$${new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(amount)}`;
+}

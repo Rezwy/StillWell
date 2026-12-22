@@ -82,29 +82,29 @@ export function PrivacyComparison() {
           </p>
         </div>
 
-        <div className="inline-flex w-fit rounded-lg border border-stone-200 bg-[#f7f6f4] p-0.5">
+        <div className="inline-flex w-fit shrink-0 rounded-lg border border-stone-200 bg-[#f7f6f4] p-0.5">
           <button
             type="button"
             onClick={() => setView("public")}
-            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
               view === "public"
                 ? "bg-white text-stone-900 shadow-xs"
                 : "text-stone-600 hover:text-stone-900"
             }`}
           >
-            <Eye className="h-3.5 w-3.5" />
+            <Eye className="h-3.5 w-3.5 shrink-0" />
             Public BscScan
           </button>
           <button
             type="button"
             onClick={() => setView("shielded")}
-            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
               view === "shielded"
                 ? "bg-white text-stone-900 shadow-xs"
                 : "text-stone-600 hover:text-stone-900"
             }`}
           >
-            <EyeOff className="h-3.5 w-3.5" />
+            <EyeOff className="h-3.5 w-3.5 shrink-0" />
             StillWell shielded
           </button>
         </div>
