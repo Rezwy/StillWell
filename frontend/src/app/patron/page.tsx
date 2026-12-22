@@ -12,12 +12,13 @@ import {
   Droplets,
   ArrowRightLeft,
   KeyRound,
-  AlertTriangle,
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ZkProofStepper } from "@/components/ZkProofStepper";
 import { SlidingTabs } from "@/components/ui/SlidingTabs";
+import { StatusBadge } from "@/components/ui/StatusBadge";
+import { Callout, CodeChip } from "@/components/ui/Callout";
 import { usePoolSession } from "@/hooks/usePoolSession";
 import { useCampaigns } from "@/hooks/useCampaigns";
 import {
@@ -141,7 +142,7 @@ export default function PatronWellPage() {
               <button
                 type="button"
                 onClick={() => pool.discoverNotes()}
-                className="inline-flex items-center gap-1.5 rounded-md border border-stone-300 bg-white px-3.5 py-2 text-xs font-medium text-stone-800 hover:bg-[#f7f6f4]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-stone-800 ring-1 ring-stone-950/12 shadow-2xs transition-all hover:bg-[#f7f6f4]"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
                 Sync ASP notes
@@ -151,7 +152,7 @@ export default function PatronWellPage() {
                 type="button"
                 onClick={handleInit}
                 disabled={pool.initializing || !isConnected}
-                className="inline-flex items-center gap-1.5 rounded-md bg-[#c2410c] px-4 py-2 text-xs font-semibold text-white hover:bg-[#9a3412] disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#c2410c] px-4 py-2 text-xs font-semibold text-white shadow-[0_1px_2px_rgba(194,65,12,0.28),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all hover:bg-[#9a3412] disabled:cursor-not-allowed disabled:bg-stone-100 disabled:text-stone-500 disabled:shadow-none disabled:ring-1 disabled:ring-inset disabled:ring-stone-950/10"
               >
                 <KeyRound className="h-3.5 w-3.5" />
                 {pool.initializing
@@ -164,55 +165,81 @@ export default function PatronWellPage() {
           </div>
         </div>
 
-        {/* Readiness Banner */}
+        {/* Structured Readiness Diagnostics Card (replaces flat yellow alert box) */}
         {!pool.readiness.ready && (
-          <div className="mt-6 flex items-start gap-2.5 rounded-lg border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-            <div>
-              <p className="font-semibold">
-                Live ASP / Relayer endpoints not yet configured
-              </p>
-              <p className="mt-1 text-amber-800">
-                Add{" "}
-                <span className="font-mono">
-                  {pool.readiness.missing.join(", ")}
-                </span>{" "}
-                in <span className="font-mono">frontend/.env.local</span> to
-                submit live Privacy Pools v2 transactions on BNB Chain (56).
-                Verified ceremony circuits are already staged in{" "}
-                <span className="font-mono">/circuits</span>.
-              </p>
-            </div>
-          </div>
+          <Callout
+            tone="config"
+            className="mt-6"
+            title="Environment configuration required for live on-chain submission"
+            badge={
+              <StatusBadge tone="warning" dot>
+                {pool.readiness.missing.length} env vars pending
+              </StatusBadge>
+            }
+            action={
+              <StatusBadge tone="verified" dot>
+                Circuits ready (/circuits)
+              </StatusBadge>
+            }
+          >
+            Set{" "}
+            {pool.readiness.missing.map((key, i) => (
+              <span key={key}>
+                {i > 0 && " and "}
+                <CodeChip>{key}</CodeChip>
+              </span>
+            ))}{" "}
+            inside <CodeChip>frontend/.env.local</CodeChip> to broadcast live
+            Privacy Pools v2 transactions on BNB Chain (56).
+          </Callout>
         )}
 
         {/* Balances Overview */}
         <section className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-xl border border-stone-200 bg-white p-5">
-            <p className="text-xs text-stone-500">ASP active notes</p>
-            <p className="mt-2 font-mono text-2xl font-semibold text-teal-800 tabular-nums">
+          <div className="rounded-2xl bg-white p-5 ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-medium text-stone-500">
+                ASP active notes
+              </p>
+              <StatusBadge
+                tone={
+                  pool.notesSummary.active.length > 0 ? "verified" : "neutral"
+                }
+                dot
+                pulse={pool.notesSummary.active.length > 0}
+              >
+                {pool.notesSummary.active.length > 0 ? "Ready" : "Idle"}
+              </StatusBadge>
+            </div>
+            <p className="mt-2.5 font-mono text-2xl font-semibold text-teal-800 tabular-nums">
               {pool.notesSummary.active.length}
             </p>
             <p className="mt-1 text-xs text-stone-500">Ready for private gifts</p>
           </div>
-          <div className="rounded-xl border border-stone-200 bg-white p-5">
-            <p className="text-xs text-stone-500">Pending ASP review</p>
-            <p className="mt-2 font-mono text-2xl font-semibold text-stone-900 tabular-nums">
+          <div className="rounded-2xl bg-white p-5 ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
+            <p className="text-xs font-medium text-stone-500">
+              Pending ASP review
+            </p>
+            <p className="mt-2.5 font-mono text-2xl font-semibold text-stone-900 tabular-nums">
               {pool.notesSummary.pending.length}
             </p>
             <p className="mt-1 text-xs text-stone-500">Waiting for root update</p>
           </div>
-          <div className="rounded-xl border border-stone-200 bg-white p-5">
-            <p className="text-xs text-stone-500">ppUSDT yield mode</p>
-            <p className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-stone-900">
+          <div className="rounded-2xl bg-white p-5 ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
+            <p className="text-xs font-medium text-stone-500">
+              ppUSDT yield mode
+            </p>
+            <p className="mt-2.5 inline-flex items-center gap-1.5 text-sm font-semibold text-stone-900">
               <Droplets className="h-4 w-4 text-teal-600" />
               {pool.hasYieldSupport ? "Active on relayer" : "Awaiting relayer"}
             </p>
             <p className="mt-1 text-xs text-stone-500">Aave-backed shares</p>
           </div>
-          <div className="rounded-xl border border-stone-200 bg-white p-5">
-            <p className="text-xs text-stone-500">Connected wallet</p>
-            <p className="mt-2 font-mono text-sm font-semibold text-stone-900 tabular-nums">
+          <div className="rounded-2xl bg-white p-5 ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
+            <p className="text-xs font-medium text-stone-500">
+              Connected wallet
+            </p>
+            <p className="mt-2.5 font-mono text-sm font-semibold text-stone-900 tabular-nums">
               {address ? truncateAddress(address) : "Not connected"}
             </p>
             <p className="mt-1 text-xs text-stone-500">
@@ -224,7 +251,7 @@ export default function PatronWellPage() {
         <div className="mt-8 grid gap-8 lg:grid-cols-12">
           {/* Left: Deposit / Swap Actions + Notes */}
           <div className="space-y-6 lg:col-span-7">
-            <section className="rounded-xl border border-stone-200 bg-white p-6">
+            <section className="rounded-2xl bg-white p-6 ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-base font-semibold text-stone-900">
                   Add clean funds to your well
@@ -325,7 +352,7 @@ export default function PatronWellPage() {
               <button
                 type="button"
                 onClick={handleShieldAction}
-                className="mt-5 w-full rounded-md bg-[#c2410c] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#9a3412]"
+                className="mt-5 w-full rounded-xl bg-[#c2410c] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(194,65,12,0.28),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all hover:bg-[#9a3412] active:scale-[0.99]"
               >
                 {actionTab === "deposit"
                   ? `Shield ${amount} ${token}`
@@ -333,7 +360,9 @@ export default function PatronWellPage() {
               </button>
 
               {actionNotice && (
-                <p className="mt-3 text-xs text-stone-600">{actionNotice}</p>
+                <Callout tone="info" className="mt-3.5">
+                  {actionNotice}
+                </Callout>
               )}
 
               <div className="mt-4">
@@ -342,12 +371,21 @@ export default function PatronWellPage() {
             </section>
 
             {/* Notes List */}
-            <section className="rounded-xl border border-stone-200 bg-white p-6">
-              <h2 className="text-base font-semibold text-stone-900">
-                Shielded notes ledger
-              </h2>
+            <section className="rounded-2xl bg-white p-6 ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-base font-semibold text-stone-900">
+                  Shielded notes ledger
+                </h2>
+                <StatusBadge
+                  tone={pool.notes.length > 0 ? "verified" : "neutral"}
+                  dot
+                  count={pool.notes.length}
+                >
+                  Synced
+                </StatusBadge>
+              </div>
               {pool.notes.length === 0 ? (
-                <div className="mt-4 rounded-lg border border-dashed border-stone-300 bg-[#f7f6f4]/50 p-6 text-center">
+                <div className="mt-4 rounded-xl border border-dashed border-stone-300 bg-[#f7f6f4]/50 p-6 text-center">
                   <ShieldCheck className="mx-auto h-6 w-6 text-stone-400" />
                   <p className="mt-2 text-sm font-medium text-stone-700">
                     No synced notes yet
@@ -372,17 +410,18 @@ export default function PatronWellPage() {
                           Token: {truncateAddress(String(note.tokenId))}
                         </p>
                       </div>
-                      <span
-                        className={`rounded px-2 py-0.5 font-mono text-[11px] font-medium ${
+                      <StatusBadge
+                        tone={
                           String(note.status) === "ACTIVE"
-                            ? "bg-teal-100 text-teal-900"
+                            ? "verified"
                             : String(note.status) === "PENDING"
-                              ? "bg-amber-100 text-amber-900"
-                              : "bg-stone-100 text-stone-700"
-                        }`}
+                              ? "warning"
+                              : "neutral"
+                        }
+                        dot
                       >
                         {String(note.status)}
-                      </span>
+                      </StatusBadge>
                     </li>
                   ))}
                 </ul>
@@ -392,15 +431,17 @@ export default function PatronWellPage() {
 
           {/* Right: Encrypted Backup + Local Activity */}
           <div className="space-y-6 lg:col-span-5">
-            <section className="rounded-xl border border-stone-200 bg-[#f7f6f4] p-6">
-              <h2 className="text-base font-semibold text-stone-900">
-                Encrypted note backup
-              </h2>
+            <section className="rounded-2xl bg-[#f7f6f4] p-6 ring-1 ring-inset ring-stone-950/[0.06]">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-base font-semibold text-stone-900">
+                  Encrypted note backup
+                </h2>
+                <StatusBadge tone="neutral">AEAD</StatusBadge>
+              </div>
               <p className="mt-1 text-xs leading-relaxed text-stone-600">
                 Export or restore your shielded state locally using{" "}
-                <span className="font-mono">XChaCha20-Poly1305</span> + scrypt
-                from the Privacy Pools v2 SDK. Your passphrase never leaves your
-                browser.
+                <CodeChip>XChaCha20-Poly1305</CodeChip> + scrypt from the
+                Privacy Pools v2 SDK. Your passphrase never leaves your browser.
               </p>
 
               <div className="mt-4">
@@ -447,11 +488,13 @@ export default function PatronWellPage() {
               </div>
 
               {backupNotice && (
-                <p className="mt-3 text-xs text-stone-700">{backupNotice}</p>
+                <Callout tone="info" className="mt-3.5">
+                  {backupNotice}
+                </Callout>
               )}
             </section>
 
-            <section className="rounded-xl border border-stone-200 bg-white p-6">
+            <section className="rounded-2xl bg-white p-6 ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
               <h2 className="text-base font-semibold text-stone-900">
                 Recent patronage log
               </h2>

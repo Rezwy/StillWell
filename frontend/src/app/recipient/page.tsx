@@ -4,13 +4,21 @@ import { useState } from "react";
 import Link from "next/link";
 import { useAccount } from "wagmi";
 import type { Address } from "viem";
-import { ShieldCheck, Plus, ArrowUpRight, Send } from "lucide-react";
+import {
+  ShieldCheck,
+  Plus,
+  ArrowUpRight,
+  Send,
+  ChevronDown,
+} from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PrivacyLeakageGuard } from "@/components/PrivacyLeakageGuard";
 import { ZkProofStepper } from "@/components/ZkProofStepper";
 import { SlidingTabs } from "@/components/ui/SlidingTabs";
 import { Switch } from "@/components/ui/Switch";
+import { StatusBadge } from "@/components/ui/StatusBadge";
+import { Callout } from "@/components/ui/Callout";
 import { usePoolSession } from "@/hooks/usePoolSession";
 import { useCampaigns } from "@/hooks/useCampaigns";
 import { usePrivacyGuard } from "@/hooks/usePrivacyGuard";
@@ -160,7 +168,7 @@ export default function RecipientDeskPage() {
             {tab === "claim" ? (
               <form
                 onSubmit={handlePrepareClaim}
-                className="space-y-5 rounded-xl border border-stone-200 bg-white p-6"
+                className="space-y-5 rounded-2xl bg-white p-6 ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)]"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -172,10 +180,18 @@ export default function RecipientDeskPage() {
                       BNB address avoids linking gas from your personal wallet.
                     </p>
                   </div>
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded bg-teal-50 px-2 py-0.5 text-xs font-medium text-teal-800">
-                    <ShieldCheck className="h-3.5 w-3.5" />
-                    {pool.notesSummary.active.length} active
-                  </span>
+                  <StatusBadge
+                    tone={
+                      pool.notesSummary.active.length > 0
+                        ? "verified"
+                        : "neutral"
+                    }
+                    dot
+                    pulse={pool.notesSummary.active.length > 0}
+                    count={pool.notesSummary.active.length}
+                  >
+                    Active notes
+                  </StatusBadge>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -186,18 +202,21 @@ export default function RecipientDeskPage() {
                     >
                       Asset
                     </label>
-                    <select
-                      id="claim-token"
-                      value={tokenSymbol}
-                      onChange={(e) =>
-                        setTokenSymbol(e.target.value as SupportedTokenSymbol)
-                      }
-                      className="mt-1.5 w-full rounded-md border border-stone-200 bg-white px-3 py-2 text-sm text-stone-900 focus:border-[#c2410c] focus:outline-none"
-                    >
-                      <option value="USDT">USDT</option>
-                      <option value="FDUSD">FDUSD</option>
-                      <option value="BNB">BNB</option>
-                    </select>
+                    <div className="relative mt-1.5">
+                      <select
+                        id="claim-token"
+                        value={tokenSymbol}
+                        onChange={(e) =>
+                          setTokenSymbol(e.target.value as SupportedTokenSymbol)
+                        }
+                        className="select-clean w-full appearance-none rounded-lg border border-stone-200 bg-white py-2 pl-3 pr-9 text-sm font-medium text-stone-900 shadow-2xs focus:border-[#c2410c] focus:outline-none focus:ring-2 focus:ring-orange-700/15"
+                      >
+                        <option value="USDT">USDT (Tether USD)</option>
+                        <option value="FDUSD">FDUSD (First Digital)</option>
+                        <option value="BNB">BNB (Native)</option>
+                      </select>
+                      <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+                    </div>
                   </div>
 
                   <div>
@@ -303,22 +322,20 @@ export default function RecipientDeskPage() {
 
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#c2410c] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#9a3412]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#c2410c] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(194,65,12,0.28),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all hover:bg-[#9a3412] active:scale-[0.99]"
                 >
                   <Send className="h-4 w-4" />
                   Prepare clean-funds claim
                 </button>
 
-                {claimNotice && (
-                  <p className="text-xs text-stone-600">{claimNotice}</p>
-                )}
+                {claimNotice && <Callout tone="info">{claimNotice}</Callout>}
 
                 <ZkProofStepper progress={pool.proofProgress} />
               </form>
             ) : (
               <form
                 onSubmit={handleCreateCampaign}
-                className="space-y-4 rounded-xl border border-stone-200 bg-white p-6"
+                className="space-y-4 rounded-2xl bg-white p-6 ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)]"
               >
                 <h2 className="text-base font-semibold text-stone-900">
                   Publish a StillWell campaign
@@ -371,20 +388,23 @@ export default function RecipientDeskPage() {
                     >
                       Category
                     </label>
-                    <select
-                      id="camp-category"
-                      value={category}
-                      onChange={(e) =>
-                        setCategory(e.target.value as CampaignCategory)
-                      }
-                      className="mt-1.5 w-full rounded-md border border-stone-200 bg-white px-3 py-2 text-sm text-stone-900 focus:border-[#c2410c] focus:outline-none"
-                    >
-                      {CATEGORIES.map((c) => (
-                        <option key={c} value={c}>
-                          {c}
-                        </option>
-                      ))}
-                    </select>
+                    <div className="relative mt-1.5">
+                      <select
+                        id="camp-category"
+                        value={category}
+                        onChange={(e) =>
+                          setCategory(e.target.value as CampaignCategory)
+                        }
+                        className="select-clean w-full appearance-none rounded-lg border border-stone-200 bg-white py-2 pl-3 pr-9 text-sm font-medium text-stone-900 shadow-2xs focus:border-[#c2410c] focus:outline-none focus:ring-2 focus:ring-orange-700/15"
+                      >
+                        {CATEGORIES.map((c) => (
+                          <option key={c} value={c}>
+                            {c}
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+                    </div>
                   </div>
                   <div>
                     <label
@@ -456,22 +476,27 @@ export default function RecipientDeskPage() {
 
                 <button
                   type="submit"
-                  className="w-full rounded-md bg-stone-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-stone-800"
+                  className="w-full rounded-xl bg-[#1c1917] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(0,0,0,0.14),inset_0_1px_0_rgba(255,255,255,0.14)] transition-all hover:bg-stone-800 active:scale-[0.99]"
                 >
                   Publish campaign
                 </button>
 
                 {createdSlug && (
-                  <div className="flex items-center justify-between rounded-lg border border-teal-200 bg-teal-50 p-3 text-xs text-teal-900">
-                    <span>Campaign published to catalog.</span>
-                    <Link
-                      href={`/campaign/${createdSlug}`}
-                      className="inline-flex items-center gap-1 font-semibold hover:underline"
-                    >
-                      Open campaign
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
+                  <Callout
+                    tone="success"
+                    title="Campaign published to catalog"
+                    action={
+                      <Link
+                        href={`/campaign/${createdSlug}`}
+                        className="inline-flex items-center gap-1 rounded-full bg-teal-700 px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-teal-800"
+                      >
+                        Open campaign
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </Link>
+                    }
+                  >
+                    Your campaign is now live in the StillWell Explore catalog.
+                  </Callout>
                 )}
               </form>
             )}
@@ -481,7 +506,7 @@ export default function RecipientDeskPage() {
           <aside className="space-y-5 lg:col-span-5">
             <PrivacyLeakageGuard result={privacyResult} />
 
-            <div className="rounded-xl border border-stone-200 bg-[#f7f6f4] p-5 text-xs text-stone-600">
+            <div className="rounded-2xl bg-[#f7f6f4] p-5 text-xs text-stone-600 ring-1 ring-inset ring-stone-950/[0.06]">
               <h3 className="flex items-center gap-1.5 font-semibold text-stone-900">
                 <ShieldCheck className="h-4 w-4 text-teal-700" />
                 Why ASP clean-funds matter for grantees

@@ -3,6 +3,7 @@
 import { ShieldCheck, AlertTriangle, ShieldAlert } from "lucide-react";
 import type { PrivacyGuardResult } from "@/lib/privacy-guard";
 import { NumberTicker } from "@/components/ui/NumberTicker";
+import { StatusBadge } from "@/components/ui/StatusBadge";
 
 export function PrivacyLeakageGuard({
   result,
@@ -13,24 +14,24 @@ export function PrivacyLeakageGuard({
     result.level === "Strong"
       ? {
           bar: "bg-teal-600",
-          badge: "bg-teal-100 text-teal-900",
-          border: "border-teal-200",
+          badgeTone: "verified" as const,
+          ring: "ring-teal-600/20",
         }
       : result.level === "Moderate"
         ? {
             bar: "bg-amber-500",
-            badge: "bg-amber-100 text-amber-900",
-            border: "border-amber-200",
+            badgeTone: "warning" as const,
+            ring: "ring-amber-500/25",
           }
         : {
             bar: "bg-red-600",
-            badge: "bg-red-100 text-red-900",
-            border: "border-red-200",
+            badgeTone: "danger" as const,
+            ring: "ring-red-500/25",
           };
 
   return (
     <div
-      className={`rounded-xl border ${tone.border} bg-white p-5 transition-colors duration-300`}
+      className={`rounded-2xl bg-white p-5 ring-1 ${tone.ring} shadow-[0_1px_3px_rgba(28,25,23,0.04)] transition-all duration-300`}
     >
       <div className="flex items-start justify-between gap-3">
         <div>
@@ -42,16 +43,14 @@ export function PrivacyLeakageGuard({
           </p>
         </div>
 
-        <div className="text-right">
-          <p className="font-mono text-2xl font-semibold text-stone-900 tabular-nums">
+        <div className="flex flex-col items-end gap-1 text-right">
+          <p className="font-mono text-2xl font-semibold leading-none text-stone-900 tabular-nums">
             <NumberTicker value={result.score} />
             <span className="text-xs font-normal text-stone-500">/100</span>
           </p>
-          <span
-            className={`inline-block rounded px-2 py-0.5 text-[11px] font-medium transition-colors ${tone.badge}`}
-          >
+          <StatusBadge tone={tone.badgeTone} dot>
             {result.level}
-          </span>
+          </StatusBadge>
         </div>
       </div>
 

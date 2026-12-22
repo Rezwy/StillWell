@@ -2,11 +2,14 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ShieldCheck, Droplets, ArrowUpRight } from "lucide-react";
+import { Droplets, ArrowUpRight, Plus } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { HeroWater3D } from "@/components/HeroWater3D";
 import { PrivacyComparison } from "@/components/PrivacyComparison";
+import { HeroAnnouncementPill } from "@/components/ui/HeroAnnouncementPill";
 import { SlidingTabs } from "@/components/ui/SlidingTabs";
+import { StatusBadge } from "@/components/ui/StatusBadge";
 import { useCampaigns } from "@/hooks/useCampaigns";
 import type { CampaignCategory } from "@/lib/campaigns";
 import { formatUsd } from "@/lib/tokens";
@@ -34,63 +37,15 @@ export default function HomePage() {
     <div className="flex min-h-screen flex-col bg-white">
       <Navbar />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6">
-        {/* Editorial Hero with calm concentric "still well" water ripple */}
-        <section className="relative overflow-hidden py-16 sm:py-20">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 600 400"
-            fill="none"
-            className="pointer-events-none absolute -right-24 -top-12 hidden h-[440px] w-[620px] opacity-70 lg:block"
-          >
-            <circle
-              cx="360"
-              cy="195"
-              r="76"
-              stroke="#E7E5E4"
-              strokeWidth="1.2"
-              className="animate-ripple-slow"
-            />
-            <circle
-              cx="360"
-              cy="195"
-              r="128"
-              stroke="#E7E5E4"
-              strokeWidth="1"
-              className="animate-ripple-slower"
-            />
-            <circle
-              cx="360"
-              cy="195"
-              r="182"
-              stroke="#F5F5F4"
-              strokeWidth="1"
-            />
-            <circle
-              cx="360"
-              cy="195"
-              r="236"
-              stroke="#F5F5F4"
-              strokeWidth="1"
-            />
-            {/* Quiet warm terracotta droplet anchor echoing the StillWell logo */}
-            <path
-              d="M360 176C360 176 347 191.5 347 200.5C347 207.7 352.8 213.5 360 213.5C367.2 213.5 373 207.7 373 200.5C373 191.5 360 176 360 176Z"
-              fill="#C2410C"
-              fillOpacity="0.14"
-              stroke="#C2410C"
-              strokeOpacity="0.35"
-              strokeWidth="1.2"
-            />
-          </svg>
+      {/* Full-bleed Editorial Hero with Interactive 3D Sculptural Still-Well Canvas */}
+      <section className="relative overflow-hidden border-b border-stone-200/70">
+        <HeroWater3D />
 
-          <div className="relative z-10 max-w-2xl">
-            <p className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-medium text-teal-800">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Privacy Pools v2 on BNB Chain
-            </p>
+        <div className="relative z-10 mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+          <div className="max-w-2xl">
+            <HeroAnnouncementPill href="#privacy-architecture" />
 
-            <h1 className="mt-5 text-4xl font-bold tracking-tight text-stone-900 sm:text-5xl">
+            <h1 className="mt-6 text-4xl font-bold tracking-tight text-stone-950 sm:text-5xl sm:leading-[1.1]">
               Fund public goods quietly. Keep your principal earning.
             </h1>
 
@@ -103,31 +58,36 @@ export default function HomePage() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#campaigns"
-                className="rounded-md bg-[#c2410c] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#9a3412]"
+                className="inline-flex items-center justify-center rounded-full bg-[#c2410c] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(194,65,12,0.28),inset_0_1px_0_rgba(255,255,255,0.22)] transition-all hover:bg-[#9a3412] active:scale-[0.99]"
               >
                 Explore campaigns
               </a>
               <Link
                 href="/patron"
-                className="rounded-md border border-stone-300 bg-white px-4 py-2.5 text-sm font-medium text-stone-800 transition-colors hover:bg-[#f7f6f4]"
+                className="inline-flex items-center justify-center rounded-full bg-white/90 px-5 py-2.5 text-sm font-semibold text-stone-900 ring-1 ring-stone-950/12 shadow-[0_1px_2px_rgba(28,25,23,0.05)] backdrop-blur-xs transition-all hover:bg-[#f7f6f4] hover:ring-stone-950/20"
               >
                 Open Shielded Well
               </Link>
               <Link
                 href="/recipient"
-                className="px-2 py-2 text-sm font-medium text-stone-600 hover:text-stone-900"
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-stone-600 transition-colors hover:text-stone-950"
               >
+                <Plus className="h-3.5 w-3.5" />
                 Create campaign
               </Link>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-14 sm:px-6">
         {/* Interactive Public vs Shielded Comparison */}
-        <PrivacyComparison />
+        <div id="privacy-architecture" className="scroll-mt-24">
+          <PrivacyComparison />
+        </div>
 
         {/* Campaign Catalog */}
-        <section id="campaigns" className="mt-16">
+        <section id="campaigns" className="mt-16 scroll-mt-24">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 className="text-2xl font-semibold tracking-tight text-stone-900">
@@ -165,22 +125,21 @@ export default function HomePage() {
               return (
                 <article
                   key={campaign.slug}
-                  className="flex flex-col justify-between rounded-xl border border-stone-200 bg-white p-6 transition-colors hover:border-stone-300"
+                  className="group flex flex-col justify-between rounded-2xl bg-white p-6 ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:ring-stone-950/15 hover:shadow-[0_10px_28px_rgba(28,25,23,0.06)]"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="rounded bg-[#f7f6f4] px-2 py-0.5 text-xs font-medium text-stone-700">
+                      <StatusBadge tone="neutral">
                         {campaign.category}
-                      </span>
+                      </StatusBadge>
                       {campaign.aspVerified && (
-                        <span className="inline-flex items-center gap-1 text-xs font-medium text-teal-700">
-                          <ShieldCheck className="h-3.5 w-3.5" />
+                        <StatusBadge tone="verified" dot>
                           ASP clean-funds
-                        </span>
+                        </StatusBadge>
                       )}
                     </div>
 
-                    <h3 className="mt-3.5 text-lg font-semibold text-stone-900">
+                    <h3 className="mt-4 text-lg font-semibold tracking-tight text-stone-900">
                       {campaign.title}
                     </h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-stone-600">
@@ -200,31 +159,31 @@ export default function HomePage() {
                           </span>
                         )}
                       </div>
-                      <span className="inline-flex items-center gap-1 font-mono text-teal-800 tabular-nums">
-                        <Droplets className="h-3.5 w-3.5" />
+                      <span className="inline-flex items-center gap-1 rounded-full bg-teal-50/70 px-2 py-0.5 font-mono text-[11px] font-medium text-teal-800 ring-1 ring-inset ring-teal-600/15 tabular-nums">
+                        <Droplets className="h-3 w-3" />
                         {formatUsd(campaign.yieldPrincipalUsd)} ppUSDT
                       </span>
                     </div>
 
                     {campaign.targetUsd && (
-                      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-stone-100">
+                      <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-stone-100">
                         <div
-                          className="h-full bg-[#c2410c]"
+                          className="h-full rounded-full bg-[#c2410c] transition-all duration-500"
                           style={{ width: `${progressPct}%` }}
                         />
                       </div>
                     )}
 
                     <div className="mt-4 flex items-center justify-between">
-                      <span className="text-xs text-stone-500">
+                      <span className="text-xs font-medium text-stone-500">
                         {campaign.recipientLabel}
                       </span>
                       <Link
                         href={`/campaign/${campaign.slug}`}
-                        className="inline-flex items-center gap-1 text-sm font-medium text-[#c2410c] hover:text-[#9a3412]"
+                        className="inline-flex items-center gap-1 text-sm font-semibold text-[#c2410c] transition-colors group-hover:text-[#9a3412]"
                       >
                         Support privately
-                        <ArrowUpRight className="h-4 w-4" />
+                        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </Link>
                     </div>
                   </div>

@@ -4,10 +4,7 @@ import Link from "next/link";
 import { use, useMemo, useState } from "react";
 import {
   ArrowLeft,
-  ShieldCheck,
   Droplets,
-  AlertTriangle,
-  Info,
 } from "lucide-react";
 import { useAccount } from "wagmi";
 import { Navbar } from "@/components/Navbar";
@@ -15,6 +12,8 @@ import { Footer } from "@/components/Footer";
 import { ZkProofStepper } from "@/components/ZkProofStepper";
 import { SlidingTabs } from "@/components/ui/SlidingTabs";
 import { NumberTicker } from "@/components/ui/NumberTicker";
+import { StatusBadge } from "@/components/ui/StatusBadge";
+import { Callout, CodeChip } from "@/components/ui/Callout";
 import { useCampaigns } from "@/hooks/useCampaigns";
 import { usePoolSession } from "@/hooks/usePoolSession";
 import {
@@ -204,17 +203,12 @@ export default function CampaignDetailPage({
           {/* Left: Story & Campaign Metrics */}
           <div className="lg:col-span-7">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded bg-[#f7f6f4] px-2.5 py-0.5 text-xs font-medium text-stone-700">
-                {campaign.category}
-              </span>
-              <span className="inline-flex items-center gap-1 rounded bg-teal-50 px-2.5 py-0.5 text-xs font-medium text-teal-800">
-                <ShieldCheck className="h-3.5 w-3.5" />
+              <StatusBadge tone="neutral">{campaign.category}</StatusBadge>
+              <StatusBadge tone="verified" dot pulse>
                 ASP clean-funds enabled
-              </span>
+              </StatusBadge>
               {campaign.isDemo && (
-                <span className="rounded border border-stone-200 px-2 py-0.5 text-xs text-stone-500">
-                  Sample listing
-                </span>
+                <StatusBadge tone="brand">Sample listing</StatusBadge>
               )}
             </div>
 
@@ -226,7 +220,7 @@ export default function CampaignDetailPage({
               {campaign.description}
             </p>
 
-            <div className="mt-8 grid gap-4 rounded-xl border border-stone-200 bg-[#f7f6f4] p-5 sm:grid-cols-3">
+            <div className="mt-8 grid gap-4 rounded-2xl bg-[#f7f6f4] p-5 ring-1 ring-inset ring-stone-950/[0.06] sm:grid-cols-3">
               <div>
                 <p className="text-xs text-stone-500">Direct gifts received</p>
                 <p className="mt-1 font-mono text-xl font-semibold text-stone-900 tabular-nums">
@@ -258,7 +252,7 @@ export default function CampaignDetailPage({
               </div>
             </div>
 
-            <div className="mt-6 rounded-xl border border-stone-200 p-5">
+            <div className="mt-6 rounded-2xl bg-white p-5 ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
               <h2 className="text-sm font-semibold text-stone-900">
                 How this campaign protects both sides
               </h2>
@@ -273,10 +267,7 @@ export default function CampaignDetailPage({
                 </li>
                 <li>
                   Recipients claim payouts through{" "}
-                  <code className="rounded bg-stone-100 px-1 py-0.5 font-mono text-xs">
-                    PrivacyPoolRelay
-                  </code>{" "}
-                  to a fresh 0 BNB wallet.
+                  <CodeChip>PrivacyPoolRelay</CodeChip> to a fresh 0 BNB wallet.
                 </li>
               </ul>
             </div>
@@ -284,7 +275,7 @@ export default function CampaignDetailPage({
 
           {/* Right: Dual Patronage Box */}
           <aside className="lg:col-span-5">
-            <div className="sticky top-24 rounded-xl border border-stone-200 bg-white p-5">
+            <div className="sticky top-24 rounded-2xl bg-white p-5 ring-1 ring-stone-950/[0.08] shadow-[0_2px_12px_rgba(28,25,23,0.05)]">
               <SlidingTabs
                 layoutId="campaign-patronage-mode"
                 fullWidth
@@ -377,21 +368,22 @@ export default function CampaignDetailPage({
                     </div>
 
                     {isCustomRisk && (
-                      <p className="mt-2 flex items-start gap-1.5 rounded-md border border-amber-200 bg-amber-50 p-2 text-xs text-amber-900">
-                        <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                        <span>
-                          Custom amounts weaken your anonymity set. Standard
-                          tiers ($5, $10, $25, $50, $100) make deposit/claim
-                          matching harder.
-                        </span>
-                      </p>
+                      <Callout
+                        tone="warning"
+                        title="Non-standard denomination"
+                        className="mt-2.5"
+                      >
+                        Custom amounts weaken your anonymity set. Standard tiers
+                        ($5, $10, $25, $50, $100) make deposit/claim matching
+                        harder.
+                      </Callout>
                     )}
                   </div>
 
                   <button
                     type="button"
                     onClick={handleDirectGift}
-                    className="w-full rounded-md bg-[#c2410c] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#9a3412]"
+                    className="w-full rounded-xl bg-[#c2410c] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(194,65,12,0.28),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all hover:bg-[#9a3412] active:scale-[0.99]"
                   >
                     Send ${effectiveAmount} privately
                   </button>
@@ -470,7 +462,7 @@ export default function CampaignDetailPage({
                   <button
                     type="button"
                     onClick={handleYieldPledge}
-                    className="w-full rounded-md bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-800"
+                    className="w-full rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(13,148,136,0.28),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all hover:bg-teal-800 active:scale-[0.99]"
                   >
                     Stake {principalNumber || 0} USDT into ppUSDT
                   </button>
@@ -478,10 +470,9 @@ export default function CampaignDetailPage({
               )}
 
               {actionNotice && (
-                <div className="mt-4 flex items-start gap-2 rounded-lg border border-stone-200 bg-[#f7f6f4] p-3 text-xs text-stone-700">
-                  <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-stone-500" />
-                  <span>{actionNotice}</span>
-                </div>
+                <Callout tone="info" className="mt-4">
+                  {actionNotice}
+                </Callout>
               )}
 
               <div className="mt-4">

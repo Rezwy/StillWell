@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Eye, EyeOff, ShieldCheck, AlertTriangle, Wallet } from "lucide-react";
 import { SlidingTabs } from "@/components/ui/SlidingTabs";
 import { DecryptedText } from "@/components/ui/DecryptedText";
+import { StatusBadge } from "@/components/ui/StatusBadge";
 
 const PRIVACY_MATRIX = [
   {
@@ -74,7 +75,7 @@ export function PrivacyComparison() {
   const isShielded = view === "shielded";
 
   return (
-    <section className="overflow-hidden rounded-xl border border-stone-200 bg-white">
+    <section className="overflow-hidden rounded-2xl bg-white ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
       <div className="flex flex-col gap-4 border-b border-stone-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-base font-semibold text-stone-900">
@@ -317,15 +318,18 @@ export function PrivacyComparison() {
               <li key={row.aspect} className="py-2.5 text-xs">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-medium text-stone-900">{row.aspect}</span>
-                  <span
-                    className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-medium ${
+                  <StatusBadge
+                    tone={
                       row.status === "Private" || row.status === "ASP Verified"
-                        ? "bg-teal-100 text-teal-800"
-                        : "bg-stone-200 text-stone-700"
-                    }`}
+                        ? "verified"
+                        : "neutral"
+                    }
+                    dot={
+                      row.status === "Private" || row.status === "ASP Verified"
+                    }
                   >
                     {row.status}
-                  </span>
+                  </StatusBadge>
                 </div>
                 <p className="mt-1 text-stone-600">{row.detail}</p>
               </li>
