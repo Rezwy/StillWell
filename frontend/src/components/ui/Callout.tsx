@@ -88,7 +88,7 @@ export function Callout({
             {(title || badge) && (
               <div className="flex flex-wrap items-center gap-2">
                 {title && (
-                  <p className="text-xs font-semibold text-stone-900">
+                  <p className="text-sm font-semibold text-stone-900">
                     {title}
                   </p>
                 )}
@@ -98,7 +98,7 @@ export function Callout({
             <div
               className={`${
                 title || badge ? "mt-1" : ""
-              } text-xs leading-relaxed text-stone-600`}
+              } text-[13px] leading-relaxed text-stone-600`}
             >
               {children}
             </div>
@@ -114,7 +114,7 @@ export function Callout({
 /** Crisp inline code chip matching Coss UI / Stripe docs */
 export function CodeChip({ children }: { children: ReactNode }) {
   return (
-    <code className="inline-flex items-center rounded-[5px] bg-[#f7f6f4] px-1.5 py-0.5 font-mono text-[11px] font-medium text-stone-800 ring-1 ring-inset ring-stone-950/[0.08]">
+    <code className="inline-flex items-center rounded-[5px] bg-[#f7f6f4] px-1.5 py-0.5 font-mono text-xs font-medium text-stone-800 ring-1 ring-inset ring-stone-950/[0.08]">
       {children}
     </code>
   );

@@ -42,7 +42,7 @@ export function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative rounded-full px-3.5 py-1 text-xs font-semibold transition-colors ${
+                  className={`relative rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors ${
                     active
                       ? "text-stone-950"
                       : "text-stone-600 hover:text-stone-900"
@@ -95,7 +95,7 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`rounded-lg px-3 py-2 text-sm font-medium ${
+                  className={`rounded-lg px-3 py-2 text-[15px] font-medium ${
                     active
                       ? "bg-[#f7f6f4] font-semibold text-stone-950 ring-1 ring-inset ring-stone-950/[0.06]"
                       : "text-stone-600 hover:bg-stone-50"

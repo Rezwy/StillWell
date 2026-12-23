@@ -9,7 +9,7 @@ export function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-start sm:justify-between sm:px-6">
         <div className="max-w-sm">
           <StillWellLogo />
-          <p className="mt-2.5 text-xs leading-relaxed text-stone-600">
+          <p className="mt-2.5 text-sm leading-relaxed text-stone-600">
             Shielded patronage and no-loss private grants on BNB Chain. Built
             with{" "}
             <span className="font-medium text-stone-800">
@@ -19,7 +19,7 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-8 text-xs text-stone-600">
+        <div className="flex flex-wrap gap-8 text-sm text-stone-600">
           <div>
             <p className="font-semibold text-stone-900">Pages</p>
             <ul className="mt-2 space-y-1.5">
@@ -43,7 +43,7 @@ export function Footer() {
 
           <div>
             <p className="font-semibold text-stone-900">BNB Chain (56) Core</p>
-            <ul className="mt-2 space-y-1.5 font-mono text-[11px] tabular-nums">
+            <ul className="mt-2 space-y-1.5 font-mono text-xs tabular-nums">
               <li>PoolVault: {truncateAddress(BNB_DEPLOYMENT.poolAddress)}</li>
               <li>Entrypoint: {truncateAddress(BNB_DEPLOYMENT.entrypointAddress)}</li>
               <li>ASPRegistry: {truncateAddress(BNB_DEPLOYMENT.aspRegistryAddress)}</li>

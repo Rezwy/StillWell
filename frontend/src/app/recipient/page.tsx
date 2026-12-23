@@ -139,10 +139,10 @@ export default function RecipientDeskPage() {
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight text-stone-900">
+            <h1 className="text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl">
               Recipient Desk
             </h1>
-            <p className="mt-1 text-sm text-stone-600">
+            <p className="mt-1.5 text-sm text-stone-600 sm:text-base">
               Claim ASP-verified clean funds to a fresh 0 BNB wallet or publish
               a new campaign.
             </p>
@@ -172,10 +172,10 @@ export default function RecipientDeskPage() {
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h2 className="text-base font-semibold text-stone-900">
+                    <h2 className="text-lg font-semibold text-stone-900">
                       Relayed withdrawal via PrivacyPoolRelay
                     </h2>
-                    <p className="mt-0.5 text-xs text-stone-600">
+                    <p className="mt-0.5 text-[13px] text-stone-600">
                       Only ASP-approved notes can exit. Claiming to a fresh 0
                       BNB address avoids linking gas from your personal wallet.
                     </p>
@@ -198,7 +198,7 @@ export default function RecipientDeskPage() {
                   <div>
                     <label
                       htmlFor="claim-token"
-                      className="block text-xs font-medium text-stone-700"
+                      className="block text-[13px] font-medium text-stone-700"
                     >
                       Asset
                     </label>
@@ -209,7 +209,7 @@ export default function RecipientDeskPage() {
                         onChange={(e) =>
                           setTokenSymbol(e.target.value as SupportedTokenSymbol)
                         }
-                        className="select-clean w-full appearance-none rounded-lg border border-stone-200 bg-white py-2 pl-3 pr-9 text-sm font-medium text-stone-900 shadow-2xs focus:border-[#c2410c] focus:outline-none focus:ring-2 focus:ring-orange-700/15"
+                        className="select-clean w-full appearance-none rounded-lg border border-stone-200 bg-white py-2 pl-3 pr-9 text-[15px] font-medium text-stone-900 shadow-2xs focus:border-[#c2410c] focus:outline-none focus:ring-2 focus:ring-orange-700/15"
                       >
                         <option value="USDT">USDT (Tether USD)</option>
                         <option value="FDUSD">FDUSD (First Digital)</option>
@@ -222,12 +222,12 @@ export default function RecipientDeskPage() {
                   <div>
                     <label
                       htmlFor="claim-amount"
-                      className="block text-xs font-medium text-stone-700"
+                      className="block text-[13px] font-medium text-stone-700"
                     >
                       Amount (USD equivalent)
                     </label>
                     <div className="relative mt-1.5">
-                      <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 font-mono text-xs text-stone-400">
+                      <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 font-mono text-[13px] text-stone-400">
                         $
                       </span>
                       <input
@@ -237,9 +237,9 @@ export default function RecipientDeskPage() {
                         step="any"
                         value={withdrawAmount}
                         onChange={(e) => setWithdrawAmount(e.target.value)}
-                        className="w-full rounded-md border border-stone-200 py-2 pl-7 pr-14 font-mono text-sm text-stone-900 focus:border-[#c2410c] focus:outline-none focus:ring-2 focus:ring-orange-700/15 tabular-nums"
+                        className="w-full rounded-md border border-stone-200 py-2 pl-7 pr-14 font-mono text-[15px] text-stone-900 focus:border-[#c2410c] focus:outline-none focus:ring-2 focus:ring-orange-700/15 tabular-nums"
                       />
-                      <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 font-mono text-[11px] font-medium text-stone-400">
+                      <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 font-mono text-xs font-medium text-stone-400">
                         USD
                       </span>
                     </div>
@@ -249,7 +249,7 @@ export default function RecipientDeskPage() {
                           key={tier}
                           type="button"
                           onClick={() => setWithdrawAmount(String(tier))}
-                          className="rounded border border-stone-200 px-2 py-0.5 font-mono text-[11px] text-stone-600 hover:bg-[#f7f6f4] tabular-nums"
+                          className="rounded border border-stone-200 px-2 py-0.5 font-mono text-xs text-stone-600 hover:bg-[#f7f6f4] tabular-nums"
                         >
                           ${tier}
                         </button>
@@ -261,7 +261,7 @@ export default function RecipientDeskPage() {
                 <div>
                   <label
                     htmlFor="fresh-address"
-                    className="block text-xs font-medium text-stone-700"
+                    className="block text-[13px] font-medium text-stone-700"
                   >
                     Fresh recipient wallet address (0 BNB recommended)
                   </label>
@@ -271,11 +271,11 @@ export default function RecipientDeskPage() {
                     value={freshAddress}
                     onChange={(e) => setFreshAddress(e.target.value)}
                     placeholder="0x..."
-                    className="mt-1.5 w-full rounded-md border border-stone-200 px-3 py-2 font-mono text-sm text-stone-900 placeholder:text-stone-400 focus:border-[#c2410c] focus:outline-none"
+                    className="mt-1.5 w-full rounded-md border border-stone-200 px-3 py-2 font-mono text-[15px] text-stone-900 placeholder:text-stone-400 focus:border-[#c2410c] focus:outline-none"
                   />
                 </div>
 
-                <div className="space-y-3.5 rounded-lg border border-stone-200 bg-[#f7f6f4] p-4 text-xs">
+                <div className="space-y-3.5 rounded-lg border border-stone-200 bg-[#f7f6f4] p-4 text-[13px]">
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <label
@@ -322,7 +322,7 @@ export default function RecipientDeskPage() {
 
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#c2410c] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(194,65,12,0.28),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all hover:bg-[#9a3412] active:scale-[0.99]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#c2410c] px-4 py-2.5 text-[15px] font-semibold text-white shadow-[0_1px_2px_rgba(194,65,12,0.28),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all hover:bg-[#9a3412] active:scale-[0.99]"
                 >
                   <Send className="h-4 w-4" />
                   Prepare clean-funds claim
@@ -337,10 +337,10 @@ export default function RecipientDeskPage() {
                 onSubmit={handleCreateCampaign}
                 className="space-y-4 rounded-2xl bg-white p-6 ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)]"
               >
-                <h2 className="text-base font-semibold text-stone-900">
+                <h2 className="text-lg font-semibold text-stone-900">
                   Publish a StillWell campaign
                 </h2>
-                <p className="text-xs text-stone-600">
+                <p className="text-[13px] text-stone-600">
                   Metadata is stored locally in this MVP browser store so you
                   can immediately preview and fund campaigns end to end.
                 </p>
@@ -349,7 +349,7 @@ export default function RecipientDeskPage() {
                   <div>
                     <label
                       htmlFor="camp-title"
-                      className="block text-xs font-medium text-stone-700"
+                      className="block text-[13px] font-medium text-stone-700"
                     >
                       Campaign title
                     </label>
@@ -359,13 +359,13 @@ export default function RecipientDeskPage() {
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
                       placeholder="e.g. Open BNB RPC Health Monitor"
-                      className="mt-1.5 w-full rounded-md border border-stone-200 px-3 py-2 text-sm text-stone-900 focus:border-[#c2410c] focus:outline-none"
+                      className="mt-1.5 w-full rounded-md border border-stone-200 px-3 py-2 text-[15px] text-stone-900 focus:border-[#c2410c] focus:outline-none"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="camp-label"
-                      className="block text-xs font-medium text-stone-700"
+                      className="block text-[13px] font-medium text-stone-700"
                     >
                       Recipient team or name
                     </label>
@@ -375,7 +375,7 @@ export default function RecipientDeskPage() {
                       value={recipientLabel}
                       onChange={(e) => setRecipientLabel(e.target.value)}
                       placeholder="e.g. Node Watchers"
-                      className="mt-1.5 w-full rounded-md border border-stone-200 px-3 py-2 text-sm text-stone-900 focus:border-[#c2410c] focus:outline-none"
+                      className="mt-1.5 w-full rounded-md border border-stone-200 px-3 py-2 text-[15px] text-stone-900 focus:border-[#c2410c] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -384,7 +384,7 @@ export default function RecipientDeskPage() {
                   <div>
                     <label
                       htmlFor="camp-category"
-                      className="block text-xs font-medium text-stone-700"
+                      className="block text-[13px] font-medium text-stone-700"
                     >
                       Category
                     </label>
@@ -395,7 +395,7 @@ export default function RecipientDeskPage() {
                         onChange={(e) =>
                           setCategory(e.target.value as CampaignCategory)
                         }
-                        className="select-clean w-full appearance-none rounded-lg border border-stone-200 bg-white py-2 pl-3 pr-9 text-sm font-medium text-stone-900 shadow-2xs focus:border-[#c2410c] focus:outline-none focus:ring-2 focus:ring-orange-700/15"
+                        className="select-clean w-full appearance-none rounded-lg border border-stone-200 bg-white py-2 pl-3 pr-9 text-[15px] font-medium text-stone-900 shadow-2xs focus:border-[#c2410c] focus:outline-none focus:ring-2 focus:ring-orange-700/15"
                       >
                         {CATEGORIES.map((c) => (
                           <option key={c} value={c}>
@@ -409,7 +409,7 @@ export default function RecipientDeskPage() {
                   <div>
                     <label
                       htmlFor="camp-target"
-                      className="block text-xs font-medium text-stone-700"
+                      className="block text-[13px] font-medium text-stone-700"
                     >
                       Optional target (USD)
                     </label>
@@ -419,7 +419,7 @@ export default function RecipientDeskPage() {
                       min="10"
                       value={targetUsd}
                       onChange={(e) => setTargetUsd(e.target.value)}
-                      className="mt-1.5 w-full rounded-md border border-stone-200 px-3 py-2 font-mono text-sm text-stone-900 focus:border-[#c2410c] focus:outline-none tabular-nums"
+                      className="mt-1.5 w-full rounded-md border border-stone-200 px-3 py-2 font-mono text-[15px] text-stone-900 focus:border-[#c2410c] focus:outline-none tabular-nums"
                     />
                   </div>
                 </div>
@@ -427,7 +427,7 @@ export default function RecipientDeskPage() {
                 <div>
                   <label
                     htmlFor="camp-addr"
-                    className="block text-xs font-medium text-stone-700"
+                    className="block text-[13px] font-medium text-stone-700"
                   >
                     Recipient address (optional; defaults to connected wallet)
                   </label>
@@ -436,14 +436,14 @@ export default function RecipientDeskPage() {
                     value={campaignAddress}
                     onChange={(e) => setCampaignAddress(e.target.value)}
                     placeholder="0x..."
-                    className="mt-1.5 w-full rounded-md border border-stone-200 px-3 py-2 font-mono text-sm text-stone-900 placeholder:text-stone-400 focus:border-[#c2410c] focus:outline-none"
+                    className="mt-1.5 w-full rounded-md border border-stone-200 px-3 py-2 font-mono text-[15px] text-stone-900 placeholder:text-stone-400 focus:border-[#c2410c] focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="camp-summary"
-                    className="block text-xs font-medium text-stone-700"
+                    className="block text-[13px] font-medium text-stone-700"
                   >
                     One-line summary
                   </label>
@@ -453,14 +453,14 @@ export default function RecipientDeskPage() {
                     value={summary}
                     onChange={(e) => setSummary(e.target.value)}
                     placeholder="Explain what clean patronage will sustain."
-                    className="mt-1.5 w-full rounded-md border border-stone-200 px-3 py-2 text-sm text-stone-900 focus:border-[#c2410c] focus:outline-none"
+                    className="mt-1.5 w-full rounded-md border border-stone-200 px-3 py-2 text-[15px] text-stone-900 focus:border-[#c2410c] focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="camp-desc"
-                    className="block text-xs font-medium text-stone-700"
+                    className="block text-[13px] font-medium text-stone-700"
                   >
                     Full description (optional)
                   </label>
@@ -470,13 +470,13 @@ export default function RecipientDeskPage() {
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder="Share milestones, deliverables, or grant terms."
-                    className="mt-1.5 w-full rounded-md border border-stone-200 px-3 py-2 text-sm text-stone-900 focus:border-[#c2410c] focus:outline-none"
+                    className="mt-1.5 w-full rounded-md border border-stone-200 px-3 py-2 text-[15px] text-stone-900 focus:border-[#c2410c] focus:outline-none"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full rounded-xl bg-[#1c1917] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(0,0,0,0.14),inset_0_1px_0_rgba(255,255,255,0.14)] transition-all hover:bg-stone-800 active:scale-[0.99]"
+                  className="w-full rounded-xl bg-[#1c1917] px-4 py-2.5 text-[15px] font-semibold text-white shadow-[0_1px_2px_rgba(0,0,0,0.14),inset_0_1px_0_rgba(255,255,255,0.14)] transition-all hover:bg-stone-800 active:scale-[0.99]"
                 >
                   Publish campaign
                 </button>
@@ -506,8 +506,8 @@ export default function RecipientDeskPage() {
           <aside className="space-y-5 lg:col-span-5">
             <PrivacyLeakageGuard result={privacyResult} />
 
-            <div className="rounded-2xl bg-[#f7f6f4] p-5 text-xs text-stone-600 ring-1 ring-inset ring-stone-950/[0.06]">
-              <h3 className="flex items-center gap-1.5 font-semibold text-stone-900">
+            <div className="rounded-2xl bg-[#f7f6f4] p-5 text-[13px] text-stone-600 ring-1 ring-inset ring-stone-950/[0.06]">
+              <h3 className="flex items-center gap-1.5 text-sm font-semibold text-stone-900">
                 <ShieldCheck className="h-4 w-4 text-teal-700" />
                 Why ASP clean-funds matter for grantees
               </h3>

@@ -99,31 +99,31 @@ function MatrixStatusCell({
 }) {
   if (status === "private") {
     return (
-      <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[11px] font-medium text-teal-800">
-        <Lock className="h-3 w-3 text-teal-600" />
+      <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-medium text-teal-800">
+        <Lock className="h-3.5 w-3.5 text-teal-600" />
         {label}
       </span>
     );
   }
   if (status === "verified") {
     return (
-      <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[11px] font-medium text-teal-800">
-        <ShieldCheck className="h-3 w-3 text-teal-600" />
+      <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-medium text-teal-800">
+        <ShieldCheck className="h-3.5 w-3.5 text-teal-600" />
         {label}
       </span>
     );
   }
   if (status === "unlinked") {
     return (
-      <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[11px] font-medium text-stone-700">
-        <Unlink2 className="h-3 w-3 text-stone-500" />
+      <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-medium text-stone-700">
+        <Unlink2 className="h-3.5 w-3.5 text-stone-500" />
         {label}
       </span>
     );
   }
   return (
-    <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[11px] font-medium text-stone-500">
-      <Eye className="h-3 w-3 text-stone-400" />
+    <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-medium text-stone-500">
+      <Eye className="h-3.5 w-3.5 text-stone-400" />
       {label}
     </span>
   );
@@ -176,10 +176,10 @@ export function PrivacyComparison() {
       {/* Header Bar */}
       <div className="flex flex-col gap-4 border-b border-stone-200/80 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-base font-semibold tracking-tight text-stone-900">
+          <h2 className="text-xl font-semibold tracking-tight text-stone-900 sm:text-2xl">
             What observers see on BNB Chain
           </h2>
-          <p className="mt-0.5 text-sm text-stone-600">
+          <p className="mt-0.5 text-sm text-stone-600 sm:text-[15px]">
             Compare a direct wallet transfer with StillWell shielded patronage.
           </p>
         </div>
@@ -209,7 +209,7 @@ export function PrivacyComparison() {
           {/* Node 1: Patron Slip */}
           <div className="flex flex-col justify-between rounded-xl bg-white p-4 ring-1 ring-stone-950/[0.08] shadow-[0_2px_8px_rgba(28,25,23,0.04)]">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-stone-900">
+              <span className="text-sm font-semibold text-stone-900">
                 {isShielded ? "Patron well" : "Patron wallet"}
               </span>
               <span
@@ -220,7 +220,7 @@ export function PrivacyComparison() {
             </div>
 
             <div className="mt-4 rounded-lg bg-[#faf9f7] px-3 py-2 ring-1 ring-inset ring-stone-950/[0.06]">
-              <div className="flex items-center justify-between text-[11px] text-stone-500">
+              <div className="flex items-center justify-between text-xs text-stone-500">
                 <span>Address</span>
                 <span className="font-mono text-stone-800 tabular-nums">
                   <DecryptedText
@@ -228,7 +228,7 @@ export function PrivacyComparison() {
                   />
                 </span>
               </div>
-              <div className="mt-1.5 flex items-center justify-between border-t border-stone-200/70 pt-1.5 text-[11px] text-stone-500">
+              <div className="mt-1.5 flex items-center justify-between border-t border-stone-200/70 pt-1.5 text-xs text-stone-500">
                 <span>Balance</span>
                 <span
                   className={`font-medium ${
@@ -242,7 +242,7 @@ export function PrivacyComparison() {
               </div>
             </div>
 
-            <p className="mt-3 text-xs leading-relaxed text-stone-600">
+            <p className="mt-3 text-[13px] leading-relaxed text-stone-600">
               {isShielded
                 ? "Source wallet and remaining wealth stay private from recipients."
                 : "Anyone can trace total net worth, past trades, and linked ENS."}
@@ -263,21 +263,21 @@ export function PrivacyComparison() {
             }`}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold">
+              <span className="inline-flex items-center gap-1.5 text-sm font-semibold">
                 {isShielded ? (
                   <>
-                    <ShieldCheck className="h-3.5 w-3.5 text-teal-400" />
+                    <ShieldCheck className="h-4 w-4 text-teal-400" />
                     PoolVault + ASP
                   </>
                 ) : (
                   <>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[#c2410c]" />
+                    <ArrowUpRight className="h-4 w-4 text-[#c2410c]" />
                     BscScan tx log
                   </>
                 )}
               </span>
               <span
-                className={`font-mono text-[10px] ${
+                className={`font-mono text-[11px] ${
                   isShielded ? "text-stone-400" : "text-[#9a3412]"
                 }`}
               >
@@ -286,7 +286,7 @@ export function PrivacyComparison() {
             </div>
 
             <div
-              className={`mt-4 rounded-lg px-3 py-2 font-mono text-[11px] tabular-nums ${
+              className={`mt-4 rounded-lg px-3 py-2 font-mono text-xs tabular-nums ${
                 isShielded
                   ? "bg-white/[0.06] text-stone-200 ring-1 ring-inset ring-white/10"
                   : "bg-orange-50/50 text-stone-800 ring-1 ring-inset ring-orange-900/10"
@@ -321,7 +321,7 @@ export function PrivacyComparison() {
             </div>
 
             <p
-              className={`mt-3 text-xs leading-relaxed ${
+              className={`mt-3 text-[13px] leading-relaxed ${
                 isShielded ? "text-stone-300" : "text-stone-600"
               }`}
             >
@@ -339,18 +339,18 @@ export function PrivacyComparison() {
           {/* Node 3: Recipient Payout Slip */}
           <div className="flex flex-col justify-between rounded-xl bg-white p-4 ring-1 ring-stone-950/[0.08] shadow-[0_2px_8px_rgba(28,25,23,0.04)]">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-stone-900">
+              <span className="text-sm font-semibold text-stone-900">
                 {isShielded ? "Fresh recipient" : "Recipient wallet"}
               </span>
               {isShielded ? (
-                <ShieldCheck className="h-3.5 w-3.5 text-teal-600" />
+                <ShieldCheck className="h-4 w-4 text-teal-600" />
               ) : (
-                <AlertTriangle className="h-3.5 w-3.5 text-amber-600" />
+                <AlertTriangle className="h-4 w-4 text-amber-600" />
               )}
             </div>
 
             <div className="mt-4 rounded-lg bg-[#faf9f7] px-3 py-2 ring-1 ring-inset ring-stone-950/[0.06]">
-              <div className="flex items-center justify-between text-[11px] text-stone-500">
+              <div className="flex items-center justify-between text-xs text-stone-500">
                 <span>Delivery</span>
                 <span className="font-mono text-stone-800">
                   <DecryptedText
@@ -358,7 +358,7 @@ export function PrivacyComparison() {
                   />
                 </span>
               </div>
-              <div className="mt-1.5 flex items-center justify-between border-t border-stone-200/70 pt-1.5 text-[11px] text-stone-500">
+              <div className="mt-1.5 flex items-center justify-between border-t border-stone-200/70 pt-1.5 text-xs text-stone-500">
                 <span>Gas / Status</span>
                 <span className="font-medium text-stone-800">
                   <DecryptedText
@@ -368,7 +368,7 @@ export function PrivacyComparison() {
               </div>
             </div>
 
-            <p className="mt-3 text-xs leading-relaxed text-stone-600">
+            <p className="mt-3 text-[13px] leading-relaxed text-stone-600">
               {isShielded
                 ? "Claims ASP-verified clean funds with zero personal gas funding."
                 : "Recipient must manually screen unknown donors for compliance risk."}
@@ -381,14 +381,14 @@ export function PrivacyComparison() {
       <div className="grid divide-y divide-stone-200/80 lg:grid-cols-2 lg:divide-x lg:divide-y-0">
         <div className="p-6">
           <div className="flex items-baseline justify-between border-b border-stone-200 pb-2.5">
-            <h3 className="text-xs font-semibold text-stone-900">
+            <h3 className="text-sm font-semibold text-stone-900">
               Privacy matrix
             </h3>
-            <span className="text-[11px] text-stone-500">Visibility</span>
+            <span className="text-xs text-stone-500">Visibility</span>
           </div>
           <ul className="divide-y divide-stone-100">
             {PRIVACY_MATRIX.map((row) => (
-              <li key={row.aspect} className="py-3 text-xs">
+              <li key={row.aspect} className="py-3 text-sm">
                 <div className="flex items-center justify-between gap-4">
                   <span className="font-medium text-stone-900">
                     {row.aspect}
@@ -398,7 +398,7 @@ export function PrivacyComparison() {
                     label={row.statusLabel}
                   />
                 </div>
-                <p className="mt-1 max-w-[92%] leading-relaxed text-stone-500">
+                <p className="mt-1 max-w-[92%] text-[13px] leading-relaxed text-stone-500">
                   {row.detail}
                 </p>
               </li>
@@ -408,26 +408,26 @@ export function PrivacyComparison() {
 
         <div className="p-6">
           <div className="flex items-baseline justify-between border-b border-stone-200 pb-2.5">
-            <h3 className="text-xs font-semibold text-stone-900">
+            <h3 className="text-sm font-semibold text-stone-900">
               What could still leak
             </h3>
-            <span className="text-[11px] text-stone-500">
+            <span className="text-xs text-stone-500">
               Active mitigation
             </span>
           </div>
           <ul className="divide-y divide-stone-100">
             {LEAKAGE_RISKS.map((item) => (
-              <li key={item.vector} className="py-3 text-xs">
+              <li key={item.vector} className="py-3 text-sm">
                 <div className="grid gap-1 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-3">
                   <p className="font-medium text-stone-900">{item.vector}</p>
-                  <span className="text-[11px] font-medium text-teal-800">
+                  <span className="text-xs font-medium text-teal-800">
                     Mitigated in UI
                   </span>
                 </div>
-                <p className="mt-1 leading-relaxed text-stone-500">
+                <p className="mt-1 text-[13px] leading-relaxed text-stone-500">
                   {item.risk}
                 </p>
-                <p className="mt-1 text-stone-700">{item.mitigation}</p>
+                <p className="mt-1 text-[13px] text-stone-700">{item.mitigation}</p>
               </li>
             ))}
           </ul>

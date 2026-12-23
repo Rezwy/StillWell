@@ -212,51 +212,51 @@ export default function CampaignDetailPage({
               )}
             </div>
 
-            <h1 className="mt-4 text-3xl font-bold tracking-tight text-stone-900">
+            <h1 className="mt-4 text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl">
               {campaign.title}
             </h1>
 
-            <p className="mt-4 text-base leading-relaxed text-stone-700">
+            <p className="mt-4 text-base leading-relaxed text-stone-700 sm:text-[17px]">
               {campaign.description}
             </p>
 
             <div className="mt-8 grid gap-4 rounded-2xl bg-[#f7f6f4] p-5 ring-1 ring-inset ring-stone-950/[0.06] sm:grid-cols-3">
               <div>
-                <p className="text-xs text-stone-500">Direct gifts received</p>
-                <p className="mt-1 font-mono text-xl font-semibold text-stone-900 tabular-nums">
+                <p className="text-[13px] text-stone-500">Direct gifts received</p>
+                <p className="mt-1 font-mono text-2xl font-semibold text-stone-900 tabular-nums">
                   {formatUsd(campaign.raisedUsd)}
                 </p>
                 {campaign.targetUsd && (
-                  <p className="text-xs text-stone-500 tabular-nums">
+                  <p className="text-[13px] text-stone-500 tabular-nums">
                     {progressPct}% of {formatUsd(campaign.targetUsd)}
                   </p>
                 )}
               </div>
               <div>
-                <p className="text-xs text-stone-500">
+                <p className="text-[13px] text-stone-500">
                   No-loss ppUSDT principal
                 </p>
-                <p className="mt-1 font-mono text-xl font-semibold text-teal-800 tabular-nums">
+                <p className="mt-1 font-mono text-2xl font-semibold text-teal-800 tabular-nums">
                   {formatUsd(campaign.yieldPrincipalUsd)}
                 </p>
-                <p className="text-xs text-stone-500">Stays owned by patrons</p>
+                <p className="text-[13px] text-stone-500">Stays owned by patrons</p>
               </div>
               <div>
-                <p className="text-xs text-stone-500">Recipient</p>
-                <p className="mt-1 text-sm font-semibold text-stone-900">
+                <p className="text-[13px] text-stone-500">Recipient</p>
+                <p className="mt-1 text-[15px] font-semibold text-stone-900">
                   {campaign.recipientLabel}
                 </p>
-                <p className="font-mono text-xs text-stone-500 tabular-nums">
+                <p className="font-mono text-[13px] text-stone-500 tabular-nums">
                   {truncateAddress(campaign.recipientAddress)}
                 </p>
               </div>
             </div>
 
             <div className="mt-6 rounded-2xl bg-white p-5 ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
-              <h2 className="text-sm font-semibold text-stone-900">
+              <h2 className="text-base font-semibold text-stone-900">
                 How this campaign protects both sides
               </h2>
-              <ul className="mt-3 space-y-2 text-sm text-stone-600">
+              <ul className="mt-3 space-y-2 text-[15px] leading-relaxed text-stone-600">
                 <li>
                   Patrons fund using standard denominations ($5, $10, $25, $50,
                   $100) so deposit amounts do not stand out on BscScan.
@@ -294,7 +294,7 @@ export default function CampaignDetailPage({
               {tab === "direct" ? (
                 <div className="mt-5 space-y-4">
                   <div>
-                    <label className="block text-xs font-medium text-stone-700">
+                    <label className="block text-[13px] font-medium text-stone-700">
                       Funding asset
                     </label>
                     <div className="mt-1.5 grid grid-cols-3 gap-2">
@@ -303,7 +303,7 @@ export default function CampaignDetailPage({
                           key={item.symbol}
                           type="button"
                           onClick={() => setToken(item.symbol)}
-                          className={`rounded-md border px-2 py-2 text-xs font-medium transition-colors ${
+                          className={`rounded-md border px-2 py-2 text-[13px] font-medium transition-colors ${
                             token === item.symbol
                               ? "border-stone-900 bg-stone-900 text-white"
                               : "border-stone-200 text-stone-700 hover:bg-[#f7f6f4]"
@@ -314,7 +314,7 @@ export default function CampaignDetailPage({
                       ))}
                     </div>
                     {token !== "USDT" && (
-                      <p className="mt-1.5 text-xs text-stone-500">
+                      <p className="mt-1.5 text-[13px] text-stone-500">
                         Swaps privately into shielded USDT via{" "}
                         <span className="font-mono">RelaySwaps</span>.
                       </p>
@@ -322,7 +322,7 @@ export default function CampaignDetailPage({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-stone-700">
+                    <label className="block text-[13px] font-medium text-stone-700">
                       Standard privacy tier (USD)
                     </label>
                     <div className="mt-1.5 grid grid-cols-5 gap-1.5">
@@ -337,7 +337,7 @@ export default function CampaignDetailPage({
                               setSelectedTier(tier);
                               setCustomAmount("");
                             }}
-                            className={`rounded-md border py-2 font-mono text-xs font-semibold tabular-nums transition-colors ${
+                            className={`rounded-md border py-2 font-mono text-[13px] font-semibold tabular-nums transition-colors ${
                               active
                                 ? "border-[#c2410c] bg-orange-50 text-[#9a3412]"
                                 : "border-stone-200 text-stone-700 hover:bg-[#f7f6f4]"
@@ -350,7 +350,7 @@ export default function CampaignDetailPage({
                     </div>
 
                     <div className="relative mt-2.5">
-                      <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 font-mono text-xs text-stone-400">
+                      <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 font-mono text-[13px] text-stone-400">
                         $
                       </span>
                       <input
@@ -360,9 +360,9 @@ export default function CampaignDetailPage({
                         value={customAmount}
                         onChange={(e) => setCustomAmount(e.target.value)}
                         placeholder="Or enter a custom amount"
-                        className="w-full rounded-md border border-stone-200 py-2 pl-7 pr-14 font-mono text-sm text-stone-900 placeholder:text-stone-400 focus:border-[#c2410c] focus:outline-none focus:ring-2 focus:ring-orange-700/15 tabular-nums"
+                        className="w-full rounded-md border border-stone-200 py-2 pl-7 pr-14 font-mono text-[15px] text-stone-900 placeholder:text-stone-400 focus:border-[#c2410c] focus:outline-none focus:ring-2 focus:ring-orange-700/15 tabular-nums"
                       />
-                      <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 font-mono text-[11px] font-medium text-stone-400">
+                      <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 font-mono text-xs font-medium text-stone-400">
                         USD
                       </span>
                     </div>
@@ -383,14 +383,14 @@ export default function CampaignDetailPage({
                   <button
                     type="button"
                     onClick={handleDirectGift}
-                    className="w-full rounded-xl bg-[#c2410c] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(194,65,12,0.28),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all hover:bg-[#9a3412] active:scale-[0.99]"
+                    className="w-full rounded-xl bg-[#c2410c] px-4 py-2.5 text-[15px] font-semibold text-white shadow-[0_1px_2px_rgba(194,65,12,0.28),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all hover:bg-[#9a3412] active:scale-[0.99]"
                   >
                     Send ${effectiveAmount} privately
                   </button>
                 </div>
               ) : (
                 <div className="mt-5 space-y-4">
-                  <p className="text-xs leading-relaxed text-stone-600">
+                  <p className="text-[13px] leading-relaxed text-stone-600">
                     Park USDT privately in{" "}
                     <span className="font-mono font-medium text-teal-800">
                       ppUSDT
@@ -403,7 +403,7 @@ export default function CampaignDetailPage({
                   <div>
                     <label
                       htmlFor="principal-input"
-                      className="block text-xs font-medium text-stone-700"
+                      className="block text-[13px] font-medium text-stone-700"
                     >
                       Shielded principal (USDT)
                     </label>
@@ -414,12 +414,12 @@ export default function CampaignDetailPage({
                       step="10"
                       value={yieldPrincipal}
                       onChange={(e) => setYieldPrincipal(e.target.value)}
-                      className="mt-1.5 w-full rounded-md border border-stone-200 px-3 py-2 font-mono text-sm text-stone-900 focus:border-teal-600 focus:outline-none tabular-nums"
+                      className="mt-1.5 w-full rounded-md border border-stone-200 px-3 py-2 font-mono text-[15px] text-stone-900 focus:border-teal-600 focus:outline-none tabular-nums"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-stone-700">
+                    <label className="block text-[13px] font-medium text-stone-700">
                       Projection window
                     </label>
                     <div className="mt-1.5 grid grid-cols-3 gap-2">
@@ -428,7 +428,7 @@ export default function CampaignDetailPage({
                           key={days}
                           type="button"
                           onClick={() => setYieldHorizonDays(days)}
-                          className={`rounded-md border py-1.5 text-xs font-medium ${
+                          className={`rounded-md border py-1.5 text-[13px] font-medium ${
                             yieldHorizonDays === days
                               ? "border-teal-700 bg-teal-50 text-teal-900"
                               : "border-stone-200 text-stone-600 hover:bg-[#f7f6f4]"
@@ -442,10 +442,10 @@ export default function CampaignDetailPage({
 
                   <div className="rounded-lg border border-teal-200 bg-teal-50/60 p-3.5">
                     <div className="flex items-baseline justify-between">
-                      <span className="text-xs text-teal-900">
+                      <span className="text-[13px] text-teal-900">
                         Estimated routed yield
                       </span>
-                      <span className="font-mono text-lg font-semibold text-teal-900 tabular-nums">
+                      <span className="font-mono text-xl font-semibold text-teal-900 tabular-nums">
                         <NumberTicker
                           value={Number(projectedYield)}
                           decimals={2}
@@ -453,7 +453,7 @@ export default function CampaignDetailPage({
                         />
                       </span>
                     </div>
-                    <p className="mt-1 text-[11px] text-teal-800/80">
+                    <p className="mt-1 text-xs text-teal-800/80">
                       Principal stays {formatUsd(principalNumber)} USDT.
                       Illustrative ~{(ESTIMATED_AAVE_APY * 100).toFixed(1)}% APY.
                     </p>
@@ -462,7 +462,7 @@ export default function CampaignDetailPage({
                   <button
                     type="button"
                     onClick={handleYieldPledge}
-                    className="w-full rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(13,148,136,0.28),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all hover:bg-teal-800 active:scale-[0.99]"
+                    className="w-full rounded-xl bg-teal-700 px-4 py-2.5 text-[15px] font-semibold text-white shadow-[0_1px_2px_rgba(13,148,136,0.28),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all hover:bg-teal-800 active:scale-[0.99]"
                   >
                     Stake {principalNumber || 0} USDT into ppUSDT
                   </button>

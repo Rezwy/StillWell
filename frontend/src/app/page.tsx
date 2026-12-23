@@ -44,11 +44,11 @@ export default function HomePage() {
           <div className="max-w-2xl">
             <HeroAnnouncementPill href="#privacy-architecture" />
 
-            <h1 className="mt-6 text-4xl font-semibold tracking-[-0.02em] text-stone-950 sm:text-5xl sm:leading-[1.08]">
+            <h1 className="mt-6 text-4xl font-semibold tracking-[-0.02em] text-stone-950 sm:text-5xl lg:text-[54px] lg:leading-[1.06]">
               Fund public goods quietly. Keep your principal earning.
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-stone-600">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-stone-600 sm:text-[17px]">
               StillWell lets patrons support open-source builders, researchers,
               and civic projects without exposing their primary wallet—while
               ASP screening guarantees recipients only receive clean funds.
@@ -57,19 +57,19 @@ export default function HomePage() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#campaigns"
-                className="inline-flex items-center justify-center rounded-full bg-[#c2410c] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(194,65,12,0.28),inset_0_1px_0_rgba(255,255,255,0.22)] transition-all hover:bg-[#9a3412] active:scale-[0.99]"
+                className="inline-flex items-center justify-center rounded-full bg-[#c2410c] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(194,65,12,0.28),inset_0_1px_0_rgba(255,255,255,0.22)] transition-all hover:bg-[#9a3412] active:scale-[0.99] sm:text-[15px]"
               >
                 Explore campaigns
               </a>
               <Link
                 href="/patron"
-                className="inline-flex items-center justify-center rounded-full bg-white/90 px-5 py-2.5 text-sm font-semibold text-stone-900 ring-1 ring-stone-950/12 shadow-[0_1px_2px_rgba(28,25,23,0.05)] backdrop-blur-xs transition-all hover:bg-[#f7f6f4] hover:ring-stone-950/20"
+                className="inline-flex items-center justify-center rounded-full bg-white/90 px-5 py-2.5 text-sm font-semibold text-stone-900 ring-1 ring-stone-950/12 shadow-[0_1px_2px_rgba(28,25,23,0.05)] backdrop-blur-xs transition-all hover:bg-[#f7f6f4] hover:ring-stone-950/20 sm:text-[15px]"
               >
                 Open Shielded Well
               </Link>
               <Link
                 href="/recipient"
-                className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-stone-600 transition-colors hover:text-stone-950"
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-stone-600 transition-colors hover:text-stone-950 sm:text-[15px]"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Create campaign
@@ -89,10 +89,10 @@ export default function HomePage() {
         <section id="campaigns" className="mt-16 scroll-mt-24">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="text-2xl font-semibold tracking-tight text-stone-900">
+              <h2 className="text-2xl font-semibold tracking-tight text-stone-900 sm:text-3xl">
                 Active campaigns
               </h2>
-              <p className="mt-1 text-sm text-stone-600">
+              <p className="mt-1 text-sm text-stone-600 sm:text-base">
                 Support with a direct shielded gift or park USDT in ppUSDT to
                 route Aave-backed yield.
               </p>
@@ -128,29 +128,29 @@ export default function HomePage() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-medium text-stone-500">
+                      <span className="text-[13px] font-medium text-stone-500">
                         {campaign.category}
                       </span>
                       {campaign.aspVerified && (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-teal-800">
+                        <span className="inline-flex items-center gap-1 text-xs font-medium text-teal-800">
                           <ShieldCheck className="h-3.5 w-3.5 text-teal-600" />
                           ASP clean-funds
                         </span>
                       )}
                     </div>
 
-                    <h3 className="mt-4 text-lg font-semibold tracking-tight text-stone-900">
+                    <h3 className="mt-4 text-xl font-semibold tracking-tight text-stone-900">
                       {campaign.title}
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-stone-600">
+                    <p className="mt-1.5 text-[15px] leading-relaxed text-stone-600">
                       {campaign.summary}
                     </p>
                   </div>
 
                   <div className="mt-6 border-t border-stone-100 pt-4">
-                    <div className="flex items-baseline justify-between gap-4 text-xs">
+                    <div className="flex items-baseline justify-between gap-4 text-[13px]">
                       <div>
-                        <span className="font-mono text-sm font-semibold text-stone-900 tabular-nums">
+                        <span className="font-mono text-base font-semibold text-stone-900 tabular-nums">
                           {formatUsd(campaign.raisedUsd)}
                         </span>
                         {campaign.targetUsd && (
@@ -159,8 +159,8 @@ export default function HomePage() {
                           </span>
                         )}
                       </div>
-                      <span className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-teal-800 tabular-nums">
-                        <Droplets className="h-3 w-3 text-teal-600" />
+                      <span className="inline-flex items-center gap-1 font-mono text-xs font-medium text-teal-800 tabular-nums">
+                        <Droplets className="h-3.5 w-3.5 text-teal-600" />
                         {formatUsd(campaign.yieldPrincipalUsd)} ppUSDT
                       </span>
                     </div>
@@ -175,12 +175,12 @@ export default function HomePage() {
                     )}
 
                     <div className="mt-4 flex items-center justify-between">
-                      <span className="text-xs font-medium text-stone-500">
+                      <span className="text-[13px] font-medium text-stone-500">
                         {campaign.recipientLabel}
                       </span>
                       <Link
                         href={`/campaign/${campaign.slug}`}
-                        className="inline-flex items-center gap-1 text-sm font-semibold text-[#c2410c] transition-colors group-hover:text-[#9a3412]"
+                        className="inline-flex items-center gap-1 text-[15px] font-semibold text-[#c2410c] transition-colors group-hover:text-[#9a3412]"
                       >
                         Support privately
                         <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

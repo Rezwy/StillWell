@@ -86,7 +86,7 @@ export function StatusBadge({
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium leading-5 ${s.wrap} ${className}`}
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium leading-5 ${s.wrap} ${className}`}
     >
       {dot && (
         <span className="relative flex h-2 w-2 shrink-0">
@@ -104,7 +104,7 @@ export function StatusBadge({
       <span>{children}</span>
       {count !== undefined && (
         <span
-          className={`-mr-1 ml-0.5 inline-flex min-w-[18px] items-center justify-center rounded-full px-1.5 py-0 font-mono text-[10px] font-semibold leading-4 tabular-nums ${s.counter}`}
+          className={`-mr-1 ml-0.5 inline-flex min-w-[18px] items-center justify-center rounded-full px-1.5 py-0 font-mono text-[11px] font-semibold leading-4 tabular-nums ${s.counter}`}
         >
           {count}
         </span>

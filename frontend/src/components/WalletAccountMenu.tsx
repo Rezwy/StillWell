@@ -99,7 +99,7 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
         type="button"
         onClick={handleConnect}
         disabled={isPending}
-        className={`inline-flex items-center justify-center gap-2 rounded-full bg-[#1c1917] px-4 py-2 text-xs font-semibold text-white shadow-[0_1px_2px_rgba(0,0,0,0.14),inset_0_1px_0_rgba(255,255,255,0.14)] transition-all hover:bg-stone-800 active:scale-[0.99] disabled:opacity-60 ${
+        className={`inline-flex items-center justify-center gap-2 rounded-full bg-[#1c1917] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_1px_2px_rgba(0,0,0,0.14),inset_0_1px_0_rgba(255,255,255,0.14)] transition-all hover:bg-stone-800 active:scale-[0.99] disabled:opacity-60 ${
           mobile ? "w-full py-2.5 text-sm" : ""
         }`}
       >
@@ -120,10 +120,10 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
               style={{ background: orbBg }}
             />
             <div>
-              <p className="font-mono text-xs font-semibold text-stone-900 tabular-nums">
+              <p className="font-mono text-[13px] font-semibold text-stone-900 tabular-nums">
                 {truncateAddress(address)}
               </p>
-              <p className="text-[11px] text-stone-500">
+              <p className="text-xs text-stone-500">
                 {wrongChain
                   ? `Wrong network (ID ${chainId})`
                   : "BNB Smart Chain · 56"}
@@ -134,7 +134,7 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1 rounded-md bg-white px-2.5 py-1 text-[11px] font-medium text-stone-700 ring-1 ring-stone-950/10"
+            className="inline-flex items-center gap-1 rounded-md bg-white px-2.5 py-1 text-xs font-medium text-stone-700 ring-1 ring-stone-950/10"
           >
             {copied ? (
               <>
@@ -191,7 +191,7 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-haspopup="menu"
-          className="group inline-flex items-center gap-2 rounded-full bg-white p-1 pr-3 text-xs font-medium text-stone-900 ring-1 ring-stone-950/10 shadow-[0_1px_2px_rgba(28,25,23,0.05)] transition-all hover:ring-stone-950/20 hover:shadow-[0_2px_8px_rgba(28,25,23,0.07)] focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-700/40"
+          className="group inline-flex items-center gap-2 rounded-full bg-white p-1 pr-3 text-[13px] font-medium text-stone-900 ring-1 ring-stone-950/10 shadow-[0_1px_2px_rgba(28,25,23,0.05)] transition-all hover:ring-stone-950/20 hover:shadow-[0_2px_8px_rgba(28,25,23,0.07)] focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-700/40"
         >
           {/* Network + Avatar Cluster */}
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f7f6f4] py-0.5 pl-2 pr-1.5 ring-1 ring-inset ring-stone-950/[0.06]">
@@ -200,7 +200,7 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
                 wrongChain ? "bg-amber-500" : "bg-teal-600"
               }`}
             />
-            <span className="font-mono text-[10px] font-semibold text-stone-700">
+            <span className="font-mono text-[11px] font-semibold text-stone-700">
               {wrongChain ? `ID ${chainId}` : "BNB"}
             </span>
           </span>
@@ -211,7 +211,7 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
             style={{ background: orbBg }}
           />
 
-          <span className="font-mono text-xs font-semibold tracking-tight text-stone-900 tabular-nums">
+          <span className="font-mono text-[13px] font-semibold tracking-tight text-stone-900 tabular-nums">
             {truncateAddress(address)}
           </span>
 
@@ -242,10 +242,10 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
                   style={{ background: orbBg }}
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-mono text-xs font-semibold text-stone-900 tabular-nums">
+                  <p className="truncate font-mono text-[13px] font-semibold text-stone-900 tabular-nums">
                     {truncateAddress(address, 8, 6)}
                   </p>
-                  <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-stone-600">
+                  <p className="mt-0.5 flex items-center gap-1.5 text-xs text-stone-600">
                     <span
                       className={`h-1.5 w-1.5 rounded-full ${
                         wrongChain ? "bg-amber-500" : "bg-teal-600"
@@ -262,7 +262,7 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-white px-2.5 py-1.5 text-[11px] font-medium text-stone-800 ring-1 ring-stone-950/10 transition-colors hover:bg-stone-50"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-white px-2.5 py-1.5 text-xs font-medium text-stone-800 ring-1 ring-stone-950/10 transition-colors hover:bg-stone-50"
                 >
                   {copied ? (
                     <>
@@ -280,7 +280,7 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
                   href={`https://bscscan.com/address/${address}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-white px-2.5 py-1.5 text-[11px] font-medium text-stone-800 ring-1 ring-stone-950/10 transition-colors hover:bg-stone-50"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-white px-2.5 py-1.5 text-xs font-medium text-stone-800 ring-1 ring-stone-950/10 transition-colors hover:bg-stone-50"
                 >
                   BscScan
                   <ExternalLink className="h-3 w-3 text-stone-500" />
@@ -306,13 +306,13 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
               <Link
                 href="/patron"
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium text-stone-700 transition-colors hover:bg-[#f7f6f4] hover:text-stone-950"
+                className="flex items-center justify-between rounded-lg px-2.5 py-2 text-[13px] font-medium text-stone-700 transition-colors hover:bg-[#f7f6f4] hover:text-stone-950"
               >
                 <span className="inline-flex items-center gap-2">
                   <ShieldCheck className="h-3.5 w-3.5 text-teal-700" />
                   My Shielded Well
                 </span>
-                <span className="font-mono text-[10px] text-stone-400">
+                <span className="font-mono text-[11px] text-stone-400">
                   Vault
                 </span>
               </Link>
@@ -322,7 +322,7 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
                   disconnect();
                   setOpen(false);
                 }}
-                className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-red-700 transition-colors hover:bg-red-50"
+                className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[13px] font-medium text-red-700 transition-colors hover:bg-red-50"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 Disconnect wallet

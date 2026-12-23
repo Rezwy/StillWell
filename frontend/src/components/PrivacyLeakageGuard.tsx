@@ -35,18 +35,18 @@ export function PrivacyLeakageGuard({
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="text-sm font-semibold text-stone-900">
+          <h3 className="text-base font-semibold text-stone-900">
             Privacy Leakage Guard
           </h3>
-          <p className="mt-0.5 text-xs text-stone-600">
+          <p className="mt-0.5 text-[13px] text-stone-600">
             Live estimate of how well this withdrawal resists linking.
           </p>
         </div>
 
         <div className="flex flex-col items-end gap-1 text-right">
-          <p className="font-mono text-2xl font-semibold leading-none text-stone-900 tabular-nums">
+          <p className="font-mono text-3xl font-semibold leading-none text-stone-900 tabular-nums">
             <NumberTicker value={result.score} />
-            <span className="text-xs font-normal text-stone-500">/100</span>
+            <span className="text-sm font-normal text-stone-500">/100</span>
           </p>
           <StatusBadge tone={tone.badgeTone} dot>
             {result.level}
@@ -71,7 +71,7 @@ export function PrivacyLeakageGuard({
             ) : (
               <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
             )}
-            <div className="min-w-0 flex-1 text-xs">
+            <div className="min-w-0 flex-1 text-[13px]">
               <p className="font-medium text-stone-900">{check.label}</p>
               <p className="mt-0.5 text-stone-600">{check.detail}</p>
               <p className="mt-0.5 text-stone-500">{check.mitigation}</p>
