@@ -12,6 +12,7 @@ import {
 } from "wagmi";
 import {
   AlertTriangle,
+  ArrowRight,
   Check,
   ChevronDown,
   Copy,
@@ -99,12 +100,24 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
         type="button"
         onClick={handleConnect}
         disabled={isPending}
-        className={`inline-flex items-center justify-center gap-2 rounded-full bg-[#1c1917] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_1px_2px_rgba(0,0,0,0.14),inset_0_1px_0_rgba(255,255,255,0.14)] transition-all hover:bg-stone-800 active:scale-[0.99] disabled:opacity-60 ${
+        className={`group inline-flex items-center justify-center gap-2.5 rounded-full border border-stone-950/15 bg-white/85 px-4 py-2 text-[13px] font-semibold tracking-[-0.01em] text-stone-950 shadow-[0_1px_2px_rgba(28,25,23,0.04),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-sm transition-all duration-200 hover:border-stone-950/30 hover:bg-white hover:shadow-[0_4px_14px_rgba(28,25,23,0.07)] active:scale-[0.985] disabled:opacity-60 ${
           mobile ? "w-full py-2.5 text-sm" : ""
         }`}
       >
-        <Wallet className="h-3.5 w-3.5 text-orange-300" />
-        <span>{isPending ? "Connecting…" : "Connect wallet"}</span>
+        <span className="relative flex h-2 w-2 shrink-0 items-center justify-center">
+          <span
+            className={`h-1.5 w-1.5 rounded-full transition-colors ${
+              isPending
+                ? "animate-pulse bg-amber-500"
+                : "bg-[#c2410c] group-hover:bg-[#0d9488]"
+            }`}
+          />
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <Wallet className="h-3.5 w-3.5 text-stone-500 transition-colors group-hover:text-stone-900" />
+          {isPending ? "Connecting…" : "Connect wallet"}
+        </span>
+        <ArrowRight className="h-3.5 w-3.5 text-stone-400 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-stone-900" />
       </button>
     );
   }
@@ -191,27 +204,21 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-haspopup="menu"
-          className="group inline-flex items-center gap-2 rounded-full bg-white p-1 pr-3 text-[13px] font-medium text-stone-900 ring-1 ring-stone-950/10 shadow-[0_1px_2px_rgba(28,25,23,0.05)] transition-all hover:ring-stone-950/20 hover:shadow-[0_2px_8px_rgba(28,25,23,0.07)] focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-700/40"
+          className="group inline-flex items-center gap-2.5 rounded-full border border-stone-950/15 bg-white/85 py-1.5 pl-2 pr-3 text-[13px] font-medium text-stone-900 shadow-[0_1px_2px_rgba(28,25,23,0.04),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-sm transition-all duration-200 hover:border-stone-950/30 hover:bg-white hover:shadow-[0_4px_14px_rgba(28,25,23,0.07)] focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-700/40"
         >
-          {/* Network + Avatar Cluster */}
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f7f6f4] py-0.5 pl-2 pr-1.5 ring-1 ring-inset ring-stone-950/[0.06]">
-            <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                wrongChain ? "bg-amber-500" : "bg-teal-600"
-              }`}
-            />
-            <span className="font-mono text-[11px] font-semibold text-stone-700">
-              {wrongChain ? `ID ${chainId}` : "BNB"}
-            </span>
-          </span>
-
           <span
             aria-hidden="true"
-            className="h-5 w-5 shrink-0 rounded-full ring-1 ring-black/10"
+            className="relative h-5 w-5 shrink-0 rounded-full ring-1 ring-black/10"
             style={{ background: orbBg }}
-          />
+          >
+            <span
+              className={`absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full ring-[1.5px] ring-white ${
+                wrongChain ? "bg-amber-500" : "bg-[#0d9488]"
+              }`}
+            />
+          </span>
 
-          <span className="font-mono text-[13px] font-semibold tracking-tight text-stone-900 tabular-nums">
+          <span className="font-mono text-[13px] font-medium tracking-tight text-stone-900 tabular-nums">
             {truncateAddress(address)}
           </span>
 

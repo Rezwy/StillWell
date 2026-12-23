@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { StillWellLogo } from "./StillWellLogo";
@@ -17,11 +17,25 @@ const NAV_LINKS = [
 export function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-stone-200/80 bg-[#faf9f7]/90 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-40 transition-all duration-300 ${
+        scrolled || mobileOpen
+          ? "border-b border-stone-200/75 bg-[#faf9f7]/88 backdrop-blur-md"
+          : "border-b border-transparent bg-transparent"
+      }`}
+    >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <div className="flex items-center gap-8">
+        <div className="flex items-center gap-7">
           <Link
             href="/"
             className="rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-700/40"
@@ -29,8 +43,13 @@ export function Navbar() {
             <StillWellLogo />
           </Link>
 
+          <span
+            aria-hidden="true"
+            className="hidden h-4 w-px bg-stone-950/12 md:block"
+          />
+
           <nav
-            className="hidden items-center gap-1 rounded-full bg-[#f7f6f4] p-1 ring-1 ring-inset ring-stone-950/[0.06] md:flex"
+            className="hidden items-center gap-6 md:flex"
             aria-label="Main"
           >
             {NAV_LINKS.map((link) => {
@@ -42,24 +61,24 @@ export function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors ${
+                  className={`relative py-2 text-sm font-medium transition-colors ${
                     active
                       ? "text-stone-950"
-                      : "text-stone-600 hover:text-stone-900"
+                      : "text-stone-500 hover:text-stone-900"
                   }`}
                 >
+                  <span>{link.label}</span>
                   {active && (
                     <motion.span
-                      layoutId="navbar-active-pill"
+                      layoutId="navbar-active-underline"
                       transition={{
                         type: "spring",
                         stiffness: 430,
                         damping: 34,
                       }}
-                      className="absolute inset-0 rounded-full bg-white shadow-2xs ring-1 ring-stone-950/[0.08]"
+                      className="absolute inset-x-0 bottom-0 h-[1.5px] rounded-full bg-[#c2410c]"
                     />
                   )}
-                  <span className="relative z-10">{link.label}</span>
                 </Link>
               );
             })}
@@ -74,17 +93,21 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-stone-700 ring-1 ring-stone-950/10 shadow-2xs md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/80 text-stone-700 ring-1 ring-stone-950/10 backdrop-blur-sm transition-colors hover:bg-white md:hidden"
             aria-label="Toggle navigation menu"
           >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {mobileOpen ? (
+              <X className="h-4 w-4" />
+            ) : (
+              <Menu className="h-4 w-4" />
+            )}
           </button>
         </div>
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-stone-200 bg-white px-4 py-3.5 md:hidden">
-          <nav className="flex flex-col gap-1">
+        <div className="border-t border-stone-200/80 bg-[#faf9f7]/95 px-4 py-3.5 backdrop-blur-md md:hidden">
+          <nav className="flex flex-col gap-0.5">
             {NAV_LINKS.map((link) => {
               const active =
                 link.href === "/"
@@ -95,19 +118,22 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`rounded-lg px-3 py-2.5 text-[15px] font-medium ${
+                  className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-[15px] transition-colors ${
                     active
-                      ? "bg-[#f7f6f4] font-semibold text-stone-950 ring-1 ring-inset ring-stone-950/[0.06]"
-                      : "text-stone-600 hover:bg-stone-50"
+                      ? "font-semibold text-stone-950"
+                      : "font-medium text-stone-600 hover:bg-stone-950/[0.03] hover:text-stone-900"
                   }`}
                 >
-                  {link.label}
+                  <span>{link.label}</span>
+                  {active && (
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#c2410c]" />
+                  )}
                 </Link>
               );
             })}
           </nav>
 
-          <div className="mt-3 border-t border-stone-100 pt-3">
+          <div className="mt-3 border-t border-stone-200/70 pt-3">
             <WalletAccountMenu mobile />
           </div>
         </div>
