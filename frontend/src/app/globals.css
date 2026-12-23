@@ -75,6 +75,35 @@ input.no-spinner {
   background-size: 16px 16px;
 }
 
+/* Serene deep-well dot-matrix canvas for Option C "Below the Surface" */
+.bg-dot-deep {
+  background-color: #0d1314;
+  background-image: radial-gradient(rgba(45, 212, 191, 0.22) 0.9px, transparent 0.9px);
+  background-size: 18px 18px;
+}
+
+.bg-grid-exposed {
+  background-color: #161b1d;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes stillwell-water-drift {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(-18px);
+  }
+}
+
+.animate-water-drift {
+  animation: stillwell-water-drift 10s ease-in-out infinite;
+}
+
 /* Smooth animated energy pulse along SVG flow beams (Magic UI inspired) */
 @keyframes stillwell-beam-pulse {
   0% {

@@ -1,0 +1,278 @@
+"use client";
+
+import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { Droplets, ShieldCheck, KeyRound, Send } from "lucide-react";
+
+interface StepConfig {
+  id: string;
+  num: string;
+  title: string;
+  summary: string;
+  panelLabel: string;
+  panelTitle: string;
+  rows: Array<{ k: string; v: string; accent?: "teal" | "terracotta" }>;
+  ringOuter: string;
+  ringMid: string;
+  ringInner: string;
+  glow: string;
+  icon: React.ReactNode;
+}
+
+const STEPS: StepConfig[] = [
+  {
+    id: "shield",
+    num: "01",
+    title: "Shield into your Well",
+    summary:
+      "Deposit BNB, FDUSD, or USDT into PoolVault using a standard tier ($5–$100) and a local Groth16 proof.",
+    panelLabel: "Stage 01 · Local Proof",
+    panelTitle: "Deposit commitment created",
+    rows: [
+      { k: "Contract", v: "PoolVault (BNB · 56)" },
+      { k: "Circuit", v: "deposit (ppv2-ceremony)" },
+      { k: "Tier", v: "$25.00 USDT", accent: "terracotta" },
+    ],
+    ringOuter: "rgba(45, 212, 191, 0.22)",
+    ringMid: "rgba(234, 88, 12, 0.34)",
+    ringInner: "rgba(45, 212, 191, 0.55)",
+    glow: "rgba(234, 88, 12, 0.16)",
+    icon: <KeyRound className="h-4 w-4 text-orange-400" />,
+  },
+  {
+    id: "asp",
+    num: "02",
+    title: "ASP verifies clean origin",
+    summary:
+      "Every spendable note proves inclusion in 0xbow's approved association set, so grantees stay protected.",
+    panelLabel: "Stage 02 · Compliance",
+    panelTitle: "ASP membership verified",
+    rows: [
+      { k: "Registry", v: "ASPRegistry · 0x259C…8B0" },
+      { k: "Note state", v: "ACTIVE (clean origin)", accent: "teal" },
+      { k: "Link exposed", v: "None" },
+    ],
+    ringOuter: "rgba(45, 212, 191, 0.3)",
+    ringMid: "rgba(52, 211, 153, 0.42)",
+    ringInner: "rgba(45, 212, 191, 0.65)",
+    glow: "rgba(45, 212, 191, 0.2)",
+    icon: <ShieldCheck className="h-4 w-4 text-teal-300" />,
+  },
+  {
+    id: "yield",
+    num: "03",
+    title: "Let principal earn ppUSDT",
+    summary:
+      "Optional no-loss patronage: park USDT in Aave-backed ppUSDT shares and route only accrued yield.",
+    panelLabel: "Stage 03 · Replenish",
+    panelTitle: "Principal stays withdrawable",
+    rows: [
+      { k: "Position", v: "$500.00 ppUSDT" },
+      { k: "Est. yield", v: "+$26.00 / yr (~5.2%)", accent: "teal" },
+      { k: "Principal", v: "Owned by patron" },
+    ],
+    ringOuter: "rgba(94, 234, 212, 0.26)",
+    ringMid: "rgba(45, 212, 191, 0.46)",
+    ringInner: "rgba(234, 88, 12, 0.45)",
+    glow: "rgba(13, 148, 136, 0.24)",
+    icon: <Droplets className="h-4 w-4 text-teal-300" />,
+  },
+  {
+    id: "claim",
+    num: "04",
+    title: "Claim to a fresh 0 BNB wallet",
+    summary:
+      "Recipients withdraw through PrivacyPoolRelay with zero personal gas funding and no link back to you.",
+    panelLabel: "Stage 04 · Payout",
+    panelTitle: "Clean funds delivered",
+    rows: [
+      { k: "Relayer", v: "PrivacyPoolRelay" },
+      { k: "Destination", v: "Fresh 0 BNB wallet", accent: "teal" },
+      { k: "Patron trace", v: "Zero link", accent: "terracotta" },
+    ],
+    ringOuter: "rgba(234, 88, 12, 0.24)",
+    ringMid: "rgba(45, 212, 191, 0.42)",
+    ringInner: "rgba(52, 211, 153, 0.65)",
+    glow: "rgba(45, 212, 191, 0.22)",
+    icon: <Send className="h-4 w-4 text-emerald-300" />,
+  },
+];
+
+/**
+ * Option C asymmetric walkthrough inspired by scouter.trade's concentric reticle dial.
+ * Clicking a step transitions both the dark glass proof readout and the glowing well rings.
+ */
+export function WellWalkthrough() {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const current = STEPS[activeIdx];
+
+  return (
+    <section className="border-t border-white/10">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left: Two-tone headline + clean hairline steps */}
+          <div className="min-w-0 lg:col-span-6">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-teal-400/90">
+              How the Well Works
+            </p>
+            <h2 className="mt-4 text-3xl font-semibold leading-[1.08] tracking-[-0.025em] text-[#f5f2ed] sm:text-5xl">
+              From wallet{" "}
+              <span className="text-[#2dd4bf]">to quiet grant.</span>
+            </h2>
+
+            <div className="mt-8 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+              {STEPS.map((step, idx) => {
+                const active = idx === activeIdx;
+                return (
+                  <button
+                    key={step.id}
+                    type="button"
+                    onClick={() => setActiveIdx(idx)}
+                    aria-pressed={active}
+                    className={`group relative flex w-full items-start gap-4 py-4 pl-4 text-left transition-colors ${
+                      active ? "text-[#f5f2ed]" : "text-stone-400 hover:text-stone-200"
+                    }`}
+                  >
+                    {/* Active vertical well-depth bar */}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-y-3 left-0 w-[2px] rounded-full transition-all duration-300 ${
+                        active
+                          ? "bg-gradient-to-b from-[#ea580c] to-[#2dd4bf] opacity-100"
+                          : "bg-white/10 opacity-0 group-hover:opacity-60"
+                      }`}
+                    />
+                    <span
+                      className={`mt-0.5 font-mono text-xs font-medium tabular-nums ${
+                        active ? "text-[#2dd4bf]" : "text-stone-500"
+                      }`}
+                    >
+                      {step.num}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[16px] font-semibold leading-snug">
+                        {step.title}
+                      </p>
+                      <p
+                        className={`mt-1 text-[13.5px] leading-relaxed transition-colors ${
+                          active ? "text-[#a9b7b5]" : "text-stone-500"
+                        }`}
+                      >
+                        {step.summary}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Right: Concentric Well Ring Stage */}
+          <div className="min-w-0 lg:col-span-6">
+            <div className="relative mx-auto flex aspect-square w-full max-w-[420px] items-center justify-center overflow-hidden rounded-full">
+              {/* Soft depth glow behind concentric rings */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-8 rounded-full transition-all duration-700"
+                style={{
+                  background: `radial-gradient(circle, ${current.glow} 0%, rgba(13,19,20,0) 70%)`,
+                }}
+              />
+
+              {/* Layered concentric well rings */}
+              <svg
+                viewBox="0 0 420 420"
+                className="pointer-events-none absolute inset-0 h-full w-full"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="210"
+                  cy="210"
+                  r="196"
+                  fill="none"
+                  stroke={current.ringOuter}
+                  strokeWidth="1"
+                  strokeDasharray="4 6"
+                  className="transition-colors duration-700"
+                />
+                <circle
+                  cx="210"
+                  cy="210"
+                  r="152"
+                  fill="none"
+                  stroke={current.ringOuter}
+                  strokeWidth="1.2"
+                  className="transition-colors duration-700"
+                />
+                <circle
+                  cx="210"
+                  cy="210"
+                  r="112"
+                  fill="none"
+                  stroke={current.ringMid}
+                  strokeWidth="1.6"
+                  className="transition-colors duration-700"
+                />
+                <circle
+                  cx="210"
+                  cy="210"
+                  r="76"
+                  fill="none"
+                  stroke={current.ringInner}
+                  strokeWidth="1.4"
+                  className="transition-colors duration-700"
+                />
+              </svg>
+
+              {/* Floating dark-glass proof panel */}
+              <div className="relative z-10 w-[86%] max-w-[300px] overflow-hidden rounded-2xl border border-white/15 bg-[#10181a]/90 p-4 shadow-[0_18px_50px_rgba(0,0,0,0.5)] backdrop-blur-md sm:p-5">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={current.id}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+                      <span className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-stone-400">
+                        {current.panelLabel}
+                      </span>
+                      {current.icon}
+                    </div>
+
+                    <p className="mt-3 font-display text-lg font-medium text-[#f5f2ed]">
+                      {current.panelTitle}
+                    </p>
+
+                    <dl className="mt-3.5 space-y-2 font-mono text-xs tabular-nums">
+                      {current.rows.map((row) => (
+                        <div
+                          key={row.k}
+                          className="flex items-center justify-between gap-3 border-t border-white/[0.06] pt-2 first:border-t-0 first:pt-0"
+                        >
+                          <dt className="shrink-0 text-stone-400">{row.k}</dt>
+                          <dd
+                            className={`min-w-0 truncate text-right font-medium ${
+                              row.accent === "teal"
+                                ? "text-[#2dd4bf]"
+                                : row.accent === "terracotta"
+                                  ? "text-orange-300"
+                                  : "text-stone-100"
+                            }`}
+                          >
+                            {row.v}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

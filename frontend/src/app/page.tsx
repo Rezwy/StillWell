@@ -1,17 +1,27 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useMemo, useState } from "react";
-import { Droplets, ArrowUpRight, Plus, ShieldCheck } from "lucide-react";
+import {
+  Droplets,
+  ArrowUpRight,
+  ArrowUp,
+  Plus,
+  ShieldCheck,
+} from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { HeroWater3D } from "@/components/HeroWater3D";
-import { PrivacyComparison } from "@/components/PrivacyComparison";
 import { HeroAnnouncementPill } from "@/components/ui/HeroAnnouncementPill";
 import { SlidingTabs } from "@/components/ui/SlidingTabs";
+import { HeroSlipCard } from "@/components/landing/HeroSlipCard";
+import { WaterlineTransition } from "@/components/landing/WaterlineTransition";
+import { SurfaceWipeDemo } from "@/components/landing/SurfaceWipeDemo";
+import { WellWalkthrough } from "@/components/landing/WellWalkthrough";
 import { useCampaigns } from "@/hooks/useCampaigns";
 import type { CampaignCategory } from "@/lib/campaigns";
 import { formatUsd } from "@/lib/tokens";
+import stillwellMark from "../../public/brand/stillwell-mark.png";
 
 const CATEGORIES: Array<"All" | CampaignCategory> = [
   "All",
@@ -33,66 +43,95 @@ export default function HomePage() {
   }, [campaigns, selectedCategory]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-white">
+    <div id="top" className="flex min-h-screen flex-col bg-[#faf9f7]">
       <Navbar />
 
-      {/* Full-bleed Editorial Hero with Interactive 3D Sculptural Still-Well Canvas */}
-      <section className="relative overflow-hidden border-b border-stone-200/70">
-        <HeroWater3D />
+      {/* 1. ABOVE THE SURFACE — Warm Editorial Alabaster (#faf9f7) */}
+      <section className="relative overflow-hidden bg-[#faf9f7]">
+        {/* Very subtle concentric warm stone ambience behind hero */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-20 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(13,148,136,0.08)_0%,rgba(194,65,12,0.05)_42%,rgba(250,249,247,0)_72%)]"
+        />
 
-        <div className="relative z-10 mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-20 lg:py-24">
-          <div className="max-w-2xl">
-            <HeroAnnouncementPill href="#privacy-architecture" />
+        <div className="relative z-10 mx-auto max-w-6xl px-4 pt-12 pb-8 sm:px-6 sm:pt-18 sm:pb-12 lg:pt-22">
+          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+            {/* Left: Editorial Copy & CTAs */}
+            <div className="min-w-0 lg:col-span-7">
+              <div className="flex flex-wrap items-center gap-3">
+                <HeroAnnouncementPill href="#below-the-surface" />
+              </div>
 
-            <h1 className="mt-6 text-4xl font-semibold tracking-[-0.02em] text-stone-950 sm:text-5xl lg:text-[54px] lg:leading-[1.06]">
-              Fund public goods quietly. Keep your principal earning.
-            </h1>
+              <p className="mt-7 font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-stone-500">
+                Above the Surface
+              </p>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-stone-600 sm:text-[17px]">
-              StillWell lets patrons support open-source builders, researchers,
-              and civic projects without exposing their primary wallet—while
-              ASP screening guarantees recipients only receive clean funds.
-            </p>
+              <h1 className="mt-3 text-4xl font-semibold leading-[1.05] tracking-[-0.025em] text-stone-950 sm:text-5xl lg:text-[62px]">
+                Fund public goods{" "}
+                <span className="text-[#c2410c]">quietly.</span>
+              </h1>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href="#campaigns"
-                className="inline-flex items-center justify-center rounded-full bg-[#c2410c] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(194,65,12,0.28),inset_0_1px_0_rgba(255,255,255,0.22)] transition-all hover:bg-[#9a3412] active:scale-[0.99] sm:text-[15px]"
-              >
-                Explore campaigns
-              </a>
-              <Link
-                href="/patron"
-                className="inline-flex items-center justify-center rounded-full bg-white/90 px-5 py-2.5 text-sm font-semibold text-stone-900 ring-1 ring-stone-950/12 shadow-[0_1px_2px_rgba(28,25,23,0.05)] backdrop-blur-xs transition-all hover:bg-[#f7f6f4] hover:ring-stone-950/20 sm:text-[15px]"
-              >
-                Open Shielded Well
-              </Link>
-              <Link
-                href="/recipient"
-                className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-stone-600 transition-colors hover:text-stone-950 sm:text-[15px]"
-              >
-                <Plus className="h-3.5 w-3.5" />
-                Create campaign
-              </Link>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-stone-600 sm:text-[18px]">
+                Shielded patronage and no-loss private grants on BNB Chain. Keep
+                your principal earning while ASP screening delivers clean funds
+                to every recipient.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <a
+                  href="#campaigns"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#c2410c] px-6 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(194,65,12,0.28),inset_0_1px_0_rgba(255,255,255,0.22)] transition-all hover:bg-[#9a3412] active:scale-[0.99] sm:text-[15px]"
+                >
+                  Explore campaigns
+                </a>
+                <Link
+                  href="/patron"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-stone-900 ring-1 ring-stone-950/12 shadow-[0_1px_2px_rgba(28,25,23,0.05)] transition-all hover:bg-[#f7f6f4] hover:ring-stone-950/20 sm:text-[15px]"
+                >
+                  Open Shielded Well
+                </Link>
+                <Link
+                  href="/recipient"
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-stone-600 transition-colors hover:text-stone-950 sm:text-[15px]"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  Create campaign
+                </Link>
+              </div>
+            </div>
+
+            {/* Right: Interactive Floating Surface Slip Card */}
+            <div className="min-w-0 lg:col-span-5">
+              <HeroSlipCard />
             </div>
           </div>
         </div>
       </section>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-10 sm:px-6 sm:pt-14">
-        {/* Interactive Public vs Shielded Comparison */}
-        <div id="privacy-architecture" className="scroll-mt-24">
-          <PrivacyComparison />
-        </div>
+      {/* 2. THE WATERLINE — Transition into the Calm Deep Well */}
+      <WaterlineTransition direction="dive" />
 
-        {/* Campaign Catalog */}
-        <section id="campaigns" className="mt-16 scroll-mt-24">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      {/* 3. BELOW THE SURFACE — Deep Calm StillWell (#0d1314) */}
+      <section className="relative overflow-hidden bg-[#0d1314] text-[#f5f2ed]">
+        <SurfaceWipeDemo />
+        <WellWalkthrough />
+      </section>
+
+      {/* 4. RETURN TO THE SURFACE */}
+      <WaterlineTransition direction="surface" />
+
+      {/* 5. ACTIVE CAMPAIGNS — Clean Editorial Ledger */}
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-12 pb-6 sm:px-6 sm:pt-16">
+        <section id="campaigns" className="scroll-mt-24">
+          <div className="flex flex-col gap-5 border-b border-stone-200/90 pb-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="text-2xl font-semibold tracking-tight text-stone-900 sm:text-3xl">
-                Active campaigns
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-stone-500">
+                Open Ledger
+              </p>
+              <h2 className="mt-2.5 text-3xl font-semibold tracking-[-0.02em] text-stone-950 sm:text-4xl">
+                Active <span className="text-[#c2410c]">campaigns.</span>
               </h2>
-              <p className="mt-1 text-sm text-stone-600 sm:text-base">
+              <p className="mt-2 max-w-lg text-sm text-stone-600 sm:text-[16px]">
                 Support with a direct shielded gift or park USDT in ppUSDT to
                 route Aave-backed yield.
               </p>
@@ -113,7 +152,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mt-6 grid gap-5 md:grid-cols-2">
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
             {filteredCampaigns.map((campaign) => {
               const progressPct = campaign.targetUsd
                 ? Math.min(
@@ -125,11 +164,11 @@ export default function HomePage() {
               return (
                 <article
                   key={campaign.slug}
-                  className="group flex flex-col justify-between rounded-2xl bg-white p-6 ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:ring-stone-950/15 hover:shadow-[0_10px_28px_rgba(28,25,23,0.06)]"
+                  className="group flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-stone-300 hover:shadow-[0_12px_32px_rgba(28,25,23,0.06)]"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[13px] font-medium text-stone-500">
+                      <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-stone-500">
                         {campaign.category}
                       </span>
                       {campaign.aspVerified && (
@@ -140,10 +179,10 @@ export default function HomePage() {
                       )}
                     </div>
 
-                    <h3 className="mt-4 text-xl font-semibold tracking-tight text-stone-900">
+                    <h3 className="mt-4 text-xl font-semibold tracking-tight text-stone-950">
                       {campaign.title}
                     </h3>
-                    <p className="mt-1.5 text-[15px] leading-relaxed text-stone-600">
+                    <p className="mt-2 text-[15px] leading-relaxed text-stone-600">
                       {campaign.summary}
                     </p>
                   </div>
@@ -192,6 +231,38 @@ export default function HomePage() {
               );
             })}
           </div>
+        </section>
+
+        {/* 6. SIGNATURE MONOGRAM SIGN-OFF (scouter.trade-inspired oversized footer emblem) */}
+        <section
+          aria-label="StillWell brand sign-off"
+          className="mt-16 flex flex-col items-center border-t border-stone-200/80 pt-14 text-center sm:mt-20 sm:pt-16"
+        >
+          <a
+            href="#top"
+            className="group inline-flex flex-col items-center gap-3 focus:outline-none"
+          >
+            <span className="relative flex items-center justify-center">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute h-24 w-24 rounded-full bg-[radial-gradient(circle,rgba(194,65,12,0.12)_0%,rgba(13,148,136,0.08)_50%,transparent_72%)] transition-transform duration-500 group-hover:scale-125"
+              />
+              <Image
+                src={stillwellMark}
+                alt="StillWell emblem"
+                width={64}
+                height={64}
+                className="relative h-14 w-14 opacity-30 grayscale transition-all duration-300 group-hover:opacity-85 group-hover:grayscale-0 sm:h-16 sm:w-16"
+              />
+            </span>
+            <span className="font-display text-2xl font-medium tracking-tight text-stone-300 transition-colors group-hover:text-stone-700 sm:text-3xl">
+              StillWell
+            </span>
+            <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.18em] text-stone-400 transition-colors group-hover:text-[#c2410c]">
+              <ArrowUp className="h-3 w-3" />
+              Return to the surface
+            </span>
+          </a>
         </section>
       </main>
 
