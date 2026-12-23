@@ -1,6 +1,13 @@
-import type { Address, DeploymentAddresses } from "@0xbow/privacy-pools-v2-sdk";
+import type {
+  Address,
+  DeploymentAddresses,
+  Hex,
+} from "@0xbow/privacy-pools-v2-sdk";
 
 export const BNB_MAINNET_CHAIN_ID = 56;
+
+/** Block 119614738 — block from which the production ASP indexes BNB Chain (56). */
+export const BNB_DEPLOYMENT_BLOCK = "0x7213e72" as Hex;
 
 /**
  * Official deterministic Privacy Pools v2 contract addresses on BNB Chain (56).
@@ -21,6 +28,9 @@ export const BNB_DEPLOYMENT: DeploymentAddresses = {
 export const BNB_EXTRA_CONTRACTS = {
   accessRouter: "0x40a6bC296D87f71Ab31Ca3Bfb50513441fBD5160" as Address,
   privacyPoolRelay: "0x01a8Fa4dbb60187aD8d3c3d08E7Fb8C14198A461" as Address,
+  ppRouter: "0x9929Ad2Edc2E0B5D59C3f5b2910812D0c8b84E16" as Address,
+  ppUsdtShare: "0x6C17bE9c864254CA4b2d36223f31AdE94B4d64c2" as Address,
+  ppUsdtZap: "0xc0FBB5D5936a6f089C1B30Ff0Fd0BEAd27b9F766" as Address,
 } as const;
 
 export const NATIVE_TOKEN_ID =

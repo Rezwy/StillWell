@@ -281,8 +281,9 @@ export default function CampaignDetailPage({
               </h2>
               <ul className="mt-4 divide-y divide-white/[0.08] text-[14px] leading-relaxed text-[#b5c2c0]">
                 <li className="py-3 first:pt-0">
-                  Patrons fund using standard denominations ($5, $10, $25, $50,
-                  $100) so deposit amounts do not stand out on BscScan.
+                  Patrons fund using standard denominations ($10, $25, $50, $100,
+                  $250) so deposit amounts meet BNB Chain minimums and do not
+                  stand out on BscScan.
                 </li>
                 <li className="py-3">
                   Deposits enter Privacy Pools v2 and only become spendable once
@@ -400,7 +401,7 @@ export default function CampaignDetailPage({
                         className="mt-2.5"
                       >
                         Custom amounts weaken your anonymity set. Standard tiers
-                        ($5, $10, $25, $50, $100) make deposit/claim matching
+                        ($10, $25, $50, $100, $250) make deposit/claim matching
                         harder.
                       </Callout>
                     )}

@@ -18,8 +18,12 @@ import {
   deriveProtocolKeysFromWallet,
   initializeStillWellSession,
 } from "@/lib/pool-session";
-import { BNB_TOKENS, type SupportedTokenSymbol } from "@/lib/tokens";
-import { parseUnits } from "viem";
+import {
+  BNB_TOKENS,
+  type PoolAssetSymbol,
+  type SupportedTokenSymbol,
+} from "@/lib/tokens";
+import { createPublicClient, http, parseUnits } from "viem";
 
 /**
  * 3-stage ZK proof UX state surfaced by StillWell components:
@@ -75,6 +79,33 @@ function getInjectedProvider(): EIP1193Provider | null {
 function toHexWei(amount: string, decimals: number): Hex {
   const parsed = parseUnits(amount, decimals);
   return `0x${parsed.toString(16)}` as Hex;
+}
+
+/**
+ * Sends a PreparedTransaction via the connected EIP-1193 wallet and waits
+ * for its mined receipt on the configured RPC.
+ */
+async function sendPreparedTxAndWait(params: {
+  provider: EIP1193Provider;
+  from: Address;
+  tx: { to: Address; data: Hex; value: Hex };
+  rpcUrl: string;
+}): Promise<Hash> {
+  const txHash = (await params.provider.request({
+    method: "eth_sendTransaction",
+    params: [
+      {
+        from: params.from,
+        to: params.tx.to,
+        data: params.tx.data,
+        value: params.tx.value,
+      },
+    ],
+  })) as Hash;
+
+  const client = createPublicClient({ transport: http(params.rpcUrl) });
+  await client.waitForTransactionReceipt({ hash: txHash });
+  return txHash;
 }
 
 export function usePoolSession() {
@@ -219,12 +250,114 @@ export function usePoolSession() {
     }
   }, [address, isConnected, readiness, setProgress]);
 
-  /** Flow 1: Direct shielded deposit (BNB / USDT / FDUSD -> PoolVault) */
+  /** Flow 2: No-Loss Yield deposit (USDT -> ppUSDT Aave-backed share via PPRouter) */
+  const depositYieldPpUsdt = useCallback(
+    async (usdtAmount: string) => {
+      const session = sessionRef.current;
+      if (!session) throw new Error("Initialize your Shielded Well first.");
+      if (!address) throw new Error("Connect your wallet first.");
+      const provider = getInjectedProvider();
+      if (!provider) throw new Error("No EIP-1193 browser wallet detected.");
+      const yieldNs = session.yield;
+      if (!yieldNs) {
+        throw new Error(
+          "ppUSDT yield deployment is not advertised by the configured relayer.",
+        );
+      }
+
+      const amountNum = Number(usdtAmount);
+      if (!Number.isFinite(amountNum) || amountNum < BNB_TOKENS.ppUSDT.minAmount) {
+        throw new Error(
+          `Minimum ppUSDT deposit on BNB Chain is ${BNB_TOKENS.ppUSDT.minAmount} USDT.`,
+        );
+      }
+
+      const budget = parseUnits(usdtAmount, BNB_TOKENS.USDT.decimals);
+      setError(null);
+      setProgress(
+        "generating_proof",
+        `Stake ${usdtAmount} USDT → ppUSDT`,
+        "Sizing exact ppUSDT shares and generating local Groth16 proof...",
+      );
+
+      try {
+        const sized = await yieldNs.deposit.sizeSharesForBudget(budget);
+        const prepared = await yieldNs.deposit.prepareYieldDeposit({
+          value: sized.shares,
+          maxUnderlyingIn: sized.maxUnderlyingIn,
+        });
+
+        for (let i = 0; i < prepared.approvalTxs.length; i++) {
+          setProgress(
+            "confirming_chain",
+            `Stake ${usdtAmount} USDT → ppUSDT`,
+            `Approve USDT spending (${i + 1}/${prepared.approvalTxs.length}) in your wallet...`,
+          );
+          await sendPreparedTxAndWait({
+            provider,
+            from: address as Address,
+            tx: prepared.approvalTxs[i],
+            rpcUrl: readiness.config.rpcUrl,
+          });
+        }
+
+        setProgress(
+          "confirming_chain",
+          `Stake ${usdtAmount} USDT → ppUSDT`,
+          "Confirm ppUSDT router deposit in your wallet...",
+        );
+        const txHash = await sendPreparedTxAndWait({
+          provider,
+          from: address as Address,
+          tx: prepared.depositTx,
+          rpcUrl: readiness.config.rpcUrl,
+        });
+
+        recordDepositTimestamp();
+        setProgress(
+          "checking_asp",
+          `Stake ${usdtAmount} USDT → ppUSDT`,
+          "Deposit confirmed. Syncing ppUSDT note & checking ASP queue...",
+          txHash,
+        );
+        const discovered = await session.discoverNotes();
+        setNotes(discovered);
+        setProgress(
+          "confirmed",
+          `Stake ${usdtAmount} USDT → ppUSDT`,
+          `Staked ${usdtAmount} USDT as shielded ppUSDT. Note awaits ASP approval if pending.`,
+          txHash,
+        );
+        return { txHash, pendingNote: prepared.pendingNote };
+      } catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        setError(message);
+        setProgress("error", `Stake ${usdtAmount} USDT → ppUSDT`, message);
+        throw err;
+      }
+    },
+    [address, readiness.config.rpcUrl, recordDepositTimestamp, setProgress],
+  );
+
+  /** Flow 1: Direct shielded deposit (BNB / FDUSD -> PoolVault; USDT -> ppUSDT via PPRouter) */
   const deposit = useCallback(
     async (tokenSymbol: SupportedTokenSymbol, amount: string) => {
       const session = sessionRef.current;
       if (!session) throw new Error("Initialize your Shielded Well first.");
       const token = BNB_TOKENS[tokenSymbol];
+
+      // On BNB Chain (56), plain USDT is NOT enabled on Entrypoint; it enters as ppUSDT via PPRouter.
+      if (token.entersViaYieldRouter) {
+        return depositYieldPpUsdt(amount);
+      }
+
+      const amountNum = Number(amount);
+      if (!Number.isFinite(amountNum) || amountNum < token.minAmount) {
+        throw new Error(
+          `Minimum ${tokenSymbol} deposit on BNB Chain is ${token.minAmount} ${tokenSymbol}.`,
+        );
+      }
+
       const valueHex = toHexWei(amount, token.decimals);
 
       setError(null);
@@ -262,50 +395,7 @@ export function usePoolSession() {
         throw err;
       }
     },
-    [recordDepositTimestamp, setProgress],
-  );
-
-  /** Flow 2: No-Loss Yield deposit (USDT -> ppUSDT Aave-backed share) */
-  const depositYieldPpUsdt = useCallback(
-    async (usdtAmount: string) => {
-      const session = sessionRef.current;
-      if (!session) throw new Error("Initialize your Shielded Well first.");
-      const yieldNs = session.yield;
-      if (!yieldNs) {
-        throw new Error(
-          "ppUSDT yield deployment is not advertised by the configured relayer.",
-        );
-      }
-
-      const budget = parseUnits(usdtAmount, BNB_TOKENS.USDT.decimals);
-      setError(null);
-      setProgress(
-        "generating_proof",
-        `Stake ${usdtAmount} USDT → ppUSDT`,
-        "Sizing exact ppUSDT shares and generating local Groth16 proof...",
-      );
-
-      try {
-        const sized = await yieldNs.deposit.sizeSharesForBudget(budget);
-        const prepared = await yieldNs.deposit.prepareYieldDeposit({
-          value: sized.shares,
-          maxUnderlyingIn: sized.maxUnderlyingIn,
-        });
-        setProgress(
-          "confirming_chain",
-          `Stake ${usdtAmount} USDT → ppUSDT`,
-          "Confirm wallet approval & ppUSDT router deposit on BNB Chain...",
-        );
-        recordDepositTimestamp();
-        return prepared;
-      } catch (err) {
-        const message = err instanceof Error ? err.message : String(err);
-        setError(message);
-        setProgress("error", `Stake ${usdtAmount} USDT → ppUSDT`, message);
-        throw err;
-      }
-    },
-    [recordDepositTimestamp, setProgress],
+    [depositYieldPpUsdt, recordDepositTimestamp, setProgress],
   );
 
   /** Flow 3: Cross-asset funding via RelaySwaps (BNB/FDUSD -> shielded USDT) */
@@ -360,7 +450,7 @@ export function usePoolSession() {
   const privateTransfer = useCallback(
     async (params: {
       inputCommitments: Hash[];
-      tokenSymbol: SupportedTokenSymbol;
+      tokenSymbol: PoolAssetSymbol;
       amount: string;
       recipientEvmAddress?: Address;
       recipientViewingKey?: Hex;
@@ -426,7 +516,7 @@ export function usePoolSession() {
   const prepareRelayedWithdraw = useCallback(
     async (params: {
       inputCommitments: Hash[];
-      tokenSymbol: SupportedTokenSymbol;
+      tokenSymbol: PoolAssetSymbol;
       amount: string;
       recipientAddress: Address;
       extraGas?: boolean;
@@ -501,6 +591,70 @@ export function usePoolSession() {
     [setProgress],
   );
 
+  /** Flow 6: Self-withdraw shielded ppUSDT principal back into underlying USDT via PPRouter */
+  const withdrawPrincipalPpUsdt = useCallback(
+    async (params: {
+      inputCommitments: Hash[];
+      sharesAmount: string;
+      recipientAddress: Address;
+    }) => {
+      const session = sessionRef.current;
+      if (!session) throw new Error("Initialize your Shielded Well first.");
+      if (!address) throw new Error("Connect your wallet first.");
+      const provider = getInjectedProvider();
+      if (!provider) throw new Error("No EIP-1193 browser wallet detected.");
+      const yieldNs = session.yield;
+      if (!yieldNs) {
+        throw new Error(
+          "ppUSDT yield deployment is not advertised by the configured relayer.",
+        );
+      }
+
+      const shares = parseUnits(params.sharesAmount, BNB_TOKENS.ppUSDT.decimals);
+      setError(null);
+      setProgress(
+        "generating_proof",
+        "Withdraw ppUSDT Principal",
+        "Generating Groth16 proof to unwrap ppUSDT back to USDT...",
+      );
+
+      try {
+        const prepared = await yieldNs.withdraw.prepareYieldWithdraw({
+          inputCommitments: params.inputCommitments,
+          amount: shares,
+          amountOut: shares,
+          recipient: params.recipientAddress,
+        });
+        setProgress(
+          "confirming_chain",
+          "Withdraw ppUSDT Principal",
+          "Confirm PPRouter withdrawal transaction in your wallet...",
+        );
+        const txHash = await sendPreparedTxAndWait({
+          provider,
+          from: address as Address,
+          tx: prepared.withdrawTx,
+          rpcUrl: readiness.config.rpcUrl,
+        });
+        const discovered = await session.discoverNotes();
+        setNotes(discovered);
+        setProgress(
+          "confirmed",
+          "Withdraw ppUSDT Principal",
+          `Unwrapped ${params.sharesAmount} ppUSDT back into USDT.`,
+          txHash,
+        );
+        return txHash;
+      } catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        setError(message);
+        setProgress("error", "Withdraw ppUSDT Principal", message);
+        throw err;
+      }
+    },
+    [address, readiness.config.rpcUrl, setProgress],
+  );
+
   /** Encrypted local Note backup using SDK's built-in XChaCha20-Poly1305 + scrypt */
   const exportEncryptedBackup = useCallback(
     async (passphrase: string): Promise<SealedEnvelope> => {
@@ -553,6 +707,7 @@ export function usePoolSession() {
     privateTransfer,
     prepareRelayedWithdraw,
     executeRelayedWithdraw,
+    withdrawPrincipalPpUsdt,
     exportEncryptedBackup,
     importEncryptedBackup,
     resetProgress,

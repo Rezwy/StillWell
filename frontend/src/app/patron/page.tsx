@@ -197,6 +197,22 @@ export default function PatronWellPage() {
           </Callout>
         )}
 
+        {/* Archive RPC guidance for BNB Chain (56) eth_getLogs note discovery */}
+        {pool.readiness.ready && pool.readiness.rpcLacksGetLogs && (
+          <Callout
+            tone="warning"
+            className="mt-6"
+            title="Public BSC RPC does not serve eth_getLogs"
+            badge={<StatusBadge tone="warning" dot>Note sync</StatusBadge>}
+          >
+            ASP and Relayer endpoints are live. To run live{" "}
+            <CodeChip>discoverNotes()</CodeChip> scans on BNB Chain (56), set{" "}
+            <CodeChip>NEXT_PUBLIC_RPC_URL</CodeChip> in{" "}
+            <CodeChip>frontend/.env.local</CodeChip> to an archive-capable RPC
+            such as Alchemy.
+          </Callout>
+        )}
+
         {/* Balances Overview — Deep-Well hero metric card + crisp hairline companions */}
         <section className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="bg-dot-deep overflow-hidden rounded-2xl border border-white/10 p-5 text-[#f5f2ed] shadow-[0_14px_36px_rgba(13,19,20,0.18)]">

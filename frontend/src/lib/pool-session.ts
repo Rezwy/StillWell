@@ -13,6 +13,7 @@ import {
 import { FetchCircuitArtifacts } from "./FetchCircuitArtifacts";
 import {
   BNB_DEPLOYMENT,
+  BNB_DEPLOYMENT_BLOCK,
   BNB_MAINNET_CHAIN_ID,
   CIRCUIT_ARTIFACTS_URL,
 } from "./privacy-pools";
@@ -53,15 +54,17 @@ export function getRuntimeConfig(): StillWellRuntimeConfig {
     aspUrl: (process.env.NEXT_PUBLIC_ASP_URL || "").replace(/\/$/, ""),
     relayerUrl: (process.env.NEXT_PUBLIC_RELAYER_URL || "").replace(/\/$/, ""),
     circuitArtifactsUrl: CIRCUIT_ARTIFACTS_URL,
-    deploymentBlock: process.env.NEXT_PUBLIC_DEPLOYMENT_BLOCK as
-      | Hex
-      | undefined,
+    deploymentBlock:
+      (process.env.NEXT_PUBLIC_DEPLOYMENT_BLOCK as Hex | undefined) ||
+      (chainId === BNB_MAINNET_CHAIN_ID ? BNB_DEPLOYMENT_BLOCK : undefined),
   };
 }
 
 export interface RuntimeReadiness {
   ready: boolean;
   missing: string[];
+  /** True when BNB Chain (56) uses bsc-dataseed.binance.org, which does not serve eth_getLogs */
+  rpcLacksGetLogs: boolean;
   config: StillWellRuntimeConfig;
 }
 
@@ -70,9 +73,13 @@ export function checkRuntimeReadiness(): RuntimeReadiness {
   const missing: string[] = [];
   if (!config.aspUrl) missing.push("NEXT_PUBLIC_ASP_URL");
   if (!config.relayerUrl) missing.push("NEXT_PUBLIC_RELAYER_URL");
+  const rpcLacksGetLogs =
+    config.chainId === BNB_MAINNET_CHAIN_ID &&
+    config.rpcUrl.includes("bsc-dataseed.binance.org");
   return {
     ready: missing.length === 0,
     missing,
+    rpcLacksGetLogs,
     config,
   };
 }

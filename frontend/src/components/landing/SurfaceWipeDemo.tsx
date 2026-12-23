@@ -58,7 +58,7 @@ const LEAKAGE_RISKS = [
   {
     vector: "Amount correlation",
     risk: "Depositing and withdrawing an uncommon value like $137.42 narrows the anonymity set.",
-    mitigation: "Standard tiers ($5, $10, $25, $50, $100) and partial claims.",
+    mitigation: "Standard tiers ($10, $25, $50, $100, $250) and partial claims.",
   },
   {
     vector: "Timing correlation",

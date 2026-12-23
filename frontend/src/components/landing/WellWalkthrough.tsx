@@ -25,7 +25,7 @@ const STEPS: StepConfig[] = [
     num: "01",
     title: "Shield into your Well",
     summary:
-      "Deposit BNB, FDUSD, or USDT into PoolVault using a standard tier ($5–$100) and a local Groth16 proof.",
+      "Deposit BNB, FDUSD, or USDT (as ppUSDT) into PoolVault using a standard tier ($10–$250) and a local Groth16 proof.",
     panelLabel: "Stage 01 · Local Proof",
     panelTitle: "Deposit commitment created",
     rows: [
