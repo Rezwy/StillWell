@@ -37,11 +37,11 @@ StillWell sits on top of **0xbow Privacy Pools v2** on BNB Chain (`56`) to break
 
 | Leakage Vector | How It Happens | Mitigation Implemented in StillWell |
 | :--- | :--- | :--- |
-| **Amount correlation** | Depositing an unusual exact sum (e.g., `$137.42`) and claiming the same value shortly after lets observers match transactions. | **Standard Privacy Tiers (`$5`, `$10`, `$25`, `$50`, `$100`)** on `/campaign/[slug]` and `/patron`, real-time non-standard amount warnings, and partial claim guidance (`frontend/src/lib/privacy-guard.ts`). |
+| **Amount correlation** | Depositing an unusual exact sum (e.g., `$137.42`) and claiming the same value shortly after lets observers match transactions. | **Standard Privacy Tiers (`$10`, `$25`, `$50`, `$100`, `$250`)** matching BNB Chain `56` minimums (`0.02 BNB`, `10 ppUSDT`, `10 FDUSD`) on `/campaign/[slug]` and `/patron`, real-time non-standard amount warnings, and partial claim guidance (`frontend/src/lib/privacy-guard.ts`). |
 | **Timing correlation** | Withdrawing minutes after a deposit during low pool volume shrinks the effective anonymity set. | **Privacy Delay Indicator** inside `PrivacyLeakageGuard` (`frontend/src/components/PrivacyLeakageGuard.tsx`) penalizes claims `< 30 min` after deposit and recommends waiting or weekly batching. |
 | **Gas funding & address reuse** | Withdrawing to an already-doxxed address or sending gas BNB from a personal wallet immediately re-links identity. | Default **Relayed Withdrawal (`PrivacyPoolRelay`)** to a fresh `0 BNB` wallet with optional relayer BNB gas top-up (`extraGas`) + live **address-reuse detector** comparing claim destination against the connected wallet. |
 | **Stale / dev circuit keys** | Using the old `v1.0.0` GitHub release dev keys produces proofs that fail on rotated verifiers and lack multi-party ceremony security. | `frontend/scripts/download-circuits.mjs` pulls **only** `ppv2-ceremony` artifacts from GitHub LFS `main` and verifies exact SHA-256 digests matching `DEFAULT_CIRCUIT_MANIFEST` in `@0xbow/privacy-pools-v2-sdk@1.1.0`. |
-| **Network metadata (IP / RPC)** | Public RPC endpoints and relayers can observe client IP addresses when fetching state or submitting relayed transactions. | Disclosed honestly inside `PrivacyComparison` and `PrivacyLeakageGuard`. Users handling sensitive grants are advised to use VPN/Tor; self-hosted RPC/mixnet routing is planned post-hackathon. |
+| **Network metadata (IP / RPC)** | Public RPC endpoints and relayers can observe client IP addresses when fetching state or submitting relayed transactions. | Disclosed honestly inside `SurfaceWipeDemo` (on `/`) and `PrivacyLeakageGuard`. Users handling sensitive grants are advised to use VPN/Tor; self-hosted RPC/mixnet routing is planned post-hackathon. |
 
 ---
 
@@ -53,14 +53,19 @@ StillWell sits on top of **0xbow Privacy Pools v2** on BNB Chain (`56`) to break
 
 ---
 
-## 5. End-to-End Verification Evidence (BNB Chain `56`)
+## 5. End-to-End Verification Evidence (BNB Chain `56` — Verified 2026-12-23)
 
-To be populated during Fase 4 live QA once `NEXT_PUBLIC_ASP_URL` and `NEXT_PUBLIC_RELAYER_URL` are configured in `frontend/.env.local`:
+Live endpoints verified against BNB Smart Chain Mainnet (`56`):
+- **ASP (`https://api-v2.0xbow.io`):** HTTP 200 on `/association-set/root`, `/public-key`, and `/56/public/event-snapshot/payload` (root `4878139149752515438762338460372642515432581065608392467506272660865957050866`, pubkey `0x3f651e2321b9b78c3690064b025b610942cbf755e28d44726378cf853cfd8f34`).
+- **Relayer (`https://relayer-v2-prod-149184580131.us-east1.run.app`):** HTTP 200 on `/v1/details/evm/56` (`swapsSupported: true`, `destinationCallsSupported: true`, `yield: [ppUSDT]`, `assets: BNB, USDT, FDUSD, U, ppUSDT`).
+- **Archive RPC (`eth_getLogs`):** Verified live via Alchemy BNB Mainnet (`chainId: 0x38`, `discoverNotes()` completed in `21.3s`).
 
-| Step | Evidence / Tx Hash |
-| :--- | :--- |
-| Shielded Deposit (`Entrypoint` → `PoolVault`) | `_TBD_` |
-| ASP Approval (`discoverNotes()` → `ACTIVE`) | `_TBD_` |
-| Yield / Cross-Asset Swap (`ppUSDT` / `RelaySwaps`) | `_TBD_` |
-| Internal Shielded Transfer (Patron → Campaign) | `_TBD_` |
-| Relayed Withdrawal (`PrivacyPoolRelay` → Fresh `0 BNB` Wallet) | `_TBD_` |
+| Step | Environment | Evidence / Result |
+| :--- | :--- | :--- |
+| `PoolSessionBuilder` + `yield.sizeSharesForBudget(10 USDT)` | Live BNB Mainnet `56` (read-only) | **PASS** — `9.936471974325946290 ppUSDT` quoted from `PPRouter` (`0x9929…4E16`) |
+| ASP Sync (`discoverNotes()`) | Live BNB Mainnet `56` (read-only) | **PASS** — Completed in `21.3s` via ASP snapshot + archive RPC |
+| Shielded Deposit (`0.05 BNB`, Groth16 `ppv2-ceremony`) | Local Anvil Fork (block `141036406`, `$0`) | **PASS** in `8.1s` — `0xff590e18c153702cec494ada2b6dfeb891112fd3743c0ff0bdb34f5c948c4936` (`status: true`) |
+| Yield Deposit (`15 USDT → ppUSDT` via `PPRouter`, Groth16) | Local Anvil Fork (block `141036406`, `$0`) | **PASS** in `4.6s` — approval `0xc32a…5779`, deposit `0xa2eca63a2481ad6c53a7134a34845f2cbca5a926df4d6be6a8208c75d39f4726` (`14.904706 ppUSDT`, `gasUsed: 870796`) |
+| Internal Shielded Transfer & Relayed Withdrawal (`PrivacyPoolRelay`) | Live BNB Mainnet (micro-tx, optional pre-submit) | `_Pending optional live micro-tx capture before Jan 15 deadline_` |
+
+> Note: Plain `USDT` (`0x55d3…7955`) is not enabled as a direct pool asset on BNB Chain `56`; StillWell automatically routes `USDT` deposits through `PPRouter` into Aave-backed `ppUSDT` shares (`0x6C17…64c2`).
