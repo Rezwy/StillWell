@@ -33,7 +33,21 @@ Tanggal verifikasi: **21 Desember 2026**
 - Oleh karena itu, alamat kontrak **BNB Chain Mainnet (`56`)** wajib di-pass secara eksplisit melalui `config.deployment` (sudah disiapkan di `frontend/src/lib/privacy-pools.ts` dan `frontend/.env.example`).
 - Di browser (Next.js webpack), Node.js built-ins (`fs`, `path`, `os`, `crypto`, `stream`, `util`, `assert`, `events`) perlu `resolve.fallback = false` (sudah ditambahkan di `frontend/next.config.ts`).
 
-## 4. Langkah Lanjutan Fase 1
-1. Tarik subset circuit minimal yang dibutuhkan via Git LFS (`deposit`, `transact_1x2`, `transact_2x2`, atau semua 27 jika diperlukan) ke `frontend/public/circuits/` lalu verifikasi SHA-256 terhadap `CEREMONY.md`.
-2. Konfirmasi endpoint `ASP_URL`, `RELAYER_URL`, dan alamat `PPRouter` / `ppUSDT` untuk BNB Chain (`56`) (atau opsi BSC Testnet di Telegram Privacy Pools).
-3. Uji `PoolSessionBuilder` + `deposit` + `discoverNotes` di fork BNB Mainnet (Anvil) atau micro-tx BNB Chain.
+## 4. Verifikasi Endpoint Live BNB Chain (`56`) — **23 Des 2026**
+- **ASP URL terverifikasi LIVE:** `NEXT_PUBLIC_ASP_URL=https://api-v2.0xbow.io`
+  - `GET /association-set/root?chainId=56&entrypoint=0xca1e072236D231130059eeA6Bfceb7F4e9a1F0C3` → **HTTP 200 OK**
+    - Root aktif: `4878139149752515438762338460372642515432581065608392467506272660865957050866`
+  - `GET /public-key` → **HTTP 200 OK**
+    - ASP public key: `0x3f651e2321b9b78c3690064b025b610942cbf755e28d44726378cf853cfd8f34`
+  - `GET /56/public/event-snapshot/payload?entrypoint=0xca1e072236D231130059eeA6Bfceb7F4e9a1F0C3` → **HTTP 200 OK**
+    - Snapshot block: `141030229` (`2026-12-23T13:09:29.246Z`)
+- **Circuit Artifacts Lokal (`frontend/public/circuits/`):** **SIAP ✅**
+  - `deposit` (`deposit.wasm` 2.23 MB, `groth16_pkey.zkey` 1.18 MB, `groth16_vkey.json`)
+  - `transact_1x1` (`transact_1x1.wasm` 3.09 MB, `groth16_pkey.zkey` 17.3 MB, `groth16_vkey.json`)
+  - `transact_1x2` (`transact_1x2.wasm` 3.1 MB, `groth16_pkey.zkey` 17.91 MB, `groth16_vkey.json`)
+- **Konfigurasi Lingkungan:**
+  - `frontend/.env.example` dan `frontend/.env.local` (git-ignored) sudah diisi alamat kontrak BNB Chain `56` dan `NEXT_PUBLIC_ASP_URL=https://api-v2.0xbow.io`.
+
+## 5. Sisa Checklist Fase 1 (Butuh Konfirmasi Manual)
+1. **Isi `NEXT_PUBLIC_RELAYER_URL`** di `frontend/.env.local` — URL relayer produksi BNB Chain (`56`) tidak tercantum di file publik `privacy-pools-v2-monorepo` (sub-domain umum seperti `relayer.0xbow.io` / `relay.privacypools.com` tidak aktif, dan `api-v2.0xbow.io/v1/details/evm/56` mengembalikan 404). Ambil URL relayer resmi (dan cek opsi BSC Testnet hackathon) dari **[Telegram Privacy Pools](https://t.me/privacypoolspublic)** atau `https://docs.privacypools.com/deployments/bnb`.
+2. **Uji `PoolSessionBuilder` + `deposit` + `discoverNotes`** setelah `NEXT_PUBLIC_RELAYER_URL` terisi (via fork BNB Mainnet Anvil atau transaksi mikro `$1–$5` di BNB Chain `56`).
