@@ -13,7 +13,7 @@ import { ZkProofStepper } from "@/components/ZkProofStepper";
 import { SlidingTabs } from "@/components/ui/SlidingTabs";
 import { NumberTicker } from "@/components/ui/NumberTicker";
 import { StatusBadge } from "@/components/ui/StatusBadge";
-import { Callout, CodeChip } from "@/components/ui/Callout";
+import { Callout } from "@/components/ui/Callout";
 import { useCampaigns } from "@/hooks/useCampaigns";
 import { usePoolSession } from "@/hooks/usePoolSession";
 import {
@@ -69,18 +69,21 @@ export default function CampaignDetailPage({
 
   if (!campaign) {
     return (
-      <div className="flex min-h-screen flex-col bg-white">
+      <div className="flex min-h-screen flex-col bg-[#faf9f7]">
         <Navbar />
         <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-start justify-center px-4 py-20 sm:px-6">
-          <h1 className="text-2xl font-semibold text-stone-900">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-stone-500">
+            Campaign Lookup
+          </p>
+          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-stone-950">
             {hydrated ? "Campaign not found" : "Loading campaign…"}
           </h1>
-          <p className="mt-2 text-sm text-stone-600">
+          <p className="mt-2 text-[15px] text-stone-600">
             Return to Explore to pick an active public-goods campaign.
           </p>
           <Link
             href="/"
-            className="mt-6 inline-flex items-center gap-1.5 rounded-md border border-stone-300 px-4 py-2 text-sm font-medium text-stone-800 hover:bg-[#f7f6f4]"
+            className="mt-6 inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-stone-900 ring-1 ring-stone-950/12 shadow-2xs transition-colors hover:bg-stone-50"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Explore
@@ -187,19 +190,19 @@ export default function CampaignDetailPage({
     : 0;
 
   return (
-    <div className="flex min-h-screen flex-col bg-white">
+    <div className="flex min-h-screen flex-col bg-[#faf9f7]">
       <Navbar />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-8 pb-2 sm:px-6 sm:py-10">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-8 pb-2 sm:px-6 sm:py-12">
         <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-sm text-stone-600 hover:text-stone-900"
+          href="/#campaigns"
+          className="inline-flex items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-[0.14em] text-stone-500 transition-colors hover:text-stone-950"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeft className="h-3.5 w-3.5" />
           All campaigns
         </Link>
 
-        <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="mt-7 grid gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left: Story & Campaign Metrics */}
           <div className="min-w-0 lg:col-span-7">
             <div className="flex flex-wrap items-center gap-2">
@@ -212,62 +215,85 @@ export default function CampaignDetailPage({
               )}
             </div>
 
-            <h1 className="mt-4 text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl">
+            <h1 className="mt-5 text-3xl font-semibold leading-[1.08] tracking-[-0.02em] text-stone-950 sm:text-4xl lg:text-[42px]">
               {campaign.title}
             </h1>
 
-            <p className="mt-4 text-base leading-relaxed text-stone-700 sm:text-[17px]">
+            <p className="mt-4 text-base leading-relaxed text-stone-600 sm:text-[17px]">
               {campaign.description}
             </p>
 
-            <div className="mt-8 grid gap-4 rounded-2xl bg-[#f7f6f4] p-5 ring-1 ring-inset ring-stone-950/[0.06] sm:grid-cols-3">
+            {/* Hairline Editorial Metrics Strip */}
+            <div className="mt-8 grid gap-6 border-y border-stone-200/90 py-6 sm:grid-cols-3">
               <div>
-                <p className="text-[13px] text-stone-500">Direct gifts received</p>
-                <p className="mt-1 font-mono text-2xl font-semibold text-stone-900 tabular-nums">
+                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-stone-500">
+                  Direct gifts
+                </p>
+                <p className="mt-1.5 font-mono text-2xl font-semibold text-stone-950 tabular-nums">
                   {formatUsd(campaign.raisedUsd)}
                 </p>
                 {campaign.targetUsd && (
-                  <p className="text-[13px] text-stone-500 tabular-nums">
+                  <p className="mt-0.5 text-[13px] text-stone-500 tabular-nums">
                     {progressPct}% of {formatUsd(campaign.targetUsd)}
                   </p>
                 )}
               </div>
               <div>
-                <p className="text-[13px] text-stone-500">
-                  No-loss ppUSDT principal
+                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-teal-800">
+                  ppUSDT principal
                 </p>
-                <p className="mt-1 font-mono text-2xl font-semibold text-teal-800 tabular-nums">
+                <p className="mt-1.5 font-mono text-2xl font-semibold text-teal-800 tabular-nums">
                   {formatUsd(campaign.yieldPrincipalUsd)}
                 </p>
-                <p className="text-[13px] text-stone-500">Stays owned by patrons</p>
+                <p className="mt-0.5 text-[13px] text-stone-500">
+                  Owned by patrons
+                </p>
               </div>
               <div>
-                <p className="text-[13px] text-stone-500">Recipient</p>
-                <p className="mt-1 text-[15px] font-semibold text-stone-900">
+                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-stone-500">
+                  Recipient
+                </p>
+                <p className="mt-1.5 text-[15px] font-semibold text-stone-950">
                   {campaign.recipientLabel}
                 </p>
-                <p className="font-mono text-[13px] text-stone-500 tabular-nums">
+                <p className="mt-0.5 font-mono text-[13px] text-stone-500 tabular-nums">
                   {truncateAddress(campaign.recipientAddress)}
                 </p>
               </div>
             </div>
 
-            <div className="mt-6 rounded-2xl bg-white p-5 ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
-              <h2 className="text-base font-semibold text-stone-900">
+            {campaign.targetUsd && (
+              <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-stone-200/70">
+                <div
+                  className="h-full rounded-full bg-[#c2410c] transition-all duration-500"
+                  style={{ width: `${progressPct}%` }}
+                />
+              </div>
+            )}
+
+            {/* Deep-Well Protection Callout (Option C signature contrast) */}
+            <div className="bg-dot-deep mt-8 overflow-hidden rounded-2xl border border-white/10 p-6 text-[#f5f2ed] shadow-[0_18px_48px_rgba(13,19,20,0.18)]">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-teal-400">
+                Below the Surface
+              </p>
+              <h2 className="mt-2 font-display text-xl font-medium tracking-tight text-[#f5f2ed]">
                 How this campaign protects both sides
               </h2>
-              <ul className="mt-3 space-y-2 text-[15px] leading-relaxed text-stone-600">
-                <li>
+              <ul className="mt-4 divide-y divide-white/[0.08] text-[14px] leading-relaxed text-[#b5c2c0]">
+                <li className="py-3 first:pt-0">
                   Patrons fund using standard denominations ($5, $10, $25, $50,
                   $100) so deposit amounts do not stand out on BscScan.
                 </li>
-                <li>
+                <li className="py-3">
                   Deposits enter Privacy Pools v2 and only become spendable once
                   approved by the Association Set Provider (ASP).
                 </li>
-                <li>
+                <li className="py-3 last:pb-0">
                   Recipients claim payouts through{" "}
-                  <CodeChip>PrivacyPoolRelay</CodeChip> to a fresh 0 BNB wallet.
+                  <code className="inline rounded-[5px] bg-white/10 px-1.5 py-0.5 font-mono text-xs text-teal-200 ring-1 ring-inset ring-white/15">
+                    PrivacyPoolRelay
+                  </code>{" "}
+                  to a fresh 0 BNB wallet.
                 </li>
               </ul>
             </div>
@@ -275,7 +301,7 @@ export default function CampaignDetailPage({
 
           {/* Right: Dual Patronage Box */}
           <aside className="min-w-0 lg:col-span-5">
-            <div className="rounded-2xl bg-white p-4 ring-1 ring-stone-950/[0.08] shadow-[0_2px_12px_rgba(28,25,23,0.05)] sm:p-5 lg:sticky lg:top-24">
+            <div className="rounded-2xl border border-stone-200/90 bg-white p-4 shadow-[0_14px_40px_rgba(28,25,23,0.06)] sm:p-6 lg:sticky lg:top-24">
               <SlidingTabs
                 layoutId="campaign-patronage-mode"
                 fullWidth

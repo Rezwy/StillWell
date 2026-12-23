@@ -133,16 +133,19 @@ export default function RecipientDeskPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-white">
+    <div className="flex min-h-screen flex-col bg-[#faf9f7]">
       <Navbar />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-8 pb-2 sm:px-6 sm:py-10">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-8 pb-2 sm:px-6 sm:py-12">
+        <div className="flex flex-col gap-4 border-b border-stone-200/90 pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl">
-              Recipient Desk
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-stone-500">
+              Clean-Funds Exit
+            </p>
+            <h1 className="mt-2.5 text-3xl font-semibold tracking-[-0.02em] text-stone-950 sm:text-4xl lg:text-[44px]">
+              Recipient <span className="text-[#c2410c]">Desk.</span>
             </h1>
-            <p className="mt-1.5 text-sm text-stone-600 sm:text-base">
+            <p className="mt-2 text-sm text-stone-600 sm:text-[16px]">
               Claim ASP-verified clean funds to a fresh 0 BNB wallet or publish
               a new campaign.
             </p>
@@ -168,7 +171,7 @@ export default function RecipientDeskPage() {
             {tab === "claim" ? (
               <form
                 onSubmit={handlePrepareClaim}
-                className="space-y-5 rounded-2xl bg-white p-4 ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)] sm:p-6"
+                className="space-y-5 rounded-2xl border border-stone-200/90 bg-white p-4 shadow-[0_12px_32px_rgba(28,25,23,0.04)] sm:p-6"
               >
                 <div className="flex flex-col items-start gap-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
                   <div>
@@ -332,7 +335,7 @@ export default function RecipientDeskPage() {
             ) : (
               <form
                 onSubmit={handleCreateCampaign}
-                className="space-y-4 rounded-2xl bg-white p-6 ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)]"
+                className="space-y-4 rounded-2xl border border-stone-200/90 bg-white p-4 shadow-[0_12px_32px_rgba(28,25,23,0.04)] sm:p-6"
               >
                 <h2 className="text-lg font-semibold text-stone-900">
                   Publish a StillWell campaign
@@ -494,12 +497,15 @@ export default function RecipientDeskPage() {
           <aside className="min-w-0 space-y-5 lg:col-span-5">
             <PrivacyLeakageGuard result={privacyResult} />
 
-            <div className="rounded-2xl bg-[#f7f6f4] p-5 text-[13px] text-stone-600 ring-1 ring-inset ring-stone-950/[0.06]">
-              <h3 className="flex items-center gap-1.5 text-sm font-semibold text-stone-900">
-                <ShieldCheck className="h-4 w-4 text-teal-700" />
+            <div className="bg-dot-deep overflow-hidden rounded-2xl border border-white/10 p-5 text-[#f5f2ed] shadow-[0_18px_48px_rgba(13,19,20,0.18)] sm:p-6">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-teal-400">
+                Clean Origin
+              </p>
+              <h3 className="mt-2 flex items-center gap-2 font-display text-lg font-medium text-[#f5f2ed]">
+                <ShieldCheck className="h-4 w-4 shrink-0 text-[#2dd4bf]" />
                 Why ASP clean-funds matter for grantees
               </h3>
-              <p className="mt-2 leading-relaxed">
+              <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#a9b7b5]">
                 Non-compliant mixers force nonprofits and open-source
                 maintainers to reject donations over exchange-freeze and
                 regulatory concerns. Privacy Pools v2 keeps donors private while

@@ -122,16 +122,19 @@ export default function PatronWellPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-white">
+    <div className="flex min-h-screen flex-col bg-[#faf9f7]">
       <Navbar />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-8 pb-2 sm:px-6 sm:py-10">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-8 pb-2 sm:px-6 sm:py-12">
+        <div className="flex flex-col gap-4 border-b border-stone-200/90 pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl">
-              My Shielded Well
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-stone-500">
+              Patron Sanctuary
+            </p>
+            <h1 className="mt-2.5 text-3xl font-semibold tracking-[-0.02em] text-stone-950 sm:text-4xl lg:text-[44px]">
+              My Shielded <span className="text-[#0d9488]">Well.</span>
             </h1>
-            <p className="mt-1.5 text-sm text-stone-600 sm:text-base">
+            <p className="mt-2 text-sm text-stone-600 sm:text-[16px]">
               Manage shielded balances, ASP note status, RelaySwaps funding,
               and encrypted local backups.
             </p>
@@ -194,52 +197,65 @@ export default function PatronWellPage() {
           </Callout>
         )}
 
-        {/* Balances Overview */}
+        {/* Balances Overview — Deep-Well hero metric card + crisp hairline companions */}
         <section className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-2xl bg-white p-5 ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
+          <div className="bg-dot-deep overflow-hidden rounded-2xl border border-white/10 p-5 text-[#f5f2ed] shadow-[0_14px_36px_rgba(13,19,20,0.18)]">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-[13px] font-medium text-stone-500">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-teal-300/90">
                 ASP active notes
               </p>
-              <StatusBadge
-                tone={
-                  pool.notesSummary.active.length > 0 ? "verified" : "neutral"
-                }
-                dot
-                pulse={pool.notesSummary.active.length > 0}
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold ring-1 ring-inset ${
+                  pool.notesSummary.active.length > 0
+                    ? "bg-teal-950/70 text-teal-200 ring-teal-400/35"
+                    : "bg-white/5 text-stone-300 ring-white/15"
+                }`}
               >
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    pool.notesSummary.active.length > 0
+                      ? "bg-[#2dd4bf]"
+                      : "bg-stone-400"
+                  }`}
+                />
                 {pool.notesSummary.active.length > 0 ? "Ready" : "Idle"}
-              </StatusBadge>
+              </span>
             </div>
-            <p className="mt-2.5 font-mono text-3xl font-semibold text-teal-800 tabular-nums">
+            <p className="mt-2.5 font-mono text-3xl font-semibold text-[#2dd4bf] tabular-nums">
               {pool.notesSummary.active.length}
             </p>
-            <p className="mt-1 text-[13px] text-stone-500">Ready for private gifts</p>
+            <p className="mt-1 text-[13px] text-[#9bb0ad]">
+              Ready for private gifts
+            </p>
           </div>
-          <div className="rounded-2xl bg-white p-5 ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
-            <p className="text-[13px] font-medium text-stone-500">
+          <div className="rounded-2xl border border-stone-200/90 bg-white p-5">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-stone-500">
               Pending ASP review
             </p>
-            <p className="mt-2.5 font-mono text-3xl font-semibold text-stone-900 tabular-nums">
+            <p className="mt-2.5 font-mono text-3xl font-semibold text-stone-950 tabular-nums">
               {pool.notesSummary.pending.length}
             </p>
-            <p className="mt-1 text-[13px] text-stone-500">Waiting for root update</p>
+            <p className="mt-1 text-[13px] text-stone-500">
+              Waiting for root update
+            </p>
           </div>
-          <div className="rounded-2xl bg-white p-5 ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
-            <p className="text-[13px] font-medium text-stone-500">
+          <div className="rounded-2xl border border-stone-200/90 bg-white p-5">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-stone-500">
               ppUSDT yield mode
             </p>
-            <p className="mt-2.5 inline-flex items-center gap-1.5 text-[15px] font-semibold text-stone-900">
+            <p className="mt-2.5 inline-flex items-center gap-1.5 text-[15px] font-semibold text-stone-950">
               <Droplets className="h-4 w-4 text-teal-600" />
               {pool.hasYieldSupport ? "Active on relayer" : "Awaiting relayer"}
             </p>
-            <p className="mt-1 text-[13px] text-stone-500">Aave-backed shares</p>
+            <p className="mt-1 text-[13px] text-stone-500">
+              Aave-backed shares
+            </p>
           </div>
-          <div className="rounded-2xl bg-white p-5 ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
-            <p className="text-[13px] font-medium text-stone-500">
+          <div className="rounded-2xl border border-stone-200/90 bg-white p-5">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-stone-500">
               Connected wallet
             </p>
-            <p className="mt-2.5 font-mono text-[15px] font-semibold text-stone-900 tabular-nums">
+            <p className="mt-2.5 font-mono text-[15px] font-semibold text-stone-950 tabular-nums">
               {address ? truncateAddress(address) : "Not connected"}
             </p>
             <p className="mt-1 text-[13px] text-stone-500">
@@ -251,7 +267,7 @@ export default function PatronWellPage() {
         <div className="mt-8 grid gap-8 lg:grid-cols-12">
           {/* Left: Deposit / Swap Actions + Notes */}
           <div className="min-w-0 space-y-6 lg:col-span-7">
-            <section className="rounded-2xl bg-white p-6 ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
+            <section className="rounded-2xl border border-stone-200/90 bg-white p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-lg font-semibold text-stone-900">
                   Add clean funds to your well
@@ -371,7 +387,7 @@ export default function PatronWellPage() {
             </section>
 
             {/* Notes List */}
-            <section className="rounded-2xl bg-white p-6 ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
+            <section className="rounded-2xl border border-stone-200/90 bg-white p-5 sm:p-6">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-lg font-semibold text-stone-900">
                   Shielded notes ledger
@@ -431,23 +447,33 @@ export default function PatronWellPage() {
 
           {/* Right: Encrypted Backup + Local Activity */}
           <div className="min-w-0 space-y-6 lg:col-span-5">
-            <section className="rounded-2xl bg-[#f7f6f4] p-6 ring-1 ring-inset ring-stone-950/[0.06]">
+            <section className="bg-dot-deep overflow-hidden rounded-2xl border border-white/10 p-5 text-[#f5f2ed] shadow-[0_18px_48px_rgba(13,19,20,0.18)] sm:p-6">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="text-lg font-semibold text-stone-900">
-                  Encrypted note backup
-                </h2>
-                <StatusBadge tone="neutral">AEAD</StatusBadge>
+                <div>
+                  <p className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-teal-400">
+                    Local Vault
+                  </p>
+                  <h2 className="mt-1 text-lg font-semibold text-[#f5f2ed]">
+                    Encrypted note backup
+                  </h2>
+                </div>
+                <span className="inline-flex shrink-0 items-center rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-teal-200 ring-1 ring-inset ring-white/15">
+                  AEAD
+                </span>
               </div>
-              <p className="mt-1 text-[13px] leading-relaxed text-stone-600">
+              <p className="mt-2.5 text-[13px] leading-relaxed text-[#a9b7b5]">
                 Export or restore your shielded state locally using{" "}
-                <CodeChip>XChaCha20-Poly1305</CodeChip> + scrypt from the
-                Privacy Pools v2 SDK. Your passphrase never leaves your browser.
+                <code className="inline rounded-[5px] bg-white/10 px-1.5 py-0.5 font-mono text-xs text-teal-200 ring-1 ring-inset ring-white/15 [overflow-wrap:anywhere]">
+                  XChaCha20-Poly1305
+                </code>{" "}
+                + scrypt from the Privacy Pools v2 SDK. Your passphrase never
+                leaves your browser.
               </p>
 
               <div className="mt-4">
                 <label
                   htmlFor="backup-pass"
-                  className="block text-[13px] font-medium text-stone-700"
+                  className="block text-[13px] font-medium text-stone-200"
                 >
                   Encryption passphrase (min. 8 chars)
                 </label>
@@ -457,7 +483,7 @@ export default function PatronWellPage() {
                   value={passphrase}
                   onChange={(e) => setPassphrase(e.target.value)}
                   placeholder="Enter a strong passphrase"
-                  className="mt-1.5 w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-[15px] text-stone-900 focus:border-stone-900 focus:outline-none"
+                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#10181a] px-3 py-2 text-[15px] text-[#f5f2ed] placeholder:text-stone-500 focus:border-[#2dd4bf] focus:outline-none focus:ring-2 focus:ring-teal-400/20"
                 />
               </div>
 
@@ -465,7 +491,7 @@ export default function PatronWellPage() {
                 <button
                   type="button"
                   onClick={handleExportBackup}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-md bg-stone-900 px-3 py-2 text-[13px] font-semibold text-white hover:bg-stone-800"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#2dd4bf] px-3 py-2 text-[13px] font-semibold text-[#0d1314] transition-colors hover:bg-teal-300"
                 >
                   <Download className="h-3.5 w-3.5" />
                   Export backup
@@ -473,7 +499,7 @@ export default function PatronWellPage() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-md border border-stone-300 bg-white px-3 py-2 text-[13px] font-semibold text-stone-800 hover:bg-stone-50"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-[13px] font-semibold text-[#f5f2ed] transition-colors hover:bg-white/10"
                 >
                   <Upload className="h-3.5 w-3.5" />
                   Import backup
@@ -488,13 +514,13 @@ export default function PatronWellPage() {
               </div>
 
               {backupNotice && (
-                <Callout tone="info" className="mt-3.5">
+                <div className="mt-3.5 rounded-lg border border-teal-400/25 bg-teal-950/50 px-3 py-2.5 text-[13px] leading-relaxed text-teal-100">
                   {backupNotice}
-                </Callout>
+                </div>
               )}
             </section>
 
-            <section className="rounded-2xl bg-white p-6 ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
+            <section className="rounded-2xl border border-stone-200/90 bg-white p-5 sm:p-6">
               <h2 className="text-lg font-semibold text-stone-900">
                 Recent patronage log
               </h2>
