@@ -125,7 +125,7 @@ export default function PatronWellPage() {
     <div className="flex min-h-screen flex-col bg-white">
       <Navbar />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-8 pb-2 sm:px-6 sm:py-10">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h1 className="text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl">
@@ -250,7 +250,7 @@ export default function PatronWellPage() {
 
         <div className="mt-8 grid gap-8 lg:grid-cols-12">
           {/* Left: Deposit / Swap Actions + Notes */}
-          <div className="space-y-6 lg:col-span-7">
+          <div className="min-w-0 space-y-6 lg:col-span-7">
             <section className="rounded-2xl bg-white p-6 ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-lg font-semibold text-stone-900">
@@ -332,15 +332,15 @@ export default function PatronWellPage() {
                     step="any"
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
-                    className="mt-1.5 w-full rounded-md border border-stone-200 px-3 py-2 font-mono text-[15px] text-stone-900 focus:border-[#c2410c] focus:outline-none tabular-nums"
+                    className="no-spinner mt-1.5 w-full rounded-md border border-stone-200 px-3 py-2 font-mono text-[15px] text-stone-900 focus:border-[#c2410c] focus:outline-none tabular-nums"
                   />
-                  <div className="mt-1.5 flex flex-wrap gap-1">
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
                     {STANDARD_PRIVACY_TIERS.map((tier) => (
                       <button
                         key={tier}
                         type="button"
                         onClick={() => setAmount(String(tier))}
-                        className="rounded border border-stone-200 px-2 py-0.5 font-mono text-xs text-stone-600 hover:bg-[#f7f6f4] tabular-nums"
+                        className="rounded border border-stone-200 px-2.5 py-1 font-mono text-xs text-stone-600 hover:bg-[#f7f6f4] tabular-nums"
                       >
                         ${tier}
                       </button>
@@ -430,7 +430,7 @@ export default function PatronWellPage() {
           </div>
 
           {/* Right: Encrypted Backup + Local Activity */}
-          <div className="space-y-6 lg:col-span-5">
+          <div className="min-w-0 space-y-6 lg:col-span-5">
             <section className="rounded-2xl bg-[#f7f6f4] p-6 ring-1 ring-inset ring-stone-950/[0.06]">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-lg font-semibold text-stone-900">

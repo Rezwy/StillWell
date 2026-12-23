@@ -40,7 +40,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden border-b border-stone-200/70">
         <HeroWater3D />
 
-        <div className="relative z-10 mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+        <div className="relative z-10 mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-20 lg:py-24">
           <div className="max-w-2xl">
             <HeroAnnouncementPill href="#privacy-architecture" />
 
@@ -79,7 +79,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-14 sm:px-6">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-10 sm:px-6 sm:pt-14">
         {/* Interactive Public vs Shielded Comparison */}
         <div id="privacy-architecture" className="scroll-mt-24">
           <PrivacyComparison />
@@ -98,10 +98,11 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="overflow-x-auto pb-1">
+            <div className="min-w-0">
               <SlidingTabs
                 layoutId="campaign-category-filter"
                 variant="dark"
+                wrap
                 value={selectedCategory}
                 onChange={setSelectedCategory}
                 options={CATEGORIES.map((category) => ({
@@ -148,7 +149,7 @@ export default function HomePage() {
                   </div>
 
                   <div className="mt-6 border-t border-stone-100 pt-4">
-                    <div className="flex items-baseline justify-between gap-4 text-[13px]">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5 text-[13px]">
                       <div>
                         <span className="font-mono text-base font-semibold text-stone-900 tabular-nums">
                           {formatUsd(campaign.raisedUsd)}
@@ -174,7 +175,7 @@ export default function HomePage() {
                       </div>
                     )}
 
-                    <div className="mt-4 flex items-center justify-between">
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
                       <span className="text-[13px] font-medium text-stone-500">
                         {campaign.recipientLabel}
                       </span>

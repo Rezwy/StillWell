@@ -190,7 +190,7 @@ export default function CampaignDetailPage({
     <div className="flex min-h-screen flex-col bg-white">
       <Navbar />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-8 pb-2 sm:px-6 sm:py-10">
         <Link
           href="/"
           className="inline-flex items-center gap-1.5 text-sm text-stone-600 hover:text-stone-900"
@@ -199,9 +199,9 @@ export default function CampaignDetailPage({
           All campaigns
         </Link>
 
-        <div className="mt-6 grid gap-10 lg:grid-cols-12">
+        <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left: Story & Campaign Metrics */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <div className="flex flex-wrap items-center gap-2">
               <StatusBadge tone="neutral">{campaign.category}</StatusBadge>
               <StatusBadge tone="verified" dot pulse>
@@ -274,8 +274,8 @@ export default function CampaignDetailPage({
           </div>
 
           {/* Right: Dual Patronage Box */}
-          <aside className="lg:col-span-5">
-            <div className="sticky top-24 rounded-2xl bg-white p-5 ring-1 ring-stone-950/[0.08] shadow-[0_2px_12px_rgba(28,25,23,0.05)]">
+          <aside className="min-w-0 lg:col-span-5">
+            <div className="rounded-2xl bg-white p-4 ring-1 ring-stone-950/[0.08] shadow-[0_2px_12px_rgba(28,25,23,0.05)] sm:p-5 lg:sticky lg:top-24">
               <SlidingTabs
                 layoutId="campaign-patronage-mode"
                 fullWidth
@@ -337,7 +337,7 @@ export default function CampaignDetailPage({
                               setSelectedTier(tier);
                               setCustomAmount("");
                             }}
-                            className={`rounded-md border py-2 font-mono text-[13px] font-semibold tabular-nums transition-colors ${
+                            className={`min-h-[42px] rounded-md border px-1 py-2 font-mono text-xs font-semibold tabular-nums transition-colors sm:text-[13px] ${
                               active
                                 ? "border-[#c2410c] bg-orange-50 text-[#9a3412]"
                                 : "border-stone-200 text-stone-700 hover:bg-[#f7f6f4]"
@@ -359,8 +359,8 @@ export default function CampaignDetailPage({
                         step="any"
                         value={customAmount}
                         onChange={(e) => setCustomAmount(e.target.value)}
-                        placeholder="Or enter a custom amount"
-                        className="w-full rounded-md border border-stone-200 py-2 pl-7 pr-14 font-mono text-[15px] text-stone-900 placeholder:text-stone-400 focus:border-[#c2410c] focus:outline-none focus:ring-2 focus:ring-orange-700/15 tabular-nums"
+                        placeholder="Custom amount"
+                        className="no-spinner w-full rounded-md border border-stone-200 py-2 pl-7 pr-12 font-mono text-[15px] text-stone-900 placeholder:text-stone-400 focus:border-[#c2410c] focus:outline-none focus:ring-2 focus:ring-orange-700/15 tabular-nums"
                       />
                       <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 font-mono text-xs font-medium text-stone-400">
                         USD
@@ -414,7 +414,7 @@ export default function CampaignDetailPage({
                       step="10"
                       value={yieldPrincipal}
                       onChange={(e) => setYieldPrincipal(e.target.value)}
-                      className="mt-1.5 w-full rounded-md border border-stone-200 px-3 py-2 font-mono text-[15px] text-stone-900 focus:border-teal-600 focus:outline-none tabular-nums"
+                      className="no-spinner mt-1.5 w-full rounded-md border border-stone-200 px-3 py-2 font-mono text-[15px] text-stone-900 focus:border-teal-600 focus:outline-none tabular-nums"
                     />
                   </div>
 

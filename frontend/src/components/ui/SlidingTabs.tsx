@@ -19,6 +19,7 @@ export function SlidingTabs<T extends string>({
   layoutId,
   variant = "neutral",
   fullWidth = false,
+  wrap = false,
   className = "",
 }: {
   options: SlidingTabOption<T>[];
@@ -27,13 +28,18 @@ export function SlidingTabs<T extends string>({
   layoutId: string;
   variant?: "neutral" | "dark";
   fullWidth?: boolean;
+  wrap?: boolean;
   className?: string;
 }) {
   return (
     <div
       role="tablist"
-      className={`inline-flex rounded-lg border border-stone-200 bg-[#f7f6f4] p-0.5 ${
-        fullWidth ? "grid w-full" : "w-fit"
+      className={`max-w-full rounded-lg border border-stone-200 bg-[#f7f6f4] p-0.5 ${
+        fullWidth
+          ? "grid w-full"
+          : wrap
+            ? "inline-flex w-fit flex-wrap gap-0.5"
+            : "inline-flex w-fit"
       } ${className}`}
       style={
         fullWidth
@@ -50,7 +56,7 @@ export function SlidingTabs<T extends string>({
             role="tab"
             aria-selected={active}
             onClick={() => onChange(option.value)}
-            className={`relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3.5 py-1.5 text-[13px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-700/40 ${
+            className={`relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-700/40 sm:px-3.5 ${
               active
                 ? variant === "dark"
                   ? "text-white"

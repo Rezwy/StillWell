@@ -114,7 +114,7 @@ export function Callout({
 /** Crisp inline code chip matching Coss UI / Stripe docs */
 export function CodeChip({ children }: { children: ReactNode }) {
   return (
-    <code className="inline-flex items-center rounded-[5px] bg-[#f7f6f4] px-1.5 py-0.5 font-mono text-xs font-medium text-stone-800 ring-1 ring-inset ring-stone-950/[0.08]">
+    <code className="inline rounded-[5px] bg-[#f7f6f4] px-1.5 py-0.5 font-mono text-xs font-medium text-stone-800 ring-1 ring-inset ring-stone-950/[0.08] [overflow-wrap:anywhere] sm:whitespace-nowrap">
       {children}
     </code>
   );

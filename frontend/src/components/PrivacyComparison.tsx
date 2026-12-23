@@ -137,33 +137,71 @@ function FlowBeam({
   trackColor: string;
 }) {
   return (
-    <div
-      className="hidden items-center justify-center md:flex"
-      aria-hidden="true"
-    >
-      <svg width="64" height="20" viewBox="0 0 64 20" fill="none">
-        <line
-          x1="0"
-          y1="10"
-          x2="58"
-          y2="10"
-          stroke={trackColor}
-          strokeWidth="1.25"
-          strokeLinecap="round"
-        />
-        <line
-          x1="0"
-          y1="10"
-          x2="58"
-          y2="10"
-          stroke={activeColor}
-          strokeWidth="2"
-          strokeLinecap="round"
-          className="animate-beam-pulse"
-        />
-        <circle cx="59" cy="10" r="2.2" fill={activeColor} />
-      </svg>
-    </div>
+    <>
+      {/* Vertical connector on stacked mobile viewports */}
+      <div
+        className="flex items-center justify-center py-0.5 md:hidden"
+        aria-hidden="true"
+      >
+        <svg width="20" height="32" viewBox="0 0 20 32" fill="none">
+          <line
+            x1="10"
+            y1="0"
+            x2="10"
+            y2="25"
+            stroke={trackColor}
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+          <line
+            x1="10"
+            y1="0"
+            x2="10"
+            y2="25"
+            stroke={activeColor}
+            strokeWidth="2"
+            strokeLinecap="round"
+            className="animate-beam-pulse-v"
+          />
+          <path
+            d="M6.5 23.5L10 27.5L13.5 23.5"
+            stroke={activeColor}
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </div>
+
+      {/* Horizontal connector on desktop */}
+      <div
+        className="hidden items-center justify-center md:flex"
+        aria-hidden="true"
+      >
+        <svg width="64" height="20" viewBox="0 0 64 20" fill="none">
+          <line
+            x1="0"
+            y1="10"
+            x2="58"
+            y2="10"
+            stroke={trackColor}
+            strokeWidth="1.25"
+            strokeLinecap="round"
+          />
+          <line
+            x1="0"
+            y1="10"
+            x2="58"
+            y2="10"
+            stroke={activeColor}
+            strokeWidth="2"
+            strokeLinecap="round"
+            className="animate-beam-pulse"
+          />
+          <circle cx="59" cy="10" r="2.2" fill={activeColor} />
+        </svg>
+      </div>
+    </>
   );
 }
 
@@ -174,7 +212,7 @@ export function PrivacyComparison() {
   return (
     <section className="overflow-hidden rounded-2xl bg-white ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
       {/* Header Bar */}
-      <div className="flex flex-col gap-4 border-b border-stone-200/80 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-stone-200/80 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-5">
         <div>
           <h2 className="text-xl font-semibold tracking-tight text-stone-900 sm:text-2xl">
             What observers see on BNB Chain
@@ -188,6 +226,7 @@ export function PrivacyComparison() {
           layoutId="privacy-comparison-view"
           value={view}
           onChange={setView}
+          className="w-full sm:w-fit"
           options={[
             {
               value: "public",
@@ -204,8 +243,8 @@ export function PrivacyComparison() {
       </div>
 
       {/* Architectural Dot-Grid Transaction Flow Canvas (Stripe / Mercury / Linear Light inspired) */}
-      <div className="bg-dot-subtle border-b border-stone-200/80 px-6 py-8">
-        <div className="grid items-stretch gap-3 md:grid-cols-[1fr_auto_1.08fr_auto_1fr]">
+      <div className="bg-dot-subtle border-b border-stone-200/80 px-4 py-6 sm:px-6 sm:py-8">
+        <div className="grid items-stretch gap-1 md:grid-cols-[1fr_auto_1.08fr_auto_1fr] md:gap-3">
           {/* Node 1: Patron Slip */}
           <div className="flex flex-col justify-between rounded-xl bg-white p-4 ring-1 ring-stone-950/[0.08] shadow-[0_2px_8px_rgba(28,25,23,0.04)]">
             <div className="flex items-center justify-between gap-2">
@@ -379,7 +418,7 @@ export function PrivacyComparison() {
 
       {/* Typography-first Ledger Matrix (no repetitive pill soup) */}
       <div className="grid divide-y divide-stone-200/80 lg:grid-cols-2 lg:divide-x lg:divide-y-0">
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           <div className="flex items-baseline justify-between border-b border-stone-200 pb-2.5">
             <h3 className="text-sm font-semibold text-stone-900">
               Privacy matrix
@@ -389,7 +428,7 @@ export function PrivacyComparison() {
           <ul className="divide-y divide-stone-100">
             {PRIVACY_MATRIX.map((row) => (
               <li key={row.aspect} className="py-3 text-sm">
-                <div className="flex items-center justify-between gap-4">
+                <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                   <span className="font-medium text-stone-900">
                     {row.aspect}
                   </span>
@@ -398,7 +437,7 @@ export function PrivacyComparison() {
                     label={row.statusLabel}
                   />
                 </div>
-                <p className="mt-1 max-w-[92%] text-[13px] leading-relaxed text-stone-500">
+                <p className="mt-1 leading-relaxed text-stone-500 sm:max-w-[92%] text-[13px]">
                   {row.detail}
                 </p>
               </li>
@@ -406,7 +445,7 @@ export function PrivacyComparison() {
           </ul>
         </div>
 
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           <div className="flex items-baseline justify-between border-b border-stone-200 pb-2.5">
             <h3 className="text-sm font-semibold text-stone-900">
               What could still leak

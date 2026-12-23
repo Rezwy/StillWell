@@ -41,7 +41,7 @@ export function ZkProofStepper({
 
   if (progress.stage === "idle" && !compact) {
     return (
-      <div className="rounded-lg border border-stone-200 bg-[#f7f6f4] px-3.5 py-2.5">
+      <div className="w-full min-w-0 overflow-hidden rounded-lg border border-stone-200 bg-[#f7f6f4] px-3.5 py-2.5">
         <button
           type="button"
           onClick={() => setDrawerOpen((v) => !v)}
@@ -69,7 +69,7 @@ export function ZkProofStepper({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-xl bg-white p-4 shadow-[0_1px_3px_rgba(28,25,23,0.04)] ring-1 ${
+      className={`relative w-full min-w-0 overflow-hidden rounded-xl bg-white p-4 shadow-[0_1px_3px_rgba(28,25,23,0.04)] ring-1 ${
         progress.stage === "error"
           ? "ring-red-500/25"
           : progress.stage === "confirmed"
@@ -181,45 +181,54 @@ export function ZkProofStepper({
 
 function TechnicalProofDrawerContent({ progress }: { progress: ProofProgress }) {
   return (
-    <dl className="mt-2.5 space-y-1.5 font-mono text-xs text-stone-600 tabular-nums">
-      <div className="flex items-center justify-between gap-3">
+    <dl className="mt-2.5 space-y-2 font-mono text-xs text-stone-600 tabular-nums sm:space-y-1.5">
+      <div className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
         <dt className="shrink-0 text-stone-500">SDK</dt>
-        <dd className="truncate text-stone-800">{SDK_PACKAGE_LABEL}</dd>
+        <dd className="min-w-0 break-all text-stone-800 sm:truncate">
+          {SDK_PACKAGE_LABEL}
+        </dd>
       </div>
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
         <dt className="shrink-0 text-stone-500">Proving</dt>
-        <dd className="truncate text-stone-800">Groth16 (ppv2-ceremony)</dd>
+        <dd className="min-w-0 text-stone-800 sm:truncate">
+          Groth16 (ppv2-ceremony)
+        </dd>
       </div>
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
         <dt className="shrink-0 text-stone-500">Artifacts</dt>
-        <dd className="truncate text-stone-800">/circuits (SHA-256 verified)</dd>
+        <dd className="min-w-0 text-stone-800 sm:truncate">
+          /circuits (SHA-256 verified)
+        </dd>
       </div>
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
         <dt className="shrink-0 text-stone-500">PoolVault</dt>
-        <dd className="text-stone-800" title={BNB_DEPLOYMENT.poolAddress}>
-          {truncateAddress(BNB_DEPLOYMENT.poolAddress, 10, 8)}
+        <dd className="min-w-0 text-stone-800" title={BNB_DEPLOYMENT.poolAddress}>
+          {truncateAddress(BNB_DEPLOYMENT.poolAddress, 8, 6)}
         </dd>
       </div>
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
         <dt className="shrink-0 text-stone-500">ASPRegistry</dt>
-        <dd className="text-stone-800" title={BNB_DEPLOYMENT.aspRegistryAddress}>
-          {truncateAddress(BNB_DEPLOYMENT.aspRegistryAddress, 10, 8)}
+        <dd
+          className="min-w-0 text-stone-800"
+          title={BNB_DEPLOYMENT.aspRegistryAddress}
+        >
+          {truncateAddress(BNB_DEPLOYMENT.aspRegistryAddress, 8, 6)}
         </dd>
       </div>
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
         <dt className="shrink-0 text-stone-500">PrivacyPoolRelay</dt>
         <dd
-          className="text-stone-800"
+          className="min-w-0 text-stone-800"
           title={BNB_EXTRA_CONTRACTS.privacyPoolRelay}
         >
-          {truncateAddress(BNB_EXTRA_CONTRACTS.privacyPoolRelay, 10, 8)}
+          {truncateAddress(BNB_EXTRA_CONTRACTS.privacyPoolRelay, 8, 6)}
         </dd>
       </div>
       {progress.txHash && (
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
           <dt className="shrink-0 text-stone-500">Tx Hash</dt>
-          <dd className="text-teal-800" title={progress.txHash}>
-            {truncateAddress(progress.txHash, 10, 8)}
+          <dd className="min-w-0 text-teal-800" title={progress.txHash}>
+            {truncateAddress(progress.txHash, 8, 6)}
           </dd>
         </div>
       )}

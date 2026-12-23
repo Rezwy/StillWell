@@ -202,9 +202,9 @@ export function HeroWater3D() {
 
       ctx.clearRect(0, 0, width, height);
 
-      // Anchor the 3D well focal point on the right half on desktop, centered lower on mobile
-      const anchorX = width >= 900 ? width * 0.69 : width * 0.56;
-      const anchorY = width >= 900 ? height * 0.54 : height * 0.62;
+      // Anchor the 3D well focal point on the right half on desktop, tucked lower on mobile so copy stays ultra-legible
+      const anchorX = width >= 900 ? width * 0.69 : width * 0.54;
+      const anchorY = width >= 900 ? height * 0.54 : height * 0.8;
       const fov = Math.min(width, height * 1.45) * 0.92;
 
       // Camera rotation angles responding to pointer parallax
@@ -539,10 +539,21 @@ export function HeroWater3D() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
-      <canvas ref={canvasRef} className="h-full w-full" />
-      {/* Editorial readability veil on the left so headline & copy remain ultra-crisp */}
+      <canvas
+        ref={canvasRef}
+        className="h-full w-full opacity-50 sm:opacity-65 lg:opacity-100"
+      />
+      {/* Mobile vertical readability veil so hero copy stays crisp over the centered 3D well */}
       <div
-        className="absolute inset-0"
+        className="absolute inset-0 lg:hidden"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.82) 56%, rgba(255,255,255,0.28) 100%)",
+        }}
+      />
+      {/* Desktop editorial readability veil on the left so headline & copy remain ultra-crisp */}
+      <div
+        className="absolute inset-0 hidden lg:block"
         style={{
           background:
             "linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.86) 36%, rgba(255,255,255,0.18) 68%, rgba(255,255,255,0.0) 100%)",

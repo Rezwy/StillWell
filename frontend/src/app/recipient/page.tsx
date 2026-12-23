@@ -9,13 +9,13 @@ import {
   Plus,
   ArrowUpRight,
   Send,
-  ChevronDown,
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PrivacyLeakageGuard } from "@/components/PrivacyLeakageGuard";
 import { ZkProofStepper } from "@/components/ZkProofStepper";
 import { SlidingTabs } from "@/components/ui/SlidingTabs";
+import { Select } from "@/components/ui/Select";
 import { Switch } from "@/components/ui/Switch";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { Callout } from "@/components/ui/Callout";
@@ -136,7 +136,7 @@ export default function RecipientDeskPage() {
     <div className="flex min-h-screen flex-col bg-white">
       <Navbar />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-8 pb-2 sm:px-6 sm:py-10">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h1 className="text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl">
@@ -164,13 +164,13 @@ export default function RecipientDeskPage() {
         </div>
 
         <div className="mt-8 grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             {tab === "claim" ? (
               <form
                 onSubmit={handlePrepareClaim}
-                className="space-y-5 rounded-2xl bg-white p-6 ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)]"
+                className="space-y-5 rounded-2xl bg-white p-4 ring-1 ring-stone-950/[0.08] shadow-[0_1px_3px_rgba(28,25,23,0.04)] sm:p-6"
               >
-                <div className="flex items-start justify-between gap-3">
+                <div className="flex flex-col items-start gap-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
                   <div>
                     <h2 className="text-lg font-semibold text-stone-900">
                       Relayed withdrawal via PrivacyPoolRelay
@@ -202,20 +202,17 @@ export default function RecipientDeskPage() {
                     >
                       Asset
                     </label>
-                    <div className="relative mt-1.5">
-                      <select
+                    <div className="mt-1.5">
+                      <Select<SupportedTokenSymbol>
                         id="claim-token"
                         value={tokenSymbol}
-                        onChange={(e) =>
-                          setTokenSymbol(e.target.value as SupportedTokenSymbol)
-                        }
-                        className="select-clean w-full appearance-none rounded-lg border border-stone-200 bg-white py-2 pl-3 pr-9 text-[15px] font-medium text-stone-900 shadow-2xs focus:border-[#c2410c] focus:outline-none focus:ring-2 focus:ring-orange-700/15"
-                      >
-                        <option value="USDT">USDT (Tether USD)</option>
-                        <option value="FDUSD">FDUSD (First Digital)</option>
-                        <option value="BNB">BNB (Native)</option>
-                      </select>
-                      <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+                        onChange={setTokenSymbol}
+                        options={[
+                          { value: "USDT", label: "USDT (Tether USD)" },
+                          { value: "FDUSD", label: "FDUSD (First Digital)" },
+                          { value: "BNB", label: "BNB (Native)" },
+                        ]}
+                      />
                     </div>
                   </div>
 
@@ -237,19 +234,19 @@ export default function RecipientDeskPage() {
                         step="any"
                         value={withdrawAmount}
                         onChange={(e) => setWithdrawAmount(e.target.value)}
-                        className="w-full rounded-md border border-stone-200 py-2 pl-7 pr-14 font-mono text-[15px] text-stone-900 focus:border-[#c2410c] focus:outline-none focus:ring-2 focus:ring-orange-700/15 tabular-nums"
+                        className="no-spinner w-full rounded-md border border-stone-200 py-2 pl-7 pr-12 font-mono text-[15px] text-stone-900 focus:border-[#c2410c] focus:outline-none focus:ring-2 focus:ring-orange-700/15 tabular-nums"
                       />
                       <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 font-mono text-xs font-medium text-stone-400">
                         USD
                       </span>
                     </div>
-                    <div className="mt-1.5 flex flex-wrap gap-1">
+                    <div className="mt-1.5 flex flex-wrap gap-1.5">
                       {STANDARD_PRIVACY_TIERS.map((tier) => (
                         <button
                           key={tier}
                           type="button"
                           onClick={() => setWithdrawAmount(String(tier))}
-                          className="rounded border border-stone-200 px-2 py-0.5 font-mono text-xs text-stone-600 hover:bg-[#f7f6f4] tabular-nums"
+                          className="rounded border border-stone-200 px-2.5 py-1 font-mono text-xs text-stone-600 hover:bg-[#f7f6f4] tabular-nums"
                         >
                           ${tier}
                         </button>
@@ -388,22 +385,13 @@ export default function RecipientDeskPage() {
                     >
                       Category
                     </label>
-                    <div className="relative mt-1.5">
-                      <select
+                    <div className="mt-1.5">
+                      <Select<CampaignCategory>
                         id="camp-category"
                         value={category}
-                        onChange={(e) =>
-                          setCategory(e.target.value as CampaignCategory)
-                        }
-                        className="select-clean w-full appearance-none rounded-lg border border-stone-200 bg-white py-2 pl-3 pr-9 text-[15px] font-medium text-stone-900 shadow-2xs focus:border-[#c2410c] focus:outline-none focus:ring-2 focus:ring-orange-700/15"
-                      >
-                        {CATEGORIES.map((c) => (
-                          <option key={c} value={c}>
-                            {c}
-                          </option>
-                        ))}
-                      </select>
-                      <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+                        onChange={setCategory}
+                        options={CATEGORIES.map((c) => ({ value: c, label: c }))}
+                      />
                     </div>
                   </div>
                   <div>
@@ -419,7 +407,7 @@ export default function RecipientDeskPage() {
                       min="10"
                       value={targetUsd}
                       onChange={(e) => setTargetUsd(e.target.value)}
-                      className="mt-1.5 w-full rounded-md border border-stone-200 px-3 py-2 font-mono text-[15px] text-stone-900 focus:border-[#c2410c] focus:outline-none tabular-nums"
+                      className="no-spinner mt-1.5 w-full rounded-md border border-stone-200 px-3 py-2 font-mono text-[15px] text-stone-900 focus:border-[#c2410c] focus:outline-none tabular-nums"
                     />
                   </div>
                 </div>
@@ -503,7 +491,7 @@ export default function RecipientDeskPage() {
           </div>
 
           {/* Right: Live Privacy Leakage Guard */}
-          <aside className="space-y-5 lg:col-span-5">
+          <aside className="min-w-0 space-y-5 lg:col-span-5">
             <PrivacyLeakageGuard result={privacyResult} />
 
             <div className="rounded-2xl bg-[#f7f6f4] p-5 text-[13px] text-stone-600 ring-1 ring-inset ring-stone-950/[0.06]">

@@ -23,6 +23,7 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 h1,
@@ -47,6 +48,26 @@ select.select-clean::-ms-expand {
   display: none;
 }
 
+/* Hide native number input spinner arrows so inline suffixes like USD stay clean */
+input.no-spinner::-webkit-outer-spin-button,
+input.no-spinner::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input.no-spinner {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Clean horizontal scrolling without unsightly scrollbar chrome */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Subtle dot-grid architectural surface for flow canvases (Linear / Stripe inspired) */
 .bg-dot-subtle {
   background-color: #faf9f7;
@@ -67,6 +88,20 @@ select.select-clean::-ms-expand {
 .animate-beam-pulse {
   stroke-dasharray: 14 50;
   animation: stillwell-beam-pulse 2.2s linear infinite;
+}
+
+@keyframes stillwell-beam-pulse-v {
+  0% {
+    stroke-dashoffset: 36;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-beam-pulse-v {
+  stroke-dasharray: 10 26;
+  animation: stillwell-beam-pulse-v 1.8s linear infinite;
 }
 
 /* Subtle text shimmer for active ZK/ASP stages (Motion Primitives inspired) */

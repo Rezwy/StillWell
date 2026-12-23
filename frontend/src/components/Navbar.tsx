@@ -74,7 +74,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-stone-700 ring-1 ring-stone-950/10 shadow-2xs md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-stone-700 ring-1 ring-stone-950/10 shadow-2xs md:hidden"
             aria-label="Toggle navigation menu"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -95,7 +95,7 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`rounded-lg px-3 py-2 text-[15px] font-medium ${
+                  className={`rounded-lg px-3 py-2.5 text-[15px] font-medium ${
                     active
                       ? "bg-[#f7f6f4] font-semibold text-stone-950 ring-1 ring-inset ring-stone-950/[0.06]"
                       : "text-stone-600 hover:bg-stone-50"

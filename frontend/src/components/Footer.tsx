@@ -5,8 +5,8 @@ import { truncateAddress } from "@/lib/tokens";
 
 export function Footer() {
   return (
-    <footer className="mt-20 border-t border-stone-200 bg-[#f7f6f4]">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-start sm:justify-between sm:px-6">
+    <footer className="mt-12 border-t border-stone-200 bg-[#f7f6f4] sm:mt-20">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8 sm:flex-row sm:items-start sm:justify-between sm:px-6 sm:py-10">
         <div className="max-w-sm">
           <StillWellLogo />
           <p className="mt-2.5 text-sm leading-relaxed text-stone-600">
