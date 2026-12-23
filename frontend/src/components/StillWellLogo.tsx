@@ -44,7 +44,7 @@ export function StillWellLogo({
         />
       </svg>
       {!compact && (
-        <span className="text-lg font-bold tracking-tight text-stone-900">
+        <span className="font-display text-xl font-semibold tracking-tight text-stone-900">
           StillWell
         </span>
       )}

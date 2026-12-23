@@ -44,7 +44,7 @@ export default function HomePage() {
           <div className="max-w-2xl">
             <HeroAnnouncementPill href="#privacy-architecture" />
 
-            <h1 className="mt-6 text-4xl font-bold tracking-tight text-stone-950 sm:text-5xl sm:leading-[1.1]">
+            <h1 className="mt-6 text-4xl font-semibold tracking-[-0.02em] text-stone-950 sm:text-5xl sm:leading-[1.08]">
               Fund public goods quietly. Keep your principal earning.
             </h1>
 
