@@ -1,6 +1,7 @@
 import {
   CryptoService,
   PoolSessionBuilder,
+  ViemRPCInteractor,
   relayerInfoFromDetails,
   type Address,
   type DeploymentAddresses,
@@ -10,6 +11,8 @@ import {
   type ProtocolKeys,
   type RelayerChainDetails,
 } from "@0xbow/privacy-pools-v2-sdk";
+import { createPublicClient, http } from "viem";
+import { bsc, bscTestnet, sepolia } from "viem/chains";
 import { FetchCircuitArtifacts } from "./FetchCircuitArtifacts";
 import {
   BNB_DEPLOYMENT,
@@ -176,6 +179,37 @@ export async function initializeStillWellSession(params: {
     relayerDetails,
   );
 
+  const chain =
+    config.chainId === bsc.id
+      ? bsc
+      : config.chainId === bscTestnet.id
+        ? bscTestnet
+        : config.chainId === sepolia.id
+          ? sepolia
+          : undefined;
+
+  const publicClient = createPublicClient({
+    chain,
+    transport: http(config.rpcUrl),
+  });
+
+  // Alchemy Free Tier caps eth_getLogs to 10 blocks per request (inclusive).
+  // Use chunkSize=10n automatically for Alchemy URLs (or override via NEXT_PUBLIC_LOG_CHUNK_SIZE).
+  const envChunk = process.env.NEXT_PUBLIC_LOG_CHUNK_SIZE;
+  const chunkSize = envChunk
+    ? BigInt(envChunk)
+    : config.rpcUrl.includes("alchemy.com")
+      ? 10n
+      : undefined;
+
+  const rpcInteractor = new ViemRPCInteractor({
+    publicClient,
+    minFromBlock: config.deploymentBlock
+      ? BigInt(config.deploymentBlock)
+      : undefined,
+    ...(chunkSize ? { chunkSize } : {}),
+  });
+
   const builder = PoolSessionBuilder.fromConfig({
     chainId: config.chainId,
     rpcUrl: config.rpcUrl,
@@ -190,6 +224,7 @@ export async function initializeStillWellSession(params: {
       provider: params.provider,
     },
   })
+    .withRpcInteractor(rpcInteractor)
     .withCircuitArtifacts(new FetchCircuitArtifacts(config.circuitArtifactsUrl))
     .withRelayerDetails(relayerDetails);
 
