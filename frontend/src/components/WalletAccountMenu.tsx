@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   useAccount,
@@ -24,21 +24,129 @@ import {
 import { truncateAddress } from "@/lib/tokens";
 import { TARGET_CHAIN_ID } from "@/lib/wagmi";
 
-/** Deterministic warm/cool orb gradient generated from the wallet address */
-function addressOrbGradient(address: string): string {
-  const seed = parseInt(address.slice(2, 8) || "c2410c", 16);
-  const palettes = [
-    "linear-gradient(135deg, #c2410c 0%, #f59e0b 100%)",
-    "linear-gradient(135deg, #0d9488 0%, #1c1917 100%)",
-    "linear-gradient(135deg, #ea580c 0%, #0d9488 100%)",
-    "linear-gradient(135deg, #1c1917 0%, #c2410c 100%)",
-  ];
-  return palettes[seed % palettes.length];
+const WATER_EASE = [0.22, 1, 0.36, 1] as const;
+
+function getChainMeta(chainId: number): {
+  name: string;
+  shortLabel: string;
+  kind: "bnb" | "eth" | "unknown";
+} {
+  if (chainId === 56) {
+    return {
+      name: "BNB Smart Chain (56)",
+      shortLabel: "BNB Smart Chain · 56",
+      kind: "bnb",
+    };
+  }
+  if (chainId === 97) {
+    return {
+      name: "BNB Testnet (97)",
+      shortLabel: "BNB Testnet · 97",
+      kind: "bnb",
+    };
+  }
+  if (chainId === 1) {
+    return {
+      name: "Ethereum Mainnet (1)",
+      shortLabel: "Ethereum · 1",
+      kind: "eth",
+    };
+  }
+  if (chainId === 11155111) {
+    return {
+      name: "Sepolia Testnet (11155111)",
+      shortLabel: "Sepolia · 11155111",
+      kind: "eth",
+    };
+  }
+  return {
+    name: `Unsupported chain (${chainId})`,
+    shortLabel: `Wrong network (ID ${chainId})`,
+    kind: "unknown",
+  };
+}
+
+/** Crisp blockchain icon badge so connected wallet always displays its active chain logo */
+function ChainIcon({
+  chainId,
+  size = 20,
+  className = "",
+}: {
+  chainId: number;
+  size?: number;
+  className?: string;
+}) {
+  const { kind } = getChainMeta(chainId);
+
+  if (kind === "bnb") {
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 32 32"
+        aria-hidden="true"
+        className={`shrink-0 rounded-full ring-1 ring-black/10 ${className}`}
+      >
+        <circle
+          cx="16"
+          cy="16"
+          r="16"
+          fill={chainId === 97 ? "#FCD535" : "#F0B90B"}
+        />
+        <path
+          fill="#181A20"
+          d="M12.116 14.404L16 10.52l3.886 3.886 2.26-2.26L16 6l-6.144 6.144 2.26 2.26zM6 16l2.26-2.26L10.52 16l-2.26 2.26L6 16zm6.116 1.596L16 21.48l3.886-3.886 2.26 2.259L16 26l-6.144-6.144-.003-.003 2.263-2.257zM21.48 16l2.26-2.26L26 16l-2.26 2.26L21.48 16zm-3.188-.002h.002L16 13.706 14.294 15.4l-.196.196-.403.403-.004.003.004.004L16 18.293l2.295-2.293-.003-.002z"
+        />
+      </svg>
+    );
+  }
+
+  if (kind === "eth") {
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 32 32"
+        aria-hidden="true"
+        className={`shrink-0 rounded-full ring-1 ring-black/10 ${className}`}
+      >
+        <circle cx="16" cy="16" r="16" fill="#627EEA" />
+        <path fill="#FFFFFF" fillOpacity="0.65" d="M16.498 6v7.392l6.247 2.792z" />
+        <path fill="#FFFFFF" d="M16.498 6L10.25 16.184l6.248-2.792z" />
+        <path
+          fill="#FFFFFF"
+          fillOpacity="0.65"
+          d="M16.498 20.974v5.022l6.25-8.65z"
+        />
+        <path fill="#FFFFFF" d="M16.498 25.996v-5.023L10.25 17.346z" />
+        <path
+          fill="#FFFFFF"
+          fillOpacity="0.25"
+          d="M16.498 19.811l6.247-3.627-6.247-2.79z"
+        />
+        <path
+          fill="#FFFFFF"
+          fillOpacity="0.65"
+          d="M10.25 16.184l6.248 3.627v-6.418z"
+        />
+      </svg>
+    );
+  }
+
+  return (
+    <span
+      aria-hidden="true"
+      style={{ width: size, height: size }}
+      className={`inline-flex shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-700 ring-1 ring-amber-500/35 ${className}`}
+    >
+      <AlertTriangle style={{ width: Math.max(10, size * 0.56), height: Math.max(10, size * 0.56) }} />
+    </span>
+  );
 }
 
 /**
  * Privy / Safe / Origin UI-inspired unified wallet account capsule & popover menu.
- * Replaces the clunky two-box `[0x2D0B...1833] [->]` layout in the header.
+ * Displays the active blockchain logo badge directly on the account avatar and network row.
  */
 export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
   const { address, isConnected } = useAccount();
@@ -52,10 +160,7 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   const wrongChain = isConnected && chainId !== TARGET_CHAIN_ID;
-  const orbBg = useMemo(
-    () => addressOrbGradient(address ?? "0xc2410c"),
-    [address],
-  );
+  const chainMeta = getChainMeta(chainId);
 
   useEffect(() => {
     if (!open) return;
@@ -127,19 +232,20 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
       <div className="space-y-2.5 rounded-xl bg-[#f7f6f4] p-3 ring-1 ring-inset ring-stone-950/[0.08]">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <span
-              aria-hidden="true"
-              className="h-6 w-6 shrink-0 rounded-full ring-1 ring-black/10"
-              style={{ background: orbBg }}
-            />
+            <span className="relative inline-flex shrink-0">
+              <ChainIcon chainId={chainId} size={28} />
+              <span
+                className={`absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full ring-2 ring-[#f7f6f4] ${
+                  wrongChain ? "bg-amber-500" : "bg-[#0d9488]"
+                }`}
+              />
+            </span>
             <div>
               <p className="font-mono text-[13px] font-semibold text-stone-900 tabular-nums">
                 {truncateAddress(address)}
               </p>
               <p className="text-xs text-stone-500">
-                {wrongChain
-                  ? `Wrong network (ID ${chainId})`
-                  : "BNB Smart Chain · 56"}
+                {chainMeta.shortLabel}
               </p>
             </div>
           </div>
@@ -206,11 +312,8 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
           aria-haspopup="menu"
           className="group inline-flex items-center gap-2.5 rounded-full border border-stone-950/15 bg-white/85 py-1.5 pl-2 pr-3 text-[13px] font-medium text-stone-900 shadow-[0_1px_2px_rgba(28,25,23,0.04),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-sm transition-all duration-200 hover:border-stone-950/30 hover:bg-white hover:shadow-[0_4px_14px_rgba(28,25,23,0.07)] focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-700/40"
         >
-          <span
-            aria-hidden="true"
-            className="relative h-5 w-5 shrink-0 rounded-full ring-1 ring-black/10"
-            style={{ background: orbBg }}
-          >
+          <span className="relative inline-flex shrink-0">
+            <ChainIcon chainId={chainId} size={22} />
             <span
               className={`absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full ring-[1.5px] ring-white ${
                 wrongChain ? "bg-amber-500" : "bg-[#0d9488]"
@@ -234,33 +337,30 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
         {open && (
           <motion.div
             role="menu"
-            initial={{ opacity: 0, y: 6, scale: 0.98 }}
+            initial={{ opacity: 0, y: 8, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 4, scale: 0.98 }}
-            transition={{ duration: 0.15, ease: "easeOut" }}
+            exit={{ opacity: 0, y: 5, scale: 0.97 }}
+            transition={{ duration: 0.22, ease: WATER_EASE }}
             className="absolute right-0 mt-2 w-72 origin-top-right overflow-hidden rounded-2xl bg-white p-2 ring-1 ring-stone-950/10 shadow-[0_12px_32px_rgba(28,25,23,0.12)]"
           >
             {/* Account Header Card */}
             <div className="rounded-xl bg-[#f7f6f4] p-3 ring-1 ring-inset ring-stone-950/[0.05]">
               <div className="flex items-center gap-2.5">
-                <span
-                  aria-hidden="true"
-                  className="h-8 w-8 shrink-0 rounded-full ring-1 ring-black/10"
-                  style={{ background: orbBg }}
-                />
+                <span className="relative inline-flex shrink-0">
+                  <ChainIcon chainId={chainId} size={34} />
+                  <span
+                    className={`absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full ring-2 ring-[#f7f6f4] ${
+                      wrongChain ? "bg-amber-500" : "bg-[#0d9488]"
+                    }`}
+                  />
+                </span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-mono text-[13px] font-semibold text-stone-900 tabular-nums">
                     {truncateAddress(address, 8, 6)}
                   </p>
                   <p className="mt-0.5 flex items-center gap-1.5 text-xs text-stone-600">
-                    <span
-                      className={`h-1.5 w-1.5 rounded-full ${
-                        wrongChain ? "bg-amber-500" : "bg-teal-600"
-                      }`}
-                    />
-                    {wrongChain
-                      ? `Unsupported chain (${chainId})`
-                      : "BNB Smart Chain (56)"}
+                    <ChainIcon chainId={chainId} size={13} className="ring-0" />
+                    <span>{chainMeta.name}</span>
                   </p>
                 </div>
               </div>
