@@ -22,11 +22,14 @@ import { Callout, CodeChip } from "@/components/ui/Callout";
 import { usePoolSession } from "@/hooks/usePoolSession";
 import { useCampaigns } from "@/hooks/useCampaigns";
 import {
+  BNB_TOKENS,
   SUPPORTED_TOKEN_LIST,
   STANDARD_PRIVACY_TIERS,
   truncateAddress,
   type SupportedTokenSymbol,
 } from "@/lib/tokens";
+
+const BNB_QUICK_TIERS = ["0.02", "0.05", "0.1", "0.25", "0.5"] as const;
 
 export default function PatronWellPage() {
   const { address, isConnected } = useAccount();
@@ -49,6 +52,18 @@ export default function PatronWellPage() {
       await pool.initSession();
     } catch (err) {
       setActionNotice(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const handleSelectToken = (next: SupportedTokenSymbol) => {
+    setToken(next);
+    const num = Number(amount);
+    if (next === "BNB") {
+      if (!Number.isFinite(num) || num >= 1 || num < BNB_TOKENS.BNB.minAmount) {
+        setAmount("0.05");
+      }
+    } else if (!Number.isFinite(num) || num < BNB_TOKENS[next].minAmount) {
+      setAmount("25");
     }
   };
 
@@ -314,7 +329,7 @@ export default function PatronWellPage() {
                         <button
                           key={t.symbol}
                           type="button"
-                          onClick={() => setToken(t.symbol)}
+                          onClick={() => handleSelectToken(t.symbol)}
                           className={`rounded-md border py-2 text-[13px] font-medium ${
                             token === t.symbol
                               ? "border-stone-900 bg-stone-900 text-white"
@@ -325,6 +340,9 @@ export default function PatronWellPage() {
                         </button>
                       ))}
                     </div>
+                    <p className="mt-1.5 text-xs text-stone-500">
+                      {BNB_TOKENS[token].note}
+                    </p>
                   </div>
                 ) : (
                   <div>
@@ -355,28 +373,53 @@ export default function PatronWellPage() {
                     htmlFor="patron-amount"
                     className="block text-[13px] font-medium text-stone-700"
                   >
-                    Amount (standard tiers recommended)
+                    {actionTab === "deposit" && token === "BNB"
+                      ? "Amount in BNB (min 0.02 BNB)"
+                      : "Amount (standard tiers recommended)"}
                   </label>
                   <input
                     id="patron-amount"
                     type="number"
-                    min="0.01"
+                    min={
+                      actionTab === "deposit"
+                        ? BNB_TOKENS[token].minAmount
+                        : 10
+                    }
                     step="any"
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
                     className="no-spinner mt-1.5 w-full rounded-md border border-stone-200 px-3 py-2 font-mono text-[15px] text-stone-900 focus:border-[#c2410c] focus:outline-none tabular-nums"
                   />
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
-                    {STANDARD_PRIVACY_TIERS.map((tier) => (
-                      <button
-                        key={tier}
-                        type="button"
-                        onClick={() => setAmount(String(tier))}
-                        className="rounded border border-stone-200 px-2.5 py-1 font-mono text-xs text-stone-600 hover:bg-[#f7f6f4] tabular-nums"
-                      >
-                        ${tier}
-                      </button>
-                    ))}
+                    {actionTab === "deposit" && token === "BNB"
+                      ? BNB_QUICK_TIERS.map((tier) => (
+                          <button
+                            key={tier}
+                            type="button"
+                            onClick={() => setAmount(tier)}
+                            className={`rounded border px-2.5 py-1 font-mono text-xs tabular-nums transition-colors ${
+                              amount === tier
+                                ? "border-[#c2410c] bg-orange-50 text-[#9a3412]"
+                                : "border-stone-200 text-stone-600 hover:bg-[#f7f6f4]"
+                            }`}
+                          >
+                            {tier} BNB
+                          </button>
+                        ))
+                      : STANDARD_PRIVACY_TIERS.map((tier) => (
+                          <button
+                            key={tier}
+                            type="button"
+                            onClick={() => setAmount(String(tier))}
+                            className={`rounded border px-2.5 py-1 font-mono text-xs tabular-nums transition-colors ${
+                              amount === String(tier)
+                                ? "border-[#c2410c] bg-orange-50 text-[#9a3412]"
+                                : "border-stone-200 text-stone-600 hover:bg-[#f7f6f4]"
+                            }`}
+                          >
+                            ${tier}
+                          </button>
+                        ))}
                   </div>
                 </div>
               </div>
