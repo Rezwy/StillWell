@@ -18,6 +18,10 @@
   --asp-verified-dark: #047857;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
@@ -90,18 +94,97 @@ input.no-spinner {
   background-size: 28px 28px;
 }
 
-@keyframes stillwell-water-drift {
-  0%,
-  100% {
-    transform: translateX(0px);
+/* Seamless multi-layer waterline parallax waves (GPU-composited transform-only) */
+@keyframes stillwell-wave-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
   }
-  50% {
-    transform: translateX(-18px);
+  100% {
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
-.animate-water-drift {
-  animation: stillwell-water-drift 10s ease-in-out infinite;
+@keyframes stillwell-wave-swell {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, 5px, 0);
+  }
+}
+
+@keyframes stillwell-float-gentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes stillwell-bob-cue {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(0, 3.5px, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes stillwell-ring-orbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-wave-front {
+  animation: stillwell-wave-scroll 11s linear infinite;
+  will-change: transform;
+}
+
+.animate-wave-mid {
+  animation: stillwell-wave-scroll 16s linear infinite reverse;
+  will-change: transform;
+}
+
+.animate-wave-back {
+  animation: stillwell-wave-scroll 24s linear infinite;
+  will-change: transform;
+}
+
+.animate-wave-swell {
+  animation: stillwell-wave-swell 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-gentle {
+  animation: stillwell-float-gentle 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-bob-cue {
+  animation: stillwell-bob-cue 2.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-ring-orbit {
+  transform-origin: center;
+  animation: stillwell-ring-orbit 48s linear infinite;
+  will-change: transform;
+}
+
+.animate-ring-orbit-rev {
+  transform-origin: center;
+  animation: stillwell-ring-orbit 64s linear infinite reverse;
+  will-change: transform;
 }
 
 /* Smooth animated energy pulse along SVG flow beams (Magic UI inspired) */
@@ -199,6 +282,9 @@ input.no-spinner {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {

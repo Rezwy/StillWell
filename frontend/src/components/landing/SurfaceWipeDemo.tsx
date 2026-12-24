@@ -118,6 +118,8 @@ function MatrixBadge({
   );
 }
 
+const WATER_EASE = [0.22, 1, 0.36, 1] as const;
+
 /**
  * Option C centerpiece inspired by scouter.trade's "Drag the eye" privacy wipe.
  * Dragging the StillWell terracotta droplet across the surface erases exposed
@@ -125,6 +127,7 @@ function MatrixBadge({
  */
 export function SurfaceWipeDemo() {
   const [splitPct, setSplitPct] = useState<number>(48);
+  const [isDragging, setIsDragging] = useState<boolean>(false);
   const [mobileView, setMobileView] = useState<"exposed" | "shielded">(
     "shielded",
   );
@@ -141,6 +144,7 @@ export function SurfaceWipeDemo() {
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     draggingRef.current = true;
+    setIsDragging(true);
     e.currentTarget.setPointerCapture(e.pointerId);
     updateFromClientX(e.clientX);
   };
@@ -152,13 +156,24 @@ export function SurfaceWipeDemo() {
 
   const handlePointerUp = () => {
     draggingRef.current = false;
+    setIsDragging(false);
   };
+
+  const wipeTransition = isDragging
+    ? "none"
+    : "clip-path 520ms cubic-bezier(0.22, 1, 0.36, 1), left 520ms cubic-bezier(0.22, 1, 0.36, 1)";
 
   return (
     <div id="below-the-surface" className="scroll-mt-20">
       <div className="mx-auto max-w-6xl px-4 pt-14 pb-16 sm:px-6 sm:pt-20 sm:pb-24">
         {/* Centered two-tone heading */}
-        <div className="mx-auto max-w-2xl text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.65, ease: WATER_EASE }}
+          className="mx-auto max-w-2xl text-center"
+        >
           <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-teal-400/90">
             Below the Surface
           </p>
@@ -176,7 +191,7 @@ export function SurfaceWipeDemo() {
               surface.
             </span>
           </p>
-        </div>
+        </motion.div>
 
         {/* Mobile Interactive Toggle Showcase (< sm): zero clipping, full-width legibility */}
         <div className="mx-auto mt-8 max-w-md sm:hidden">
@@ -324,7 +339,13 @@ export function SurfaceWipeDemo() {
         </div>
 
         {/* Desktop & Tablet Interactive Wipe Stage (>= sm) */}
-        <div className="mx-auto mt-10 hidden max-w-4xl sm:block">
+        <motion.div
+          initial={{ opacity: 0, y: 24, scale: 0.985 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.7, delay: 0.08, ease: WATER_EASE }}
+          className="mx-auto mt-10 hidden max-w-4xl sm:block"
+        >
           <div
             ref={stageRef}
             onPointerDown={handlePointerDown}
@@ -358,6 +379,7 @@ export function SurfaceWipeDemo() {
               className="bg-grid-exposed absolute inset-0 flex items-center justify-start p-5 sm:p-10"
               style={{
                 clipPath: `inset(0 ${100 - splitPct}% 0 0)`,
+                transition: wipeTransition,
               }}
             >
               <div className="pointer-events-none w-full max-w-[380px] rounded-xl border border-white/10 bg-[#1a2023]/95 p-4 shadow-lg sm:p-5">
@@ -399,7 +421,7 @@ export function SurfaceWipeDemo() {
             {/* Vertical Glowing Water-Lens Beam + Terracotta Droplet Thumb */}
             <div
               className="pointer-events-none absolute inset-y-0 z-20"
-              style={{ left: `${splitPct}%` }}
+              style={{ left: `${splitPct}%`, transition: wipeTransition }}
             >
               <div className="h-full w-[2px] -translate-x-1/2 bg-gradient-to-b from-teal-300/20 via-[#2dd4bf] to-teal-300/20 shadow-[0_0_20px_rgba(45,212,191,0.9)]" />
               <div
@@ -415,8 +437,14 @@ export function SurfaceWipeDemo() {
                   if (e.key === "ArrowRight")
                     setSplitPct((v) => Math.min(92, v + 6));
                 }}
-                className="pointer-events-auto absolute top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full border border-teal-300/60 bg-[#0d1314] shadow-[0_0_24px_rgba(45,212,191,0.45)] transition-transform hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-300"
+                className={`pointer-events-auto absolute top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full border border-teal-300/60 bg-[#0d1314] shadow-[0_0_24px_rgba(45,212,191,0.45)] transition-transform duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-300 ${
+                  isDragging ? "scale-110" : "hover:scale-105"
+                }`}
               >
+                <span
+                  aria-hidden="true"
+                  className="animate-ripple-slow pointer-events-none absolute -inset-2 rounded-full border border-teal-300/35"
+                />
                 {/* Warm terracotta droplet glyph matching StillWell logo */}
                 <svg
                   width="18"
@@ -474,10 +502,16 @@ export function SurfaceWipeDemo() {
               Inside StillWell
             </button>
           </div>
-        </div>
+        </motion.div>
 
         {/* Hairline Ledger: Privacy Matrix & Honest Leakage Disclosure (no box soup) */}
-        <div className="mt-16 grid gap-12 border-t border-white/10 pt-12 lg:grid-cols-2 lg:gap-16">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.65, ease: WATER_EASE }}
+          className="mt-16 grid gap-12 border-t border-white/10 pt-12 lg:grid-cols-2 lg:gap-16"
+        >
           <div>
             <div className="flex items-baseline justify-between border-b border-white/10 pb-3">
               <h3 className="text-base font-semibold text-[#f5f2ed]">
@@ -529,7 +563,7 @@ export function SurfaceWipeDemo() {
               ))}
             </ul>
           </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

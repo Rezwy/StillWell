@@ -98,6 +98,8 @@ const STEPS: StepConfig[] = [
   },
 ];
 
+const WATER_EASE = [0.22, 1, 0.36, 1] as const;
+
 /**
  * Option C asymmetric walkthrough inspired by scouter.trade's concentric reticle dial.
  * Clicking a step transitions both the dark glass proof readout and the glowing well rings.
@@ -111,7 +113,13 @@ export function WellWalkthrough() {
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left: Two-tone headline + clean hairline steps */}
-          <div className="min-w-0 lg:col-span-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, ease: WATER_EASE }}
+            className="min-w-0 lg:col-span-6"
+          >
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-teal-400/90">
               How the Well Works
             </p>
@@ -129,21 +137,30 @@ export function WellWalkthrough() {
                     type="button"
                     onClick={() => setActiveIdx(idx)}
                     aria-pressed={active}
-                    className={`group relative flex w-full items-start gap-4 py-4 pl-4 text-left transition-colors ${
+                    className={`group relative flex w-full items-start gap-4 py-4 pl-4 text-left transition-colors duration-300 ${
                       active ? "text-[#f5f2ed]" : "text-stone-400 hover:text-stone-200"
                     }`}
                   >
-                    {/* Active vertical well-depth bar */}
+                    {/* Shared-element sliding vertical well-depth bar */}
+                    {active ? (
+                      <motion.span
+                        layoutId="well-step-depth-bar"
+                        transition={{
+                          type: "spring",
+                          stiffness: 360,
+                          damping: 32,
+                        }}
+                        aria-hidden="true"
+                        className="absolute inset-y-3 left-0 w-[2.5px] rounded-full bg-gradient-to-b from-[#ea580c] to-[#2dd4bf] shadow-[0_0_12px_rgba(45,212,191,0.55)]"
+                      />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-y-3 left-0 w-[2px] rounded-full bg-white/15 opacity-0 transition-opacity duration-200 group-hover:opacity-60"
+                      />
+                    )}
                     <span
-                      aria-hidden="true"
-                      className={`absolute inset-y-3 left-0 w-[2px] rounded-full transition-all duration-300 ${
-                        active
-                          ? "bg-gradient-to-b from-[#ea580c] to-[#2dd4bf] opacity-100"
-                          : "bg-white/10 opacity-0 group-hover:opacity-60"
-                      }`}
-                    />
-                    <span
-                      className={`mt-0.5 font-mono text-xs font-medium tabular-nums ${
+                      className={`mt-0.5 font-mono text-xs font-medium tabular-nums transition-colors ${
                         active ? "text-[#2dd4bf]" : "text-stone-500"
                       }`}
                     >
@@ -165,45 +182,70 @@ export function WellWalkthrough() {
                 );
               })}
             </div>
-          </div>
+          </motion.div>
 
           {/* Right: Concentric Well Ring Stage */}
-          <div className="min-w-0 lg:col-span-6">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.75, delay: 0.08, ease: WATER_EASE }}
+            className="min-w-0 lg:col-span-6"
+          >
             <div className="relative mx-auto flex aspect-square w-full max-w-[420px] items-center justify-center overflow-hidden rounded-full">
-              {/* Soft depth glow behind concentric rings */}
+              {/* Soft breathing depth glow behind concentric rings */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-8 rounded-full transition-all duration-700"
+                className="animate-ripple-slow pointer-events-none absolute inset-6 rounded-full transition-all duration-700"
                 style={{
                   background: `radial-gradient(circle, ${current.glow} 0%, rgba(13,19,20,0) 70%)`,
                 }}
               />
 
-              {/* Layered concentric well rings */}
+              {/* Layered living concentric well rings */}
               <svg
                 viewBox="0 0 420 420"
                 className="pointer-events-none absolute inset-0 h-full w-full"
                 aria-hidden="true"
               >
-                <circle
-                  cx="210"
-                  cy="210"
-                  r="196"
-                  fill="none"
-                  stroke={current.ringOuter}
-                  strokeWidth="1"
-                  strokeDasharray="4 6"
-                  className="transition-colors duration-700"
-                />
-                <circle
-                  cx="210"
-                  cy="210"
-                  r="152"
-                  fill="none"
-                  stroke={current.ringOuter}
-                  strokeWidth="1.2"
-                  className="transition-colors duration-700"
-                />
+                <g className="animate-ring-orbit">
+                  <circle
+                    cx="210"
+                    cy="210"
+                    r="196"
+                    fill="none"
+                    stroke={current.ringOuter}
+                    strokeWidth="1"
+                    strokeDasharray="4 8"
+                    className="transition-colors duration-700"
+                  />
+                  <circle
+                    cx="210"
+                    cy="14"
+                    r="3.2"
+                    fill="#2dd4bf"
+                    fillOpacity="0.8"
+                  />
+                </g>
+                <g className="animate-ring-orbit-rev">
+                  <circle
+                    cx="210"
+                    cy="210"
+                    r="152"
+                    fill="none"
+                    stroke={current.ringOuter}
+                    strokeWidth="1.2"
+                    strokeDasharray="60 14"
+                    className="transition-colors duration-700"
+                  />
+                  <circle
+                    cx="362"
+                    cy="210"
+                    r="2.6"
+                    fill="#ea580c"
+                    fillOpacity="0.85"
+                  />
+                </g>
                 <circle
                   cx="210"
                   cy="210"
@@ -211,7 +253,7 @@ export function WellWalkthrough() {
                   fill="none"
                   stroke={current.ringMid}
                   strokeWidth="1.6"
-                  className="transition-colors duration-700"
+                  className="animate-ripple-slower transition-colors duration-700"
                 />
                 <circle
                   cx="210"
@@ -220,19 +262,19 @@ export function WellWalkthrough() {
                   fill="none"
                   stroke={current.ringInner}
                   strokeWidth="1.4"
-                  className="transition-colors duration-700"
+                  className="animate-ripple-slow transition-colors duration-700"
                 />
               </svg>
 
               {/* Floating dark-glass proof panel */}
-              <div className="relative z-10 w-[86%] max-w-[300px] overflow-hidden rounded-2xl border border-white/15 bg-[#10181a]/90 p-4 shadow-[0_18px_50px_rgba(0,0,0,0.5)] backdrop-blur-md sm:p-5">
-                <AnimatePresence mode="wait">
+              <div className="animate-float-gentle relative z-10 w-[86%] max-w-[300px] overflow-hidden rounded-2xl border border-white/15 bg-[#10181a]/90 p-4 shadow-[0_18px_50px_rgba(0,0,0,0.5)] backdrop-blur-md sm:p-5">
+                <AnimatePresence mode="wait" initial={false}>
                   <motion.div
                     key={current.id}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.2 }}
+                    initial={{ opacity: 0, y: 10, scale: 0.98, filter: "blur(2px)" }}
+                    animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+                    exit={{ opacity: 0, y: -8, scale: 0.98, filter: "blur(2px)" }}
+                    transition={{ duration: 0.3, ease: WATER_EASE }}
                   >
                     <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
                       <span className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-stone-400">
@@ -270,7 +312,7 @@ export function WellWalkthrough() {
                 </AnimatePresence>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useMemo, useState } from "react";
+import { motion } from "motion/react";
 import {
   Droplets,
   ArrowUpRight,
@@ -22,6 +23,8 @@ import { useCampaigns } from "@/hooks/useCampaigns";
 import type { CampaignCategory } from "@/lib/campaigns";
 import { formatUsd } from "@/lib/tokens";
 import stillwellMark from "../../public/brand/stillwell-mark.png";
+
+const WATER_EASE = [0.22, 1, 0.36, 1] as const;
 
 const CATEGORIES: Array<"All" | CampaignCategory> = [
   "All",
@@ -57,7 +60,12 @@ export default function HomePage() {
         <div className="relative z-10 mx-auto max-w-6xl px-4 pt-12 pb-8 sm:px-6 sm:pt-18 sm:pb-12 lg:pt-22">
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
             {/* Left: Editorial Copy & CTAs */}
-            <div className="min-w-0 lg:col-span-7">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, ease: WATER_EASE }}
+              className="min-w-0 lg:col-span-7"
+            >
               <div className="flex flex-wrap items-center gap-3">
                 <HeroAnnouncementPill href="#below-the-surface" />
               </div>
@@ -80,13 +88,13 @@ export default function HomePage() {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href="#campaigns"
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#c2410c] px-6 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(194,65,12,0.28),inset_0_1px_0_rgba(255,255,255,0.22)] transition-all hover:bg-[#9a3412] active:scale-[0.99] sm:text-[15px]"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#c2410c] px-6 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(194,65,12,0.28),inset_0_1px_0_rgba(255,255,255,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#9a3412] hover:shadow-[0_8px_20px_rgba(194,65,12,0.22)] active:translate-y-0 active:scale-[0.985] sm:text-[15px]"
                 >
                   Explore campaigns
                 </a>
                 <Link
                   href="/patron"
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-stone-900 ring-1 ring-stone-950/12 shadow-[0_1px_2px_rgba(28,25,23,0.05)] transition-all hover:bg-[#f7f6f4] hover:ring-stone-950/20 sm:text-[15px]"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-stone-900 ring-1 ring-stone-950/12 shadow-[0_1px_2px_rgba(28,25,23,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#f7f6f4] hover:ring-stone-950/20 active:translate-y-0 sm:text-[15px]"
                 >
                   Open Shielded Well
                 </Link>
@@ -98,7 +106,7 @@ export default function HomePage() {
                   Create campaign
                 </Link>
               </div>
-            </div>
+            </motion.div>
 
             {/* Right: Interactive Floating Surface Slip Card */}
             <div className="min-w-0 lg:col-span-5">
@@ -153,7 +161,7 @@ export default function HomePage() {
           </div>
 
           <div className="mt-8 grid gap-5 md:grid-cols-2">
-            {filteredCampaigns.map((campaign) => {
+            {filteredCampaigns.map((campaign, idx) => {
               const progressPct = campaign.targetUsd
                 ? Math.min(
                     100,
@@ -162,9 +170,18 @@ export default function HomePage() {
                 : 0;
 
               return (
-                <article
+                <motion.article
                   key={campaign.slug}
-                  className="group flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-stone-300 hover:shadow-[0_12px_32px_rgba(28,25,23,0.06)]"
+                  layout
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: Math.min(idx * 0.06, 0.24),
+                    ease: WATER_EASE,
+                  }}
+                  className="group flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-white p-6 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-stone-300 hover:shadow-[0_16px_38px_rgba(28,25,23,0.08)]"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -207,8 +224,16 @@ export default function HomePage() {
 
                     {campaign.targetUsd && (
                       <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-stone-100">
-                        <div
-                          className="h-full rounded-full bg-[#c2410c] transition-all duration-500"
+                        <motion.div
+                          initial={{ scaleX: 0 }}
+                          whileInView={{ scaleX: 1 }}
+                          viewport={{ once: true, amount: 0.4 }}
+                          transition={{
+                            duration: 0.85,
+                            delay: 0.12,
+                            ease: WATER_EASE,
+                          }}
+                          className="h-full origin-left rounded-full bg-[#c2410c]"
                           style={{ width: `${progressPct}%` }}
                         />
                       </div>
@@ -227,7 +252,7 @@ export default function HomePage() {
                       </Link>
                     </div>
                   </div>
-                </article>
+                </motion.article>
               );
             })}
           </div>

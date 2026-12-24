@@ -15,6 +15,8 @@ const SLIP_MODES: Array<{
   { id: "yield", label: "ppUSDT" },
 ];
 
+const WATER_EASE = [0.22, 1, 0.36, 1] as const;
+
 /**
  * Interactive floating surface slip card for the Above-the-Surface hero.
  * Lets visitors flip between raw public exposure, shielded direct patronage,
@@ -24,7 +26,12 @@ export function HeroSlipCard() {
   const [mode, setMode] = useState<SlipMode>("exposed");
 
   return (
-    <div className="relative mx-auto w-full max-w-[380px]">
+    <motion.div
+      initial={{ opacity: 0, y: 18, scale: 0.98 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.7, delay: 0.14, ease: WATER_EASE }}
+      className="relative mx-auto w-full max-w-[380px]"
+    >
       {/* Subtle concentric surface ripples around the floating slip */}
       <div
         aria-hidden="true"
@@ -33,11 +40,11 @@ export function HeroSlipCard() {
         <div className="relative h-24 w-full max-w-[360px]">
           <span className="animate-ripple-slow absolute inset-x-0 bottom-2 h-14 rounded-[100%] border border-teal-600/20" />
           <span className="animate-ripple-slower absolute inset-x-6 bottom-0 h-16 rounded-[100%] border border-teal-600/15" />
-          <span className="absolute inset-x-12 bottom-3 h-10 rounded-[100%] border border-[#c2410c]/15" />
+          <span className="animate-ripple-slow absolute inset-x-12 bottom-3 h-10 rounded-[100%] border border-[#c2410c]/15" />
         </div>
       </div>
 
-      <div className="relative overflow-hidden rounded-2xl bg-white/95 p-5 shadow-[0_18px_48px_rgba(28,25,23,0.08)] ring-1 ring-stone-950/[0.08] backdrop-blur-sm">
+      <div className="animate-float-gentle relative overflow-hidden rounded-2xl bg-white/95 p-5 shadow-[0_18px_48px_rgba(28,25,23,0.08)] ring-1 ring-stone-950/[0.08] backdrop-blur-sm transition-shadow duration-300 hover:shadow-[0_24px_60px_rgba(28,25,23,0.12)]">
         {/* Card top switcher */}
         <div className="flex items-center justify-between gap-2 border-b border-stone-100 pb-3">
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-stone-500">
@@ -92,10 +99,10 @@ export function HeroSlipCard() {
             {mode === "exposed" && (
               <motion.div
                 key="exposed"
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.18 }}
+                initial={{ opacity: 0, y: 8, scale: 0.985, filter: "blur(2px)" }}
+                animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+                exit={{ opacity: 0, y: -6, scale: 0.985, filter: "blur(2px)" }}
+                transition={{ duration: 0.28, ease: WATER_EASE }}
                 className="space-y-3"
               >
                 <div className="flex items-start justify-between gap-2">
@@ -137,10 +144,10 @@ export function HeroSlipCard() {
             {mode === "shielded" && (
               <motion.div
                 key="shielded"
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.18 }}
+                initial={{ opacity: 0, y: 8, scale: 0.985, filter: "blur(2px)" }}
+                animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+                exit={{ opacity: 0, y: -6, scale: 0.985, filter: "blur(2px)" }}
+                transition={{ duration: 0.28, ease: WATER_EASE }}
                 className="space-y-3"
               >
                 <div className="flex items-start justify-between gap-2">
@@ -178,10 +185,10 @@ export function HeroSlipCard() {
             {mode === "yield" && (
               <motion.div
                 key="yield"
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.18 }}
+                initial={{ opacity: 0, y: 8, scale: 0.985, filter: "blur(2px)" }}
+                animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+                exit={{ opacity: 0, y: -6, scale: 0.985, filter: "blur(2px)" }}
+                transition={{ duration: 0.28, ease: WATER_EASE }}
                 className="space-y-3"
               >
                 <div className="flex items-start justify-between gap-2">
@@ -222,6 +229,6 @@ export function HeroSlipCard() {
           </AnimatePresence>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
