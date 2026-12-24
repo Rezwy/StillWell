@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRight } from "lucide-react";
+import { ChevronRight } from "@/components/icons";
 
 /**
  * Magic UI / Origin UI-inspired multi-segment hero announcement capsule.

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import { Menu, X } from "lucide-react";
+import { Menu, X } from "@/components/icons";
 import { StillWellLogo } from "./StillWellLogo";
 import { WalletAccountMenu } from "./WalletAccountMenu";
 

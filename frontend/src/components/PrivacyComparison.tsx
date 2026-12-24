@@ -9,7 +9,7 @@ import {
   Unlink2,
   AlertTriangle,
   ArrowUpRight,
-} from "lucide-react";
+} from "@/components/icons";
 import { SlidingTabs } from "@/components/ui/SlidingTabs";
 import { DecryptedText } from "@/components/ui/DecryptedText";
 
