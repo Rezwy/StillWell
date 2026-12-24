@@ -41,11 +41,11 @@ export function ZkProofStepper({
 
   if (progress.stage === "idle" && !compact) {
     return (
-      <div className="w-full min-w-0 overflow-hidden rounded-lg border border-stone-200 bg-[#f7f6f4] px-3.5 py-2.5">
+      <div className="w-full min-w-0 border-t border-stone-200 pt-3">
         <button
           type="button"
           onClick={() => setDrawerOpen((v) => !v)}
-          className="flex w-full items-center justify-between text-left text-[13px] font-medium text-stone-700"
+          className="flex w-full items-center justify-between text-left text-[13px] font-medium text-stone-600 transition-colors hover:text-stone-950"
         >
           <span>Technical proof details</span>
           {drawerOpen ? (

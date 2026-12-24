@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Source_Sans_3, DM_Mono } from "next/font/google";
+import { Fraunces, Plus_Jakarta_Sans, DM_Mono } from "next/font/google";
 import { Web3Provider } from "@/components/Web3Provider";
 import "./globals.css";
 
@@ -10,9 +10,9 @@ const fraunces = Fraunces({
   display: "swap",
 });
 
-const sourceSans3 = Source_Sans_3({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-source-sans-3",
+  variable: "--font-plus-jakarta-sans",
   display: "swap",
 });
 
@@ -37,9 +37,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${sourceSans3.variable} ${dmMono.variable}`}
+      className={`${fraunces.variable} ${plusJakartaSans.variable} ${dmMono.variable}`}
     >
-      <body className="min-h-screen bg-white text-slate-900 antialiased">
+      <body className="min-h-screen bg-[#faf9f7] text-[#1c1917] antialiased">
         <Web3Provider>{children}</Web3Provider>
       </body>
     </html>

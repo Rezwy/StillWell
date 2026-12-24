@@ -28,10 +28,10 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-all duration-300 ${
+      className={`sticky top-0 z-40 transition-colors duration-200 ${
         scrolled || mobileOpen
-          ? "border-b border-stone-200/75 bg-[#faf9f7]/88 backdrop-blur-md"
-          : "border-b border-transparent bg-transparent"
+          ? "border-b border-stone-200/90 bg-[#faf9f7]/96 backdrop-blur-md shadow-[0_1px_2px_rgba(28,25,23,0.03)]"
+          : "border-b border-transparent bg-[#faf9f7]/90 backdrop-blur-sm"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
@@ -93,7 +93,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/80 text-stone-700 ring-1 ring-stone-950/10 backdrop-blur-sm transition-colors hover:bg-white md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-stone-300 bg-white text-stone-700 transition-colors hover:bg-[#f7f6f4] md:hidden"
             aria-label="Toggle navigation menu"
           >
             {mobileOpen ? (

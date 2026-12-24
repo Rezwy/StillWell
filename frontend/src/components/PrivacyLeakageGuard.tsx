@@ -15,27 +15,27 @@ export function PrivacyLeakageGuard({
       ? {
           bar: "bg-[#6b9980]",
           badgeTone: "verified" as const,
-          ring: "ring-stone-950/10",
         }
-      : result.level === "Moderate"
+      : result.level === "Pending"
         ? {
-            bar: "bg-amber-500",
-            badgeTone: "warning" as const,
-            ring: "ring-amber-500/25",
+            bar: "bg-stone-400",
+            badgeTone: "neutral" as const,
           }
-        : {
-            bar: "bg-red-600",
-            badgeTone: "danger" as const,
-            ring: "ring-red-500/25",
-          };
+        : result.level === "Moderate"
+          ? {
+              bar: "bg-amber-500",
+              badgeTone: "warning" as const,
+            }
+          : {
+              bar: "bg-red-600",
+              badgeTone: "danger" as const,
+            };
 
   return (
-    <div
-      className={`rounded-2xl bg-white p-5 ring-1 ${tone.ring} shadow-[0_1px_3px_rgba(28,25,23,0.04)] transition-all duration-300`}
-    >
+    <div className="rounded-xl border border-stone-200 bg-white p-5 transition-colors duration-200">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="text-base font-semibold text-stone-900">
+          <h3 className="font-sans text-[15px] font-semibold tracking-[-0.01em] text-stone-900">
             Privacy Leakage Guard
           </h3>
           <p className="mt-0.5 text-[13px] text-stone-600">
@@ -43,10 +43,10 @@ export function PrivacyLeakageGuard({
           </p>
         </div>
 
-        <div className="flex flex-col items-end gap-1 text-right">
-          <p className="font-mono text-3xl font-semibold leading-none text-stone-900 tabular-nums">
+        <div className="flex flex-col items-end gap-1.5 text-right">
+          <p className="font-mono text-2xl font-medium leading-none text-stone-950 tabular-nums">
             <NumberTicker value={result.score} />
-            <span className="text-sm font-normal text-stone-500">/100</span>
+            <span className="text-[13px] font-normal text-stone-500">/100</span>
           </p>
           <StatusBadge tone={tone.badgeTone} dot>
             {result.level}

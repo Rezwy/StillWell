@@ -88,19 +88,19 @@ export default function HomePage() {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href="#campaigns"
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#c2410c] px-6 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(194,65,12,0.28),inset_0_1px_0_rgba(255,255,255,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#9a3412] hover:shadow-[0_8px_20px_rgba(194,65,12,0.22)] active:translate-y-0 active:scale-[0.985] sm:text-[15px]"
+                  className="inline-flex h-11 items-center justify-center rounded-lg bg-[#c2410c] px-5 text-[14px] font-semibold tracking-[-0.01em] text-white transition-colors duration-150 hover:bg-[#9a3412] active:scale-[0.985]"
                 >
                   Explore campaigns
                 </a>
                 <Link
                   href="/patron"
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-stone-900 ring-1 ring-stone-950/12 shadow-[0_1px_2px_rgba(28,25,23,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#f7f6f4] hover:ring-stone-950/20 active:translate-y-0 sm:text-[15px]"
+                  className="inline-flex h-11 items-center justify-center rounded-lg border border-stone-300 bg-white px-5 text-[14px] font-semibold tracking-[-0.01em] text-stone-900 transition-colors duration-150 hover:border-stone-400 hover:bg-[#f7f6f4] active:scale-[0.985]"
                 >
                   Open Shielded Well
                 </Link>
                 <Link
                   href="/recipient"
-                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-stone-600 transition-colors hover:text-stone-950 sm:text-[15px]"
+                  className="inline-flex h-11 items-center gap-1.5 rounded-lg px-3 text-[14px] font-medium text-stone-600 transition-colors hover:text-stone-950"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   Create campaign
@@ -207,7 +207,7 @@ export default function HomePage() {
                   <div className="mt-6 border-t border-stone-100 pt-4">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5 text-[13px]">
                       <div>
-                        <span className="font-mono text-base font-semibold text-stone-900 tabular-nums">
+                        <span className="font-mono text-base font-medium text-stone-900 tabular-nums">
                           {formatUsd(campaign.raisedUsd)}
                         </span>
                         {campaign.targetUsd && (
@@ -258,32 +258,23 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 6. SIGNATURE MONOGRAM SIGN-OFF (scouter.trade-inspired oversized footer emblem) */}
+        {/* 6. COMPACT BRAND SIGN-OFF */}
         <section
           aria-label="StillWell brand sign-off"
-          className="mt-16 flex flex-col items-center border-t border-stone-200/80 pt-14 text-center sm:mt-20 sm:pt-16"
+          className="mt-10 flex flex-col items-center border-t border-stone-200/80 pt-8 pb-2 text-center"
         >
           <a
             href="#top"
-            className="group inline-flex flex-col items-center gap-3 focus:outline-none"
+            className="group inline-flex flex-col items-center gap-2 focus:outline-none"
           >
-            <span className="relative flex items-center justify-center">
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute h-24 w-24 rounded-full bg-[radial-gradient(circle,rgba(194,65,12,0.12)_0%,rgba(120,113,108,0.08)_50%,transparent_72%)] transition-transform duration-500 group-hover:scale-125"
-              />
-              <Image
-                src={stillwellMark}
-                alt="StillWell emblem"
-                width={64}
-                height={64}
-                className="relative h-14 w-14 opacity-30 grayscale transition-all duration-300 group-hover:opacity-85 group-hover:grayscale-0 sm:h-16 sm:w-16"
-              />
-            </span>
-            <span className="font-display text-2xl font-medium tracking-tight text-stone-300 transition-colors group-hover:text-stone-700 sm:text-3xl">
-              StillWell
-            </span>
-            <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.18em] text-stone-400 transition-colors group-hover:text-[#c2410c]">
+            <Image
+              src={stillwellMark}
+              alt="StillWell emblem"
+              width={44}
+              height={44}
+              className="h-10 w-10 opacity-40 grayscale transition-all duration-300 group-hover:opacity-90 group-hover:grayscale-0"
+            />
+            <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.16em] text-stone-500 transition-colors group-hover:text-[#c2410c]">
               <ArrowUp className="h-3 w-3" />
               Return to the surface
             </span>

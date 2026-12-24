@@ -27,7 +27,8 @@ export interface PrivacyGuardCheck {
 export interface PrivacyGuardResult {
   /** 0 (weakest) to 100 (strongest practical privacy) */
   score: number;
-  level: "Strong" | "Moderate" | "Weak";
+  level: "Strong" | "Moderate" | "Weak" | "Pending";
+  isIncomplete: boolean;
   checks: PrivacyGuardCheck[];
 }
 
@@ -36,6 +37,7 @@ export function evaluatePrivacyGuard(
 ): PrivacyGuardResult {
   const checks: PrivacyGuardCheck[] = [];
   let score = 100;
+  let isIncomplete = false;
 
   // 1. Amount correlation check
   if (input.amountUsd > 0 && isStandardPrivacyTier(input.amountUsd)) {
@@ -57,26 +59,29 @@ export function evaluatePrivacyGuard(
       severity: isExactCents ? "high" : "medium",
       detail: isExactCents
         ? `$${input.amountUsd} has distinctive decimals that can correlate deposit and withdrawal on BscScan.`
-        : `$${input.amountUsd} is outside StillWell's standard tiers ($5, $10, $25, $50, $100).`,
+        : `$${input.amountUsd} is outside StillWell's standard tiers ($10, $25, $50, $100, $250).`,
       mitigation:
         "Use a standard tier or withdraw only a partial/batched amount.",
     });
   } else {
+    isIncomplete = true;
+    score -= 20;
     checks.push({
       id: "amount",
       label: "Amount not selected",
-      severity: "low",
-      detail: "Choose a standard tier ($5, $10, $25, $50, $100).",
+      severity: "medium",
+      detail: "Choose a standard tier ($10, $25, $50, $100, $250).",
       mitigation: "Standard tiers reduce amount-correlation exposure.",
     });
   }
 
   // 2. Timing correlation check
   if (input.minutesSinceDeposit === null) {
+    score -= 15;
     checks.push({
       id: "timing",
       label: "Timing window unknown",
-      severity: "low",
+      severity: "medium",
       detail: "No recent local deposit timestamp recorded in this session.",
       mitigation:
         "Wait for additional pool deposits before claiming if privacy-sensitive.",
@@ -128,7 +133,7 @@ export function evaluatePrivacyGuard(
         "Withdrawal address matches the connected patron wallet, breaking unlinkability.",
       mitigation: "Use a brand-new recipient address with 0 BNB history.",
     });
-  } else if (normalizedRecipient) {
+  } else if (normalizedRecipient && normalizedRecipient.length === 42) {
     checks.push({
       id: "address",
       label: "Fresh / distinct recipient",
@@ -138,11 +143,13 @@ export function evaluatePrivacyGuard(
         "Avoid funding gas into this address from any doxxed personal wallet.",
     });
   } else {
+    isIncomplete = true;
+    score -= 20;
     checks.push({
       id: "address",
       label: "Recipient address pending",
-      severity: "low",
-      detail: "Enter a fresh destination address for payout.",
+      severity: "medium",
+      detail: "Enter a valid 42-character fresh destination address for payout.",
       mitigation: "Generate a clean wallet solely for receiving clean grants.",
     });
   }
@@ -169,7 +176,8 @@ export function evaluatePrivacyGuard(
     });
   }
 
-  // 5. Honest network metadata disclosure
+  // 5. Honest network metadata disclosure (always deducts while IP/RPC proxy isn't built in)
+  score -= 8;
   checks.push({
     id: "network",
     label: "Network metadata (IP / RPC)",
@@ -182,7 +190,13 @@ export function evaluatePrivacyGuard(
 
   const clamped = Math.max(0, Math.min(100, score));
   const level: PrivacyGuardResult["level"] =
-    clamped >= 80 ? "Strong" : clamped >= 50 ? "Moderate" : "Weak";
+    isIncomplete && clamped >= 50
+      ? "Pending"
+      : clamped >= 80
+        ? "Strong"
+        : clamped >= 50
+          ? "Moderate"
+          : "Weak";
 
-  return { score: clamped, level, checks };
+  return { score: clamped, level, isIncomplete, checks };
 }
