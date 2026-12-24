@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Eye, EyeOff, Lock, ShieldCheck, Unlink2 } from "lucide-react";
+import { Eye, EyeOff, Lock, ShieldCheck, Unlink2 } from "@/components/icons";
 
 const PRIVACY_MATRIX: Array<{
   aspect: string;
@@ -88,7 +88,7 @@ function MatrixBadge({
 }) {
   if (status === "private") {
     return (
-      <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-medium text-teal-300">
+      <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-medium text-[#f09a6e]">
         <Lock className="h-3.5 w-3.5" />
         {label}
       </span>
@@ -96,8 +96,8 @@ function MatrixBadge({
   }
   if (status === "verified") {
     return (
-      <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-medium text-emerald-300">
-        <ShieldCheck className="h-3.5 w-3.5" />
+      <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-medium text-[#e7e5e4]">
+        <ShieldCheck className="h-3.5 w-3.5 text-[#6b9980]" />
         {label}
       </span>
     );
@@ -174,14 +174,14 @@ export function SurfaceWipeDemo() {
           transition={{ duration: 0.65, ease: WATER_EASE }}
           className="mx-auto max-w-2xl text-center"
         >
-          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-teal-400/90">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-[#b8a898]">
             Below the Surface
           </p>
           <h2 className="mt-4 text-3xl font-semibold leading-[1.08] tracking-[-0.025em] text-[#f5f2ed] sm:text-5xl">
             Above the surface.{" "}
-            <span className="text-[#2dd4bf]">Below the well.</span>
+            <span className="text-[#e8703a]">Below the well.</span>
           </h2>
-          <p className="mt-4 text-[15px] leading-relaxed text-[#a9b7b5] sm:text-[17px]">
+          <p className="mt-4 text-[15px] leading-relaxed text-[#b4a99d] sm:text-[17px]">
             <span className="hidden sm:inline">
               Drag the droplet across the transaction to see what disappears
               once a grant passes through StillWell.
@@ -198,7 +198,7 @@ export function SurfaceWipeDemo() {
           <div
             role="tablist"
             aria-label="Compare public and shielded transaction"
-            className="grid grid-cols-2 rounded-full border border-white/15 bg-[#121a1c] p-1"
+            className="grid grid-cols-2 rounded-full border border-white/12 bg-[#1a1613] p-1"
           >
             <button
               type="button"
@@ -215,7 +215,7 @@ export function SurfaceWipeDemo() {
                 <motion.span
                   layoutId="surface-wipe-mobile-tab"
                   transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 rounded-full bg-orange-600/90"
+                  className="absolute inset-0 rounded-full bg-stone-700"
                 />
               )}
               <span className="relative z-10 inline-flex items-center gap-1.5">
@@ -230,7 +230,7 @@ export function SurfaceWipeDemo() {
               onClick={() => setMobileView("shielded")}
               className={`relative inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold transition-colors ${
                 mobileView === "shielded"
-                  ? "text-[#0d1314]"
+                  ? "text-white"
                   : "text-stone-400 hover:text-stone-200"
               }`}
             >
@@ -238,7 +238,7 @@ export function SurfaceWipeDemo() {
                 <motion.span
                   layoutId="surface-wipe-mobile-tab"
                   transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 rounded-full bg-[#2dd4bf]"
+                  className="absolute inset-0 rounded-full bg-[#c2410c]"
                 />
               )}
               <span className="relative z-10 inline-flex items-center gap-1.5">
@@ -259,7 +259,7 @@ export function SurfaceWipeDemo() {
                   transition={{ duration: 0.18 }}
                   className="bg-grid-exposed p-4"
                 >
-                  <div className="rounded-xl border border-white/10 bg-[#1a2023]/95 p-4">
+                  <div className="rounded-xl border border-white/10 bg-[#211d1a]/95 p-4">
                     <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
                       <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-stone-400">
                         <Eye className="h-3.5 w-3.5 text-orange-400" />
@@ -304,7 +304,7 @@ export function SurfaceWipeDemo() {
                   transition={{ duration: 0.18 }}
                   className="bg-dot-deep flex flex-col items-center gap-3 px-4 py-7 text-center"
                 >
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-teal-300/50 bg-[#0d1314] shadow-[0_0_20px_rgba(45,212,191,0.35)]">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#e8703a]/55 bg-[#12100e] shadow-[0_0_20px_rgba(232,112,58,0.28)]">
                     <svg
                       width="15"
                       height="18"
@@ -318,17 +318,17 @@ export function SurfaceWipeDemo() {
                       />
                     </svg>
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-400/35 bg-teal-950/60 px-3.5 py-1.5 font-mono text-xs font-medium text-teal-200">
-                    <ShieldCheck className="h-3.5 w-3.5 text-teal-400" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 font-mono text-xs font-medium text-[#e7e5e4]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#6b9980]" />
                     ASP Approved
                   </span>
-                  <span className="inline-flex items-center rounded-full border border-white/15 bg-[#121c1e]/90 px-3.5 py-1.5 font-mono text-xs text-stone-200">
+                  <span className="inline-flex items-center rounded-full border border-white/12 bg-[#1c1815]/90 px-3.5 py-1.5 font-mono text-xs text-stone-200">
                     Commitment 0x4f9a…e8c2
                   </span>
-                  <span className="inline-flex items-center rounded-full border border-orange-400/30 bg-orange-950/40 px-3.5 py-1.5 font-mono text-xs text-orange-200">
+                  <span className="inline-flex items-center rounded-full border border-[#e8703a]/30 bg-[#e8703a]/10 px-3.5 py-1.5 font-mono text-xs text-[#f4b18e]">
                     PrivacyPoolRelay · 0 BNB claim
                   </span>
-                  <p className="mt-1 max-w-[260px] text-xs leading-relaxed text-[#8fa3a0]">
+                  <p className="mt-1 max-w-[260px] text-xs leading-relaxed text-[#a89d91]">
                     Donor wallet, net worth, and link history vanish inside the
                     commitment tree.
                   </p>
@@ -357,17 +357,17 @@ export function SurfaceWipeDemo() {
             {/* Base Right Layer: Below the Well (Shielded dot-matrix proof chips) */}
             <div className="bg-dot-deep absolute inset-0 flex items-center justify-center p-5 sm:justify-end sm:p-10">
               <div className="pointer-events-none flex w-full max-w-[360px] flex-col items-end gap-3 text-right">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-400/35 bg-teal-950/60 px-3.5 py-1.5 font-mono text-xs font-medium text-teal-200 shadow-[0_0_24px_rgba(45,212,191,0.16)]">
-                  <ShieldCheck className="h-3.5 w-3.5 text-teal-400" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 font-mono text-xs font-medium text-[#e7e5e4]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#6b9980]" />
                   ASP Approved
                 </span>
-                <span className="inline-flex items-center rounded-full border border-white/15 bg-[#121c1e]/90 px-3.5 py-1.5 font-mono text-xs text-stone-200">
+                <span className="inline-flex items-center rounded-full border border-white/12 bg-[#1c1815]/90 px-3.5 py-1.5 font-mono text-xs text-stone-200">
                   Commitment 0x4f9a…e8c2
                 </span>
-                <span className="inline-flex items-center rounded-full border border-orange-400/30 bg-orange-950/40 px-3.5 py-1.5 font-mono text-xs text-orange-200">
+                <span className="inline-flex items-center rounded-full border border-[#e8703a]/30 bg-[#e8703a]/10 px-3.5 py-1.5 font-mono text-xs text-[#f4b18e]">
                   PrivacyPoolRelay · 0 BNB claim
                 </span>
-                <p className="mt-2 max-w-[260px] text-xs leading-relaxed text-[#8fa3a0]">
+                <p className="mt-2 max-w-[260px] text-xs leading-relaxed text-[#a89d91]">
                   Donor wallet, net worth, and link history vanish inside the
                   commitment tree.
                 </p>
@@ -382,7 +382,7 @@ export function SurfaceWipeDemo() {
                 transition: wipeTransition,
               }}
             >
-              <div className="pointer-events-none w-full max-w-[380px] rounded-xl border border-white/10 bg-[#1a2023]/95 p-4 shadow-lg sm:p-5">
+              <div className="pointer-events-none w-full max-w-[380px] rounded-xl border border-white/10 bg-[#211d1a]/95 p-4 shadow-lg sm:p-5">
                 <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-stone-400">
                     <Eye className="h-3.5 w-3.5 text-orange-400" />
@@ -418,12 +418,12 @@ export function SurfaceWipeDemo() {
               </div>
             </div>
 
-            {/* Vertical Glowing Water-Lens Beam + Terracotta Droplet Thumb */}
+            {/* Vertical Glowing Warm Terracotta Divider + Droplet Thumb */}
             <div
               className="pointer-events-none absolute inset-y-0 z-20"
               style={{ left: `${splitPct}%`, transition: wipeTransition }}
             >
-              <div className="h-full w-[2px] -translate-x-1/2 bg-gradient-to-b from-teal-300/20 via-[#2dd4bf] to-teal-300/20 shadow-[0_0_20px_rgba(45,212,191,0.9)]" />
+              <div className="h-full w-[2px] -translate-x-1/2 bg-gradient-to-b from-[#e8703a]/15 via-[#e8703a] to-[#e8703a]/15 shadow-[0_0_18px_rgba(232,112,58,0.8)]" />
               <div
                 role="slider"
                 tabIndex={0}
@@ -437,13 +437,13 @@ export function SurfaceWipeDemo() {
                   if (e.key === "ArrowRight")
                     setSplitPct((v) => Math.min(92, v + 6));
                 }}
-                className={`pointer-events-auto absolute top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full border border-teal-300/60 bg-[#0d1314] shadow-[0_0_24px_rgba(45,212,191,0.45)] transition-transform duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-300 ${
+                className={`pointer-events-auto absolute top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full border border-[#e8703a]/65 bg-[#12100e] shadow-[0_0_24px_rgba(232,112,58,0.38)] transition-transform duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e8703a] ${
                   isDragging ? "scale-110" : "hover:scale-105"
                 }`}
               >
                 <span
                   aria-hidden="true"
-                  className="animate-ripple-slow pointer-events-none absolute -inset-2 rounded-full border border-teal-300/35"
+                  className="animate-ripple-slow pointer-events-none absolute -inset-2 rounded-full border border-[#e8703a]/35"
                 />
                 {/* Warm terracotta droplet glyph matching StillWell logo */}
                 <svg
@@ -485,7 +485,7 @@ export function SurfaceWipeDemo() {
               Exposed BscScan
             </button>
 
-            <span className="hidden font-mono text-[11px] uppercase tracking-[0.18em] text-teal-400/75 sm:inline">
+            <span className="hidden font-mono text-[11px] uppercase tracking-[0.18em] text-[#b8a898] sm:inline">
               Drag the droplet
             </span>
 
@@ -494,7 +494,7 @@ export function SurfaceWipeDemo() {
               onClick={() => setSplitPct(12)}
               className={`inline-flex items-center gap-1.5 font-mono transition-colors ${
                 splitPct <= 25
-                  ? "text-teal-300"
+                  ? "text-[#f09a6e]"
                   : "text-stone-400 hover:text-stone-200"
               }`}
             >
@@ -530,7 +530,7 @@ export function SurfaceWipeDemo() {
                     </span>
                     <MatrixBadge status={row.status} label={row.label} />
                   </div>
-                  <p className="mt-1 text-[13px] leading-relaxed text-[#9bb0ad]">
+                  <p className="mt-1 text-[13px] leading-relaxed text-[#a89d91]">
                     {row.detail}
                   </p>
                 </li>
@@ -543,7 +543,7 @@ export function SurfaceWipeDemo() {
               <h3 className="text-base font-semibold text-[#f5f2ed]">
                 What could still leak
               </h3>
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-teal-400/80">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#b8a898]">
                 Mitigated in UI
               </span>
             </div>
@@ -553,10 +553,10 @@ export function SurfaceWipeDemo() {
                   <p className="text-sm font-medium text-[#f5f2ed]">
                     {item.vector}
                   </p>
-                  <p className="mt-1 text-[13px] leading-relaxed text-[#9bb0ad]">
+                  <p className="mt-1 text-[13px] leading-relaxed text-[#a89d91]">
                     {item.risk}
                   </p>
-                  <p className="mt-1 text-[13px] text-teal-300/90">
+                  <p className="mt-1 text-[13px] text-[#e8a684]">
                     {item.mitigation}
                   </p>
                 </li>

@@ -1,6 +1,6 @@
 "use client";
 
-import { ShieldCheck, AlertTriangle, ShieldAlert } from "lucide-react";
+import { ShieldCheck, AlertTriangle, ShieldAlert } from "@/components/icons";
 import type { PrivacyGuardResult } from "@/lib/privacy-guard";
 import { NumberTicker } from "@/components/ui/NumberTicker";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -13,9 +13,9 @@ export function PrivacyLeakageGuard({
   const tone =
     result.level === "Strong"
       ? {
-          bar: "bg-teal-600",
+          bar: "bg-[#6b9980]",
           badgeTone: "verified" as const,
-          ring: "ring-teal-600/20",
+          ring: "ring-stone-950/10",
         }
       : result.level === "Moderate"
         ? {
@@ -65,7 +65,7 @@ export function PrivacyLeakageGuard({
         {result.checks.map((check) => (
           <li key={check.id} className="flex items-start gap-2.5 py-2.5">
             {check.severity === "low" ? (
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#6b9980]" />
             ) : check.severity === "medium" ? (
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
             ) : (

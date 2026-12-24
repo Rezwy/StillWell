@@ -20,7 +20,7 @@ import {
   LogOut,
   ShieldCheck,
   Wallet,
-} from "lucide-react";
+} from "@/components/icons";
 import { truncateAddress } from "@/lib/tokens";
 import { TARGET_CHAIN_ID } from "@/lib/wagmi";
 
@@ -214,7 +214,7 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
             className={`h-1.5 w-1.5 rounded-full transition-colors ${
               isPending
                 ? "animate-pulse bg-amber-500"
-                : "bg-[#c2410c] group-hover:bg-[#0d9488]"
+                : "bg-[#c2410c] group-hover:bg-[#6b9980]"
             }`}
           />
         </span>
@@ -236,7 +236,7 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
               <ChainIcon chainId={chainId} size={28} />
               <span
                 className={`absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full ring-2 ring-[#f7f6f4] ${
-                  wrongChain ? "bg-amber-500" : "bg-[#0d9488]"
+                  wrongChain ? "bg-amber-500" : "bg-[#6b9980]"
                 }`}
               />
             </span>
@@ -257,7 +257,7 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
           >
             {copied ? (
               <>
-                <Check className="h-3 w-3 text-teal-600" />
+                <Check className="h-3 w-3 text-[#6b9980]" />
                 Copied
               </>
             ) : (
@@ -316,7 +316,7 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
             <ChainIcon chainId={chainId} size={22} />
             <span
               className={`absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full ring-[1.5px] ring-white ${
-                wrongChain ? "bg-amber-500" : "bg-[#0d9488]"
+                wrongChain ? "bg-amber-500" : "bg-[#6b9980]"
               }`}
             />
           </span>
@@ -350,7 +350,7 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
                   <ChainIcon chainId={chainId} size={34} />
                   <span
                     className={`absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full ring-2 ring-[#f7f6f4] ${
-                      wrongChain ? "bg-amber-500" : "bg-[#0d9488]"
+                      wrongChain ? "bg-amber-500" : "bg-[#6b9980]"
                     }`}
                   />
                 </span>
@@ -373,7 +373,7 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
                 >
                   {copied ? (
                     <>
-                      <Check className="h-3 w-3 text-teal-600" />
+                      <Check className="h-3 w-3 text-[#6b9980]" />
                       Copied
                     </>
                   ) : (
@@ -416,7 +416,7 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
                 className="flex items-center justify-between rounded-lg px-2.5 py-2 text-[13px] font-medium text-stone-700 transition-colors hover:bg-[#f7f6f4] hover:text-stone-950"
               >
                 <span className="inline-flex items-center gap-2">
-                  <ShieldCheck className="h-3.5 w-3.5 text-teal-700" />
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#6b9980]" />
                   My Shielded Well
                 </span>
                 <span className="font-mono text-[11px] text-stone-400">

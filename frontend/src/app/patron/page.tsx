@@ -12,7 +12,7 @@ import {
   Droplets,
   ArrowRightLeft,
   KeyRound,
-} from "lucide-react";
+} from "@/components/icons";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ZkProofStepper } from "@/components/ZkProofStepper";
@@ -147,7 +147,7 @@ export default function PatronWellPage() {
               Patron Sanctuary
             </p>
             <h1 className="mt-2.5 text-3xl font-semibold tracking-[-0.02em] text-stone-950 sm:text-4xl lg:text-[44px]">
-              My Shielded <span className="text-[#0d9488]">Well.</span>
+              My Shielded <span className="text-[#c2410c]">Well.</span>
             </h1>
             <p className="mt-2 text-sm text-stone-600 sm:text-[16px]">
               Manage shielded balances, ASP note status, RelaySwaps funding,
@@ -230,32 +230,32 @@ export default function PatronWellPage() {
 
         {/* Balances Overview — Deep-Well hero metric card + crisp hairline companions */}
         <section className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="bg-dot-deep overflow-hidden rounded-2xl border border-white/10 p-5 text-[#f5f2ed] shadow-[0_14px_36px_rgba(13,19,20,0.18)]">
+          <div className="bg-dot-deep overflow-hidden rounded-2xl border border-white/10 p-5 text-[#f5f2ed] shadow-[0_14px_36px_rgba(18,16,14,0.22)]">
             <div className="flex items-center justify-between gap-2">
-              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-teal-300/90">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#b8a898]">
                 ASP active notes
               </p>
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold ring-1 ring-inset ${
                   pool.notesSummary.active.length > 0
-                    ? "bg-teal-950/70 text-teal-200 ring-teal-400/35"
+                    ? "bg-white/[0.08] text-[#e7e5e4] ring-white/20"
                     : "bg-white/5 text-stone-300 ring-white/15"
                 }`}
               >
                 <span
                   className={`h-1.5 w-1.5 rounded-full ${
                     pool.notesSummary.active.length > 0
-                      ? "bg-[#2dd4bf]"
+                      ? "bg-[#6b9980]"
                       : "bg-stone-400"
                   }`}
                 />
                 {pool.notesSummary.active.length > 0 ? "Ready" : "Idle"}
               </span>
             </div>
-            <p className="mt-2.5 font-mono text-3xl font-semibold text-[#2dd4bf] tabular-nums">
+            <p className="mt-2.5 font-mono text-3xl font-semibold text-[#e8703a] tabular-nums">
               {pool.notesSummary.active.length}
             </p>
-            <p className="mt-1 text-[13px] text-[#9bb0ad]">
+            <p className="mt-1 text-[13px] text-[#a89d91]">
               Ready for private gifts
             </p>
           </div>
@@ -275,7 +275,7 @@ export default function PatronWellPage() {
               ppUSDT yield mode
             </p>
             <p className="mt-2.5 inline-flex items-center gap-1.5 text-[15px] font-semibold text-stone-950">
-              <Droplets className="h-4 w-4 text-teal-600" />
+              <Droplets className="h-4 w-4 text-[#c2410c]" />
               {pool.hasYieldSupport ? "Active on relayer" : "Awaiting relayer"}
             </p>
             <p className="mt-1 text-[13px] text-stone-500">
@@ -506,23 +506,23 @@ export default function PatronWellPage() {
 
           {/* Right: Encrypted Backup + Local Activity */}
           <div className="min-w-0 space-y-6 lg:col-span-5">
-            <section className="bg-dot-deep overflow-hidden rounded-2xl border border-white/10 p-5 text-[#f5f2ed] shadow-[0_18px_48px_rgba(13,19,20,0.18)] sm:p-6">
+            <section className="bg-dot-deep overflow-hidden rounded-2xl border border-white/10 p-5 text-[#f5f2ed] shadow-[0_18px_48px_rgba(18,16,14,0.22)] sm:p-6">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <p className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-teal-400">
+                  <p className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#b8a898]">
                     Local Vault
                   </p>
                   <h2 className="mt-1 text-lg font-semibold text-[#f5f2ed]">
                     Encrypted note backup
                   </h2>
                 </div>
-                <span className="inline-flex shrink-0 items-center rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-teal-200 ring-1 ring-inset ring-white/15">
+                <span className="inline-flex shrink-0 items-center rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#e7e5e4] ring-1 ring-inset ring-white/15">
                   AEAD
                 </span>
               </div>
-              <p className="mt-2.5 text-[13px] leading-relaxed text-[#a9b7b5]">
+              <p className="mt-2.5 text-[13px] leading-relaxed text-[#a89d91]">
                 Export or restore your shielded state locally using{" "}
-                <code className="inline rounded-[5px] bg-white/10 px-1.5 py-0.5 font-mono text-xs text-teal-200 ring-1 ring-inset ring-white/15 [overflow-wrap:anywhere]">
+                <code className="inline rounded-[5px] bg-white/10 px-1.5 py-0.5 font-mono text-xs text-[#f09a6e] ring-1 ring-inset ring-white/15 [overflow-wrap:anywhere]">
                   XChaCha20-Poly1305
                 </code>{" "}
                 + scrypt from the Privacy Pools v2 SDK. Your passphrase never
@@ -542,7 +542,7 @@ export default function PatronWellPage() {
                   value={passphrase}
                   onChange={(e) => setPassphrase(e.target.value)}
                   placeholder="Enter a strong passphrase"
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#10181a] px-3 py-2 text-[15px] text-[#f5f2ed] placeholder:text-stone-500 focus:border-[#2dd4bf] focus:outline-none focus:ring-2 focus:ring-teal-400/20"
+                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#1b1714] px-3 py-2 text-[15px] text-[#f5f2ed] placeholder:text-stone-500 focus:border-[#e8703a] focus:outline-none focus:ring-2 focus:ring-[#e8703a]/20"
                 />
               </div>
 
@@ -550,7 +550,7 @@ export default function PatronWellPage() {
                 <button
                   type="button"
                   onClick={handleExportBackup}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#2dd4bf] px-3 py-2 text-[13px] font-semibold text-[#0d1314] transition-colors hover:bg-teal-300"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#e8703a] px-3 py-2 text-[13px] font-semibold text-[#12100e] transition-colors hover:bg-[#f08350]"
                 >
                   <Download className="h-3.5 w-3.5" />
                   Export backup
@@ -573,7 +573,7 @@ export default function PatronWellPage() {
               </div>
 
               {backupNotice && (
-                <div className="mt-3.5 rounded-lg border border-teal-400/25 bg-teal-950/50 px-3 py-2.5 text-[13px] leading-relaxed text-teal-100">
+                <div className="mt-3.5 rounded-lg border border-white/15 bg-white/[0.06] px-3 py-2.5 text-[13px] leading-relaxed text-stone-200">
                   {backupNotice}
                 </div>
               )}
@@ -602,7 +602,7 @@ export default function PatronWellPage() {
                         <span className="font-medium text-stone-900">
                           {rec.campaignTitle}
                         </span>
-                        <span className="font-mono text-teal-800 tabular-nums">
+                        <span className="font-mono text-[#c2410c] tabular-nums">
                           {rec.amountDisplay}
                         </span>
                       </div>

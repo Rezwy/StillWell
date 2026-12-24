@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Droplets, Eye, ShieldCheck } from "lucide-react";
+import { Droplets, Eye, ShieldCheck } from "@/components/icons";
 
 type SlipMode = "exposed" | "shielded" | "yield";
 
@@ -38,9 +38,9 @@ export function HeroSlipCard() {
         className="pointer-events-none absolute -inset-x-8 -bottom-7 top-10 flex items-end justify-center"
       >
         <div className="relative h-24 w-full max-w-[360px]">
-          <span className="animate-ripple-slow absolute inset-x-0 bottom-2 h-14 rounded-[100%] border border-teal-600/20" />
-          <span className="animate-ripple-slower absolute inset-x-6 bottom-0 h-16 rounded-[100%] border border-teal-600/15" />
-          <span className="animate-ripple-slow absolute inset-x-12 bottom-3 h-10 rounded-[100%] border border-[#c2410c]/15" />
+          <span className="animate-ripple-slow absolute inset-x-0 bottom-2 h-14 rounded-[100%] border border-stone-400/25" />
+          <span className="animate-ripple-slower absolute inset-x-6 bottom-0 h-16 rounded-[100%] border border-stone-400/20" />
+          <span className="animate-ripple-slow absolute inset-x-12 bottom-3 h-10 rounded-[100%] border border-[#c2410c]/20" />
         </div>
       </div>
 
@@ -159,8 +159,8 @@ export function HeroSlipCard() {
                       Routed via PoolVault + Relay
                     </p>
                   </div>
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-teal-800 ring-1 ring-inset ring-teal-600/20">
-                    <ShieldCheck className="h-3 w-3" />
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-stone-100 px-2 py-0.5 text-[11px] font-semibold text-stone-700 ring-1 ring-inset ring-stone-950/10">
+                    <ShieldCheck className="h-3 w-3 text-[#6b9980]" />
                     ASP clean
                   </span>
                 </div>
@@ -168,7 +168,7 @@ export function HeroSlipCard() {
                 <div className="space-y-2 rounded-xl bg-[#faf9f7] p-3 font-mono text-xs tabular-nums ring-1 ring-inset ring-stone-950/[0.05]">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-stone-500">Patron wallet</span>
-                    <span className="font-medium text-teal-800">Hidden</span>
+                    <span className="font-medium text-stone-900">Hidden</span>
                   </div>
                   <div className="flex items-center justify-between gap-2 border-t border-stone-200/70 pt-2">
                     <span className="text-stone-500">Commitment</span>
@@ -200,7 +200,7 @@ export function HeroSlipCard() {
                       Aave-backed shielded principal
                     </p>
                   </div>
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-teal-800 ring-1 ring-inset ring-teal-600/20">
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-orange-50 px-2 py-0.5 text-[11px] font-semibold text-[#9a3412] ring-1 ring-inset ring-[#c2410c]/20">
                     <Droplets className="h-3 w-3" />
                     No-loss
                   </span>
@@ -215,7 +215,7 @@ export function HeroSlipCard() {
                   </div>
                   <div className="flex items-center justify-between gap-2 border-t border-stone-200/70 pt-2">
                     <span className="text-stone-500">Routed yield / yr</span>
-                    <span className="font-medium text-teal-800">
+                    <span className="font-medium text-[#c2410c]">
                       +$26.00 est.
                     </span>
                   </div>

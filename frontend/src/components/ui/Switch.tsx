@@ -25,9 +25,9 @@ export function Switch({
       aria-label={ariaLabel}
       disabled={disabled}
       onClick={() => onCheckedChange(!checked)}
-      className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600/40 disabled:cursor-not-allowed disabled:opacity-50 ${
+      className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]/40 disabled:cursor-not-allowed disabled:opacity-50 ${
         checked
-          ? "border-teal-700 bg-teal-700"
+          ? "border-[#c2410c] bg-[#c2410c]"
           : "border-stone-300 bg-stone-200"
       }`}
     >

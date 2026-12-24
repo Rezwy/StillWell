@@ -42,10 +42,10 @@ export function StatusBadge({
     }
   > = {
     verified: {
-      wrap: "bg-white text-teal-900 ring-1 ring-inset ring-teal-600/25 shadow-[0_1px_2px_rgba(13,148,136,0.06)]",
-      dot: "bg-teal-600",
-      ping: "bg-teal-400",
-      counter: "bg-teal-50 text-teal-800 ring-1 ring-inset ring-teal-600/20",
+      wrap: "bg-white text-stone-800 ring-1 ring-inset ring-stone-950/12 shadow-[0_1px_2px_rgba(28,25,23,0.04)]",
+      dot: "bg-[#6b9980]",
+      ping: "bg-[#8ab59e]",
+      counter: "bg-stone-100 text-stone-700 ring-1 ring-inset ring-stone-950/10",
     },
     brand: {
       wrap: "bg-white text-[#9a3412] ring-1 ring-inset ring-[#c2410c]/25 shadow-[0_1px_2px_rgba(194,65,12,0.06)]",
@@ -76,8 +76,8 @@ export function StatusBadge({
     },
     dark: {
       wrap: "bg-[#1c1917] text-white ring-1 ring-inset ring-stone-900 shadow-[0_1px_2px_rgba(28,25,23,0.12)]",
-      dot: "bg-teal-400",
-      ping: "bg-teal-300",
+      dot: "bg-[#6b9980]",
+      ping: "bg-[#8ab59e]",
       counter: "bg-white/15 text-white ring-1 ring-inset ring-white/20",
     },
   };

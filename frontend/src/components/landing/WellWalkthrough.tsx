@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Droplets, ShieldCheck, KeyRound, Send } from "lucide-react";
+import { Droplets, ShieldCheck, KeyRound, Send } from "@/components/icons";
 
 interface StepConfig {
   id: string;
@@ -33,11 +33,11 @@ const STEPS: StepConfig[] = [
       { k: "Circuit", v: "deposit (ppv2-ceremony)" },
       { k: "Tier", v: "$25.00 USDT", accent: "terracotta" },
     ],
-    ringOuter: "rgba(45, 212, 191, 0.22)",
-    ringMid: "rgba(234, 88, 12, 0.34)",
-    ringInner: "rgba(45, 212, 191, 0.55)",
-    glow: "rgba(234, 88, 12, 0.16)",
-    icon: <KeyRound className="h-4 w-4 text-orange-400" />,
+    ringOuter: "rgba(184, 168, 152, 0.22)",
+    ringMid: "rgba(232, 112, 58, 0.34)",
+    ringInner: "rgba(184, 168, 152, 0.48)",
+    glow: "rgba(232, 112, 58, 0.14)",
+    icon: <KeyRound className="h-4 w-4 text-[#e8703a]" />,
   },
   {
     id: "asp",
@@ -52,11 +52,11 @@ const STEPS: StepConfig[] = [
       { k: "Note state", v: "ACTIVE (clean origin)", accent: "teal" },
       { k: "Link exposed", v: "None" },
     ],
-    ringOuter: "rgba(45, 212, 191, 0.3)",
-    ringMid: "rgba(52, 211, 153, 0.42)",
-    ringInner: "rgba(45, 212, 191, 0.65)",
-    glow: "rgba(45, 212, 191, 0.2)",
-    icon: <ShieldCheck className="h-4 w-4 text-teal-300" />,
+    ringOuter: "rgba(184, 168, 152, 0.26)",
+    ringMid: "rgba(107, 153, 128, 0.38)",
+    ringInner: "rgba(232, 112, 58, 0.42)",
+    glow: "rgba(184, 168, 152, 0.14)",
+    icon: <ShieldCheck className="h-4 w-4 text-[#6b9980]" />,
   },
   {
     id: "yield",
@@ -68,14 +68,14 @@ const STEPS: StepConfig[] = [
     panelTitle: "Principal stays withdrawable",
     rows: [
       { k: "Position", v: "$500.00 ppUSDT" },
-      { k: "Est. yield", v: "+$26.00 / yr (~5.2%)", accent: "teal" },
+      { k: "Est. yield", v: "+$26.00 / yr (~5.2%)", accent: "terracotta" },
       { k: "Principal", v: "Owned by patron" },
     ],
-    ringOuter: "rgba(94, 234, 212, 0.26)",
-    ringMid: "rgba(45, 212, 191, 0.46)",
-    ringInner: "rgba(234, 88, 12, 0.45)",
-    glow: "rgba(13, 148, 136, 0.24)",
-    icon: <Droplets className="h-4 w-4 text-teal-300" />,
+    ringOuter: "rgba(184, 168, 152, 0.24)",
+    ringMid: "rgba(232, 112, 58, 0.42)",
+    ringInner: "rgba(184, 168, 152, 0.5)",
+    glow: "rgba(194, 65, 12, 0.18)",
+    icon: <Droplets className="h-4 w-4 text-[#e8703a]" />,
   },
   {
     id: "claim",
@@ -90,11 +90,11 @@ const STEPS: StepConfig[] = [
       { k: "Destination", v: "Fresh 0 BNB wallet", accent: "teal" },
       { k: "Patron trace", v: "Zero link", accent: "terracotta" },
     ],
-    ringOuter: "rgba(234, 88, 12, 0.24)",
-    ringMid: "rgba(45, 212, 191, 0.42)",
-    ringInner: "rgba(52, 211, 153, 0.65)",
-    glow: "rgba(45, 212, 191, 0.22)",
-    icon: <Send className="h-4 w-4 text-emerald-300" />,
+    ringOuter: "rgba(232, 112, 58, 0.22)",
+    ringMid: "rgba(184, 168, 152, 0.36)",
+    ringInner: "rgba(232, 112, 58, 0.52)",
+    glow: "rgba(232, 112, 58, 0.15)",
+    icon: <Send className="h-4 w-4 text-[#e8703a]" />,
   },
 ];
 
@@ -120,12 +120,12 @@ export function WellWalkthrough() {
             transition={{ duration: 0.65, ease: WATER_EASE }}
             className="min-w-0 lg:col-span-6"
           >
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-teal-400/90">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-[#b8a898]">
               How the Well Works
             </p>
             <h2 className="mt-4 text-3xl font-semibold leading-[1.08] tracking-[-0.025em] text-[#f5f2ed] sm:text-5xl">
               From wallet{" "}
-              <span className="text-[#2dd4bf]">to quiet grant.</span>
+              <span className="text-[#e8703a]">to quiet grant.</span>
             </h2>
 
             <div className="mt-8 divide-y divide-white/[0.08] border-y border-white/[0.08]">
@@ -151,7 +151,7 @@ export function WellWalkthrough() {
                           damping: 32,
                         }}
                         aria-hidden="true"
-                        className="absolute inset-y-3 left-0 w-[2.5px] rounded-full bg-gradient-to-b from-[#ea580c] to-[#2dd4bf] shadow-[0_0_12px_rgba(45,212,191,0.55)]"
+                        className="absolute inset-y-3 left-0 w-[2.5px] rounded-full bg-gradient-to-b from-[#e8703a] to-[#b8a898] shadow-[0_0_10px_rgba(232,112,58,0.45)]"
                       />
                     ) : (
                       <span
@@ -161,7 +161,7 @@ export function WellWalkthrough() {
                     )}
                     <span
                       className={`mt-0.5 font-mono text-xs font-medium tabular-nums transition-colors ${
-                        active ? "text-[#2dd4bf]" : "text-stone-500"
+                        active ? "text-[#e8703a]" : "text-stone-500"
                       }`}
                     >
                       {step.num}
@@ -172,7 +172,7 @@ export function WellWalkthrough() {
                       </p>
                       <p
                         className={`mt-1 text-[13.5px] leading-relaxed transition-colors ${
-                          active ? "text-[#a9b7b5]" : "text-stone-500"
+                          active ? "text-[#b4a99d]" : "text-stone-500"
                         }`}
                       >
                         {step.summary}
@@ -223,7 +223,7 @@ export function WellWalkthrough() {
                     cx="210"
                     cy="14"
                     r="3.2"
-                    fill="#2dd4bf"
+                    fill="#b8a898"
                     fillOpacity="0.8"
                   />
                 </g>
@@ -266,8 +266,8 @@ export function WellWalkthrough() {
                 />
               </svg>
 
-              {/* Floating dark-glass proof panel */}
-              <div className="animate-float-gentle relative z-10 w-[86%] max-w-[300px] overflow-hidden rounded-2xl border border-white/15 bg-[#10181a]/90 p-4 shadow-[0_18px_50px_rgba(0,0,0,0.5)] backdrop-blur-md sm:p-5">
+              {/* Floating warm-basalt glass proof panel */}
+              <div className="animate-float-gentle relative z-10 w-[86%] max-w-[300px] overflow-hidden rounded-2xl border border-white/12 bg-[#1a1613]/92 p-4 shadow-[0_18px_50px_rgba(0,0,0,0.5)] backdrop-blur-md sm:p-5">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div
                     key={current.id}
@@ -297,9 +297,9 @@ export function WellWalkthrough() {
                           <dd
                             className={`min-w-0 truncate text-right font-medium ${
                               row.accent === "teal"
-                                ? "text-[#2dd4bf]"
+                                ? "text-[#a3c4b2]"
                                 : row.accent === "terracotta"
-                                  ? "text-orange-300"
+                                  ? "text-[#f09a6e]"
                                   : "text-stone-100"
                             }`}
                           >

@@ -6,7 +6,7 @@ import {
   CheckCircle2,
   Info,
   SlidersHorizontal,
-} from "lucide-react";
+} from "@/components/icons";
 
 export type CalloutTone = "warning" | "info" | "success" | "config";
 
@@ -52,8 +52,8 @@ export function Callout({
       icon: <AlertTriangle className="h-4 w-4" />,
     },
     success: {
-      rail: "bg-teal-600",
-      iconTile: "bg-teal-50 text-teal-700 ring-1 ring-inset ring-teal-600/25",
+      rail: "bg-[#6b9980]",
+      iconTile: "bg-stone-100 text-[#4f7761] ring-1 ring-inset ring-stone-950/10",
       icon: <CheckCircle2 className="h-4 w-4" />,
     },
     info: {

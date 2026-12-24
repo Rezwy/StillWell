@@ -5,7 +5,7 @@ import { use, useMemo, useState } from "react";
 import {
   ArrowLeft,
   Droplets,
-} from "lucide-react";
+} from "@/components/icons";
 import { useAccount } from "wagmi";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -239,10 +239,10 @@ export default function CampaignDetailPage({
                 )}
               </div>
               <div>
-                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-teal-800">
+                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-stone-500">
                   ppUSDT principal
                 </p>
-                <p className="mt-1.5 font-mono text-2xl font-semibold text-teal-800 tabular-nums">
+                <p className="mt-1.5 font-mono text-2xl font-semibold text-stone-900 tabular-nums">
                   {formatUsd(campaign.yieldPrincipalUsd)}
                 </p>
                 <p className="mt-0.5 text-[13px] text-stone-500">
@@ -271,15 +271,15 @@ export default function CampaignDetailPage({
               </div>
             )}
 
-            {/* Deep-Well Protection Callout (Option C signature contrast) */}
-            <div className="bg-dot-deep mt-8 overflow-hidden rounded-2xl border border-white/10 p-6 text-[#f5f2ed] shadow-[0_18px_48px_rgba(13,19,20,0.18)]">
-              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-teal-400">
+            {/* Deep-Well Protection Callout (Option 2 warm obsidian-espresso) */}
+            <div className="bg-dot-deep mt-8 overflow-hidden rounded-2xl border border-white/10 p-6 text-[#f5f2ed] shadow-[0_18px_48px_rgba(18,16,14,0.22)]">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#b8a898]">
                 Below the Surface
               </p>
               <h2 className="mt-2 font-display text-xl font-medium tracking-tight text-[#f5f2ed]">
                 How this campaign protects both sides
               </h2>
-              <ul className="mt-4 divide-y divide-white/[0.08] text-[14px] leading-relaxed text-[#b5c2c0]">
+              <ul className="mt-4 divide-y divide-white/[0.08] text-[14px] leading-relaxed text-[#b4a99d]">
                 <li className="py-3 first:pt-0">
                   Patrons fund using standard denominations ($10, $25, $50, $100,
                   $250) so deposit amounts meet BNB Chain minimums and do not
@@ -291,7 +291,7 @@ export default function CampaignDetailPage({
                 </li>
                 <li className="py-3 last:pb-0">
                   Recipients claim payouts through{" "}
-                  <code className="inline rounded-[5px] bg-white/10 px-1.5 py-0.5 font-mono text-xs text-teal-200 ring-1 ring-inset ring-white/15">
+                  <code className="inline rounded-[5px] bg-white/10 px-1.5 py-0.5 font-mono text-xs text-[#f09a6e] ring-1 ring-inset ring-white/15">
                     PrivacyPoolRelay
                   </code>{" "}
                   to a fresh 0 BNB wallet.
@@ -313,7 +313,7 @@ export default function CampaignDetailPage({
                   {
                     value: "yield",
                     label: "No-loss yield",
-                    icon: <Droplets className="h-3.5 w-3.5 text-teal-700" />,
+                    icon: <Droplets className="h-3.5 w-3.5 text-[#c2410c]" />,
                   },
                 ]}
               />
@@ -419,7 +419,7 @@ export default function CampaignDetailPage({
                 <div className="mt-5 space-y-4">
                   <p className="text-[13px] leading-relaxed text-stone-600">
                     Park USDT privately in{" "}
-                    <span className="font-mono font-medium text-teal-800">
+                    <span className="font-mono font-medium text-[#c2410c]">
                       ppUSDT
                     </span>{" "}
                     (Aave-backed yield shares). Route only the accrued yield to{" "}
@@ -441,7 +441,7 @@ export default function CampaignDetailPage({
                       step="10"
                       value={yieldPrincipal}
                       onChange={(e) => setYieldPrincipal(e.target.value)}
-                      className="no-spinner mt-1.5 w-full rounded-md border border-stone-200 px-3 py-2 font-mono text-[15px] text-stone-900 focus:border-teal-600 focus:outline-none tabular-nums"
+                      className="no-spinner mt-1.5 w-full rounded-md border border-stone-200 px-3 py-2 font-mono text-[15px] text-stone-900 focus:border-[#c2410c] focus:outline-none tabular-nums"
                     />
                   </div>
 
@@ -457,7 +457,7 @@ export default function CampaignDetailPage({
                           onClick={() => setYieldHorizonDays(days)}
                           className={`rounded-md border py-1.5 text-[13px] font-medium ${
                             yieldHorizonDays === days
-                              ? "border-teal-700 bg-teal-50 text-teal-900"
+                              ? "border-[#c2410c] bg-orange-50 text-[#9a3412]"
                               : "border-stone-200 text-stone-600 hover:bg-[#f7f6f4]"
                           }`}
                         >
@@ -467,12 +467,12 @@ export default function CampaignDetailPage({
                     </div>
                   </div>
 
-                  <div className="rounded-lg border border-teal-200 bg-teal-50/60 p-3.5">
+                  <div className="rounded-lg border border-stone-200 bg-[#faf9f7] p-3.5">
                     <div className="flex items-baseline justify-between">
-                      <span className="text-[13px] text-teal-900">
+                      <span className="text-[13px] text-stone-700">
                         Estimated routed yield
                       </span>
-                      <span className="font-mono text-xl font-semibold text-teal-900 tabular-nums">
+                      <span className="font-mono text-xl font-semibold text-[#c2410c] tabular-nums">
                         <NumberTicker
                           value={Number(projectedYield)}
                           decimals={2}
@@ -480,7 +480,7 @@ export default function CampaignDetailPage({
                         />
                       </span>
                     </div>
-                    <p className="mt-1 text-xs text-teal-800/80">
+                    <p className="mt-1 text-xs text-stone-500">
                       Principal stays {formatUsd(principalNumber)} USDT.
                       Illustrative ~{(ESTIMATED_AAVE_APY * 100).toFixed(1)}% APY.
                     </p>
@@ -489,7 +489,7 @@ export default function CampaignDetailPage({
                   <button
                     type="button"
                     onClick={handleYieldPledge}
-                    className="w-full rounded-xl bg-teal-700 px-4 py-2.5 text-[15px] font-semibold text-white shadow-[0_1px_2px_rgba(13,148,136,0.28),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all hover:bg-teal-800 active:scale-[0.99]"
+                    className="w-full rounded-xl bg-[#c2410c] px-4 py-2.5 text-[15px] font-semibold text-white shadow-[0_1px_2px_rgba(194,65,12,0.28),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all hover:bg-[#9a3412] active:scale-[0.99]"
                   >
                     Stake {principalNumber || 0} USDT into ppUSDT
                   </button>

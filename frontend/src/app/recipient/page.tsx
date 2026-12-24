@@ -9,7 +9,7 @@ import {
   Plus,
   ArrowUpRight,
   Send,
-} from "lucide-react";
+} from "@/components/icons";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PrivacyLeakageGuard } from "@/components/PrivacyLeakageGuard";
@@ -479,7 +479,7 @@ export default function RecipientDeskPage() {
                     action={
                       <Link
                         href={`/campaign/${createdSlug}`}
-                        className="inline-flex items-center gap-1 rounded-full bg-teal-700 px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-teal-800"
+                        className="inline-flex items-center gap-1 rounded-full bg-[#c2410c] px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-[#9a3412]"
                       >
                         Open campaign
                         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -497,15 +497,15 @@ export default function RecipientDeskPage() {
           <aside className="min-w-0 space-y-5 lg:col-span-5">
             <PrivacyLeakageGuard result={privacyResult} />
 
-            <div className="bg-dot-deep overflow-hidden rounded-2xl border border-white/10 p-5 text-[#f5f2ed] shadow-[0_18px_48px_rgba(13,19,20,0.18)] sm:p-6">
-              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-teal-400">
+            <div className="bg-dot-deep overflow-hidden rounded-2xl border border-white/10 p-5 text-[#f5f2ed] shadow-[0_18px_48px_rgba(18,16,14,0.22)] sm:p-6">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#b8a898]">
                 Clean Origin
               </p>
               <h3 className="mt-2 flex items-center gap-2 font-display text-lg font-medium text-[#f5f2ed]">
-                <ShieldCheck className="h-4 w-4 shrink-0 text-[#2dd4bf]" />
+                <ShieldCheck className="h-4 w-4 shrink-0 text-[#6b9980]" />
                 Why ASP clean-funds matter for grantees
               </h3>
-              <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#a9b7b5]">
+              <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#a89d91]">
                 Non-compliant mixers force nonprofits and open-source
                 maintainers to reject donations over exchange-freeze and
                 regulatory concerns. Privacy Pools v2 keeps donors private while

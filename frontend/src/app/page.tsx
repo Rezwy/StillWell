@@ -10,7 +10,7 @@ import {
   ArrowUp,
   Plus,
   ShieldCheck,
-} from "lucide-react";
+} from "@/components/icons";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { HeroAnnouncementPill } from "@/components/ui/HeroAnnouncementPill";
@@ -54,7 +54,7 @@ export default function HomePage() {
         {/* Very subtle concentric warm stone ambience behind hero */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-20 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(13,148,136,0.08)_0%,rgba(194,65,12,0.05)_42%,rgba(250,249,247,0)_72%)]"
+          className="pointer-events-none absolute -right-24 -top-20 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(194,65,12,0.07)_0%,rgba(120,113,108,0.05)_44%,rgba(250,249,247,0)_74%)]"
         />
 
         <div className="relative z-10 mx-auto max-w-6xl px-4 pt-12 pb-8 sm:px-6 sm:pt-18 sm:pb-12 lg:pt-22">
@@ -119,8 +119,8 @@ export default function HomePage() {
       {/* 2. THE WATERLINE — Transition into the Calm Deep Well */}
       <WaterlineTransition direction="dive" />
 
-      {/* 3. BELOW THE SURFACE — Deep Calm StillWell (#0d1314) */}
-      <section className="relative overflow-hidden bg-[#0d1314] text-[#f5f2ed]">
+      {/* 3. BELOW THE SURFACE — Deep Warm Espresso-Obsidian (#12100e) */}
+      <section className="relative overflow-hidden bg-[#12100e] text-[#f5f2ed]">
         <SurfaceWipeDemo />
         <WellWalkthrough />
       </section>
@@ -189,8 +189,8 @@ export default function HomePage() {
                         {campaign.category}
                       </span>
                       {campaign.aspVerified && (
-                        <span className="inline-flex items-center gap-1 text-xs font-medium text-teal-800">
-                          <ShieldCheck className="h-3.5 w-3.5 text-teal-600" />
+                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-600">
+                          <ShieldCheck className="h-3.5 w-3.5 text-[#6b9980]" />
                           ASP clean-funds
                         </span>
                       )}
@@ -216,8 +216,8 @@ export default function HomePage() {
                           </span>
                         )}
                       </div>
-                      <span className="inline-flex items-center gap-1 font-mono text-xs font-medium text-teal-800 tabular-nums">
-                        <Droplets className="h-3.5 w-3.5 text-teal-600" />
+                      <span className="inline-flex items-center gap-1 font-mono text-xs font-medium text-stone-700 tabular-nums">
+                        <Droplets className="h-3.5 w-3.5 text-[#c2410c]" />
                         {formatUsd(campaign.yieldPrincipalUsd)} ppUSDT
                       </span>
                     </div>
@@ -270,7 +270,7 @@ export default function HomePage() {
             <span className="relative flex items-center justify-center">
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute h-24 w-24 rounded-full bg-[radial-gradient(circle,rgba(194,65,12,0.12)_0%,rgba(13,148,136,0.08)_50%,transparent_72%)] transition-transform duration-500 group-hover:scale-125"
+                className="pointer-events-none absolute h-24 w-24 rounded-full bg-[radial-gradient(circle,rgba(194,65,12,0.12)_0%,rgba(120,113,108,0.08)_50%,transparent_72%)] transition-transform duration-500 group-hover:scale-125"
               />
               <Image
                 src={stillwellMark}

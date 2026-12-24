@@ -9,7 +9,7 @@ import {
   Loader2,
   AlertCircle,
   ExternalLink,
-} from "lucide-react";
+} from "@/components/icons";
 import type { ProofProgress, ProofStage } from "@/hooks/usePoolSession";
 import { BNB_DEPLOYMENT, BNB_EXTRA_CONTRACTS } from "@/lib/privacy-pools";
 import { SDK_PACKAGE_LABEL } from "@/lib/constants";
@@ -73,7 +73,7 @@ export function ZkProofStepper({
         progress.stage === "error"
           ? "ring-red-500/25"
           : progress.stage === "confirmed"
-            ? "ring-teal-600/25"
+            ? "ring-[#6b9980]/35"
             : "ring-stone-950/[0.08]"
       }`}
     >
@@ -87,7 +87,7 @@ export function ZkProofStepper({
       {progress.stage === "confirmed" && (
         <span
           aria-hidden="true"
-          className="absolute inset-y-3 left-0 w-[3px] rounded-r-full bg-teal-600"
+          className="absolute inset-y-3 left-0 w-[3px] rounded-r-full bg-[#6b9980]"
         />
       )}
 
@@ -112,7 +112,7 @@ export function ZkProofStepper({
             return (
               <li key={step.key} className="flex items-center gap-2 text-[13px]">
                 {done ? (
-                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-teal-600" />
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#6b9980]" />
                 ) : current ? (
                   <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-[#c2410c]" />
                 ) : (
@@ -152,7 +152,7 @@ export function ZkProofStepper({
             href={`https://bscscan.com/tx/${progress.txHash}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 inline-flex items-center gap-1 font-mono text-xs font-medium text-teal-700 hover:underline"
+            className="mt-2 inline-flex items-center gap-1 font-mono text-xs font-medium text-[#c2410c] hover:underline"
           >
             View on BscScan
             <ExternalLink className="h-3 w-3" />
@@ -227,7 +227,7 @@ function TechnicalProofDrawerContent({ progress }: { progress: ProofProgress }) 
       {progress.txHash && (
         <div className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
           <dt className="shrink-0 text-stone-500">Tx Hash</dt>
-          <dd className="min-w-0 text-teal-800" title={progress.txHash}>
+          <dd className="min-w-0 text-stone-800" title={progress.txHash}>
             {truncateAddress(progress.txHash, 8, 6)}
           </dd>
         </div>

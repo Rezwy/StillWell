@@ -28,7 +28,7 @@ export function BorderBeam({
         className="animate-border-spin absolute -inset-[100%]"
         style={{
           background:
-            "conic-gradient(from 0deg, transparent 0deg, transparent 250deg, #0d9488 300deg, #c2410c 340deg, transparent 360deg)",
+            "conic-gradient(from 0deg, transparent 0deg, transparent 250deg, #b8a898 300deg, #c2410c 340deg, transparent 360deg)",
         }}
       />
     </span>
