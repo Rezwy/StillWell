@@ -2,6 +2,7 @@
 
 > **Shielded Patronage & No-Loss Private Grants on BNB Chain**  
 > *"Fund public goods quietly. Keep your principal earning. Deliver ASP-verified clean funds."*  
+> **Live App:** [https://stillwell-orpin.vercel.app](https://stillwell-orpin.vercel.app)  
 > Built for **BNB Privacy Hackathon** — Track **Privacy Pools: Private Payments, Swaps, and Yield**
 
 ---
