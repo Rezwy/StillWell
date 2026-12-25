@@ -11,9 +11,7 @@ export type StatusBadgeTone =
   | "dark";
 
 /**
- * Origin UI / Coss UI-inspired structured status badge.
- * Replaces flat pastel blobs (`bg-teal-50`, `bg-stone-100`) with crisp
- * elevated capsules, inset rings, live status dots, and optional counter pills.
+ * Clean solid-fill status badge (zero harsh strokes, zero translucent borders).
  */
 export function StatusBadge({
   tone = "neutral",
@@ -42,43 +40,40 @@ export function StatusBadge({
     }
   > = {
     verified: {
-      wrap: "bg-white text-stone-800 ring-1 ring-inset ring-stone-950/12 shadow-[0_1px_2px_rgba(28,25,23,0.04)]",
-      dot: "bg-[#6b9980]",
-      ping: "bg-[#8ab59e]",
-      counter: "bg-stone-100 text-stone-700 ring-1 ring-inset ring-stone-950/10",
+      wrap: "bg-[#e6eee9] text-[#284a38]",
+      dot: "bg-[#4f7761]",
+      ping: "bg-[#6b9980]",
+      counter: "bg-[#d2e0d7] text-[#1f3b2c]",
     },
     brand: {
-      wrap: "bg-white text-[#9a3412] ring-1 ring-inset ring-[#c2410c]/25 shadow-[0_1px_2px_rgba(194,65,12,0.06)]",
+      wrap: "bg-[#f3dfd3] text-[#8c2d09]",
       dot: "bg-[#c2410c]",
-      ping: "bg-orange-400",
-      counter:
-        "bg-orange-50 text-[#9a3412] ring-1 ring-inset ring-[#c2410c]/20",
+      ping: "bg-[#e8703a]",
+      counter: "bg-[#c2410c] text-white",
     },
     warning: {
-      wrap: "bg-white text-amber-900 ring-1 ring-inset ring-amber-500/30 shadow-[0_1px_2px_rgba(217,119,6,0.06)]",
-      dot: "bg-amber-500",
-      ping: "bg-amber-400",
-      counter:
-        "bg-amber-50 text-amber-900 ring-1 ring-inset ring-amber-500/25",
+      wrap: "bg-[#f6e8cc] text-[#784908]",
+      dot: "bg-[#c77d0a]",
+      ping: "bg-[#e0a03a]",
+      counter: "bg-[#ead4a7] text-[#5e3804]",
     },
     danger: {
-      wrap: "bg-white text-red-900 ring-1 ring-inset ring-red-500/30 shadow-[0_1px_2px_rgba(220,38,38,0.06)]",
-      dot: "bg-red-600",
-      ping: "bg-red-400",
-      counter: "bg-red-50 text-red-900 ring-1 ring-inset ring-red-500/25",
+      wrap: "bg-[#f6dddd] text-[#872020]",
+      dot: "bg-[#b91c1c]",
+      ping: "bg-[#dc2626]",
+      counter: "bg-[#ecc4c4] text-[#6d1616]",
     },
     neutral: {
-      wrap: "bg-white text-stone-700 ring-1 ring-inset ring-stone-950/10 shadow-[0_1px_2px_rgba(28,25,23,0.03)]",
-      dot: "bg-stone-400",
-      ping: "bg-stone-300",
-      counter:
-        "bg-stone-100 text-stone-800 ring-1 ring-inset ring-stone-950/10",
+      wrap: "bg-[#eeebe6] text-stone-700",
+      dot: "bg-stone-500",
+      ping: "bg-stone-400",
+      counter: "bg-[#dfdbd4] text-stone-800",
     },
     dark: {
-      wrap: "bg-[#1c1917] text-white ring-1 ring-inset ring-stone-900 shadow-[0_1px_2px_rgba(28,25,23,0.12)]",
+      wrap: "bg-[#1c1917] text-white",
       dot: "bg-[#6b9980]",
       ping: "bg-[#8ab59e]",
-      counter: "bg-white/15 text-white ring-1 ring-inset ring-white/20",
+      counter: "bg-[#322d29] text-white",
     },
   };
 
@@ -86,7 +81,7 @@ export function StatusBadge({
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium leading-5 ${s.wrap} ${className}`}
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold leading-5 ${s.wrap} ${className}`}
     >
       {dot && (
         <span className="relative flex h-2 w-2 shrink-0">

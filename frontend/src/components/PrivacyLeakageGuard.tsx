@@ -32,7 +32,7 @@ export function PrivacyLeakageGuard({
             };
 
   return (
-    <div className="rounded-xl border border-stone-200 bg-white p-5 transition-colors duration-200">
+    <div className="rounded-xl bg-white p-5 shadow-[0_2px_12px_rgba(28,25,23,0.04)] transition-colors duration-200">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h3 className="font-sans text-[15px] font-semibold tracking-[-0.01em] text-stone-900">

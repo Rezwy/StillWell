@@ -171,7 +171,7 @@ export default function RecipientDeskPage() {
             {tab === "claim" ? (
               <form
                 onSubmit={handlePrepareClaim}
-                className="space-y-5 rounded-xl border border-stone-200 bg-white p-5 sm:p-6"
+                className="space-y-5 rounded-xl bg-white p-5 shadow-[0_2px_14px_rgba(28,25,23,0.04)] sm:p-6"
               >
                 <div className="flex flex-col items-start gap-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
                   <div>
@@ -237,7 +237,7 @@ export default function RecipientDeskPage() {
                         step="any"
                         value={withdrawAmount}
                         onChange={(e) => setWithdrawAmount(e.target.value)}
-                        className="no-spinner h-10 w-full rounded-lg border border-stone-300 pl-7 pr-12 font-mono text-[15px] text-stone-900 focus:border-[#c2410c] focus:outline-none focus:ring-2 focus:ring-[#c2410c]/15 tabular-nums"
+                        className="no-spinner h-10 w-full rounded-lg bg-[#f4f2ee] pl-7 pr-12 font-mono text-[15px] text-stone-900 transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#c2410c]/30 tabular-nums"
                       />
                       <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 font-mono text-xs font-medium text-stone-400">
                         USD
@@ -249,10 +249,10 @@ export default function RecipientDeskPage() {
                           key={tier}
                           type="button"
                           onClick={() => setWithdrawAmount(String(tier))}
-                          className={`rounded-lg border px-2.5 py-1.5 font-mono text-xs font-medium tabular-nums transition-colors ${
+                          className={`rounded-lg px-2.5 py-1.5 font-mono text-xs font-semibold tabular-nums transition-colors ${
                             withdrawAmount === String(tier)
-                              ? "border-[#c2410c] bg-[#c2410c]/[0.08] text-[#9a3412]"
-                              : "border-stone-200 text-stone-600 hover:bg-[#f7f6f4]"
+                              ? "bg-[#c2410c] text-white"
+                              : "bg-[#f2f0ec] text-stone-700 hover:bg-[#e6e2db]"
                           }`}
                         >
                           ${tier}
@@ -275,7 +275,7 @@ export default function RecipientDeskPage() {
                     value={freshAddress}
                     onChange={(e) => setFreshAddress(e.target.value)}
                     placeholder="0x..."
-                    className="mt-1.5 h-10 w-full rounded-lg border border-stone-300 px-3 font-mono text-[15px] text-stone-900 placeholder:text-stone-400 focus:border-[#c2410c] focus:outline-none"
+                    className="mt-1.5 h-10 w-full rounded-lg bg-[#f4f2ee] px-3 font-mono text-[15px] text-stone-900 placeholder:text-stone-400 transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#c2410c]/30"
                   />
                 </div>
 
@@ -339,7 +339,7 @@ export default function RecipientDeskPage() {
             ) : (
               <form
                 onSubmit={handleCreateCampaign}
-                className="space-y-4 rounded-xl border border-stone-200 bg-white p-5 sm:p-6"
+                className="space-y-4 rounded-xl bg-white p-5 shadow-[0_2px_14px_rgba(28,25,23,0.04)] sm:p-6"
               >
                 <h2 className="font-sans text-[17px] font-semibold tracking-[-0.01em] text-stone-900">
                   Publish a StillWell campaign
@@ -363,7 +363,7 @@ export default function RecipientDeskPage() {
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
                       placeholder="e.g. Open BNB RPC Health Monitor"
-                      className="mt-1.5 h-10 w-full rounded-lg border border-stone-300 px-3 text-[14px] text-stone-900 focus:border-[#c2410c] focus:outline-none"
+                      className="mt-1.5 h-10 w-full rounded-lg bg-[#f4f2ee] px-3 text-[14px] text-stone-900 transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#c2410c]/30"
                     />
                   </div>
                   <div>
@@ -379,7 +379,7 @@ export default function RecipientDeskPage() {
                       value={recipientLabel}
                       onChange={(e) => setRecipientLabel(e.target.value)}
                       placeholder="e.g. Node Watchers"
-                      className="mt-1.5 h-10 w-full rounded-lg border border-stone-300 px-3 text-[14px] text-stone-900 focus:border-[#c2410c] focus:outline-none"
+                      className="mt-1.5 h-10 w-full rounded-lg bg-[#f4f2ee] px-3 text-[14px] text-stone-900 transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#c2410c]/30"
                     />
                   </div>
                 </div>
@@ -414,7 +414,7 @@ export default function RecipientDeskPage() {
                       min="10"
                       value={targetUsd}
                       onChange={(e) => setTargetUsd(e.target.value)}
-                      className="no-spinner mt-1.5 h-10 w-full rounded-lg border border-stone-300 px-3 font-mono text-[15px] text-stone-900 focus:border-[#c2410c] focus:outline-none tabular-nums"
+                      className="no-spinner mt-1.5 h-10 w-full rounded-lg bg-[#f4f2ee] px-3 font-mono text-[15px] text-stone-900 transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#c2410c]/30 tabular-nums"
                     />
                   </div>
                 </div>
@@ -431,7 +431,7 @@ export default function RecipientDeskPage() {
                     value={campaignAddress}
                     onChange={(e) => setCampaignAddress(e.target.value)}
                     placeholder="0x..."
-                    className="mt-1.5 h-10 w-full rounded-lg border border-stone-300 px-3 font-mono text-[15px] text-stone-900 placeholder:text-stone-400 focus:border-[#c2410c] focus:outline-none"
+                    className="mt-1.5 h-10 w-full rounded-lg bg-[#f4f2ee] px-3 font-mono text-[15px] text-stone-900 placeholder:text-stone-400 transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#c2410c]/30"
                   />
                 </div>
 
@@ -448,7 +448,7 @@ export default function RecipientDeskPage() {
                     value={summary}
                     onChange={(e) => setSummary(e.target.value)}
                     placeholder="Explain what clean patronage will sustain."
-                    className="mt-1.5 h-10 w-full rounded-lg border border-stone-300 px-3 text-[14px] text-stone-900 focus:border-[#c2410c] focus:outline-none"
+                    className="mt-1.5 h-10 w-full rounded-lg bg-[#f4f2ee] px-3 text-[14px] text-stone-900 transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#c2410c]/30"
                   />
                 </div>
 
@@ -465,7 +465,7 @@ export default function RecipientDeskPage() {
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder="Share milestones, deliverables, or grant terms."
-                    className="mt-1.5 w-full rounded-lg border border-stone-300 px-3 py-2 text-[14px] text-stone-900 focus:border-[#c2410c] focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg bg-[#f4f2ee] px-3 py-2 text-[14px] text-stone-900 transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#c2410c]/30"
                   />
                 </div>
 
@@ -502,7 +502,7 @@ export default function RecipientDeskPage() {
             {tab === "claim" ? (
               <PrivacyLeakageGuard result={privacyResult} />
             ) : (
-              <div className="rounded-xl border border-stone-200 bg-white p-5">
+              <div className="rounded-xl bg-white p-5 shadow-[0_2px_14px_rgba(28,25,23,0.04)]">
                 <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-stone-500">
                   Live campaign preview
                 </p>

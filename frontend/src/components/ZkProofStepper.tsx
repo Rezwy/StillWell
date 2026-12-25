@@ -69,12 +69,12 @@ export function ZkProofStepper({
 
   return (
     <div
-      className={`relative w-full min-w-0 overflow-hidden rounded-xl bg-white p-4 shadow-[0_1px_3px_rgba(28,25,23,0.04)] ring-1 ${
+      className={`relative w-full min-w-0 overflow-hidden rounded-xl p-4 ${
         progress.stage === "error"
-          ? "ring-red-500/25"
+          ? "bg-[#f8ecec]"
           : progress.stage === "confirmed"
-            ? "ring-[#6b9980]/35"
-            : "ring-stone-950/[0.08]"
+            ? "bg-[#edf3ef]"
+            : "bg-[#f4f2ee]"
       }`}
     >
       <BorderBeam active={isWorking} />

@@ -94,7 +94,7 @@ export default function HomePage() {
                 </a>
                 <Link
                   href="/patron"
-                  className="inline-flex h-11 items-center justify-center rounded-lg border border-stone-300 bg-white px-5 text-[14px] font-semibold tracking-[-0.01em] text-stone-900 transition-colors duration-150 hover:border-stone-400 hover:bg-[#f7f6f4] active:scale-[0.985]"
+                  className="inline-flex h-11 items-center justify-center rounded-lg bg-[#eeebe6] px-5 text-[14px] font-semibold tracking-[-0.01em] text-stone-900 transition-colors duration-150 hover:bg-[#e3dfd8] active:scale-[0.985]"
                 >
                   Open Shielded Well
                 </Link>
@@ -181,7 +181,7 @@ export default function HomePage() {
                     delay: Math.min(idx * 0.06, 0.24),
                     ease: WATER_EASE,
                   }}
-                  className="group flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-white p-6 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-stone-300 hover:shadow-[0_16px_38px_rgba(28,25,23,0.08)]"
+                  className="group flex flex-col justify-between rounded-2xl bg-white p-6 shadow-[0_2px_14px_rgba(28,25,23,0.04)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_16px_38px_rgba(28,25,23,0.08)]"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">

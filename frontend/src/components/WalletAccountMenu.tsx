@@ -205,7 +205,7 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
         type="button"
         onClick={handleConnect}
         disabled={isPending}
-        className={`group inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-stone-300 bg-white px-4 text-[14px] font-semibold tracking-[-0.01em] text-stone-900 transition-colors duration-150 hover:border-stone-400 hover:bg-[#f7f6f4] active:scale-[0.985] disabled:opacity-60 ${
+        className={`group inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#1c1917] px-4 text-[14px] font-semibold tracking-[-0.01em] text-white transition-colors duration-150 hover:bg-[#322d29] active:scale-[0.985] disabled:opacity-60 ${
           mobile ? "h-11 w-full" : ""
         }`}
       >
@@ -219,17 +219,17 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
           />
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <Wallet className="h-3.5 w-3.5 text-stone-500 transition-colors group-hover:text-stone-900" />
+          <Wallet className="h-3.5 w-3.5 text-stone-300 transition-colors group-hover:text-white" />
           {isPending ? "Connecting…" : "Connect wallet"}
         </span>
-        <ArrowRight className="h-3.5 w-3.5 text-stone-400 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-stone-900" />
+        <ArrowRight className="h-3.5 w-3.5 text-stone-400 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-white" />
       </button>
     );
   }
 
   if (mobile) {
     return (
-      <div className="space-y-2.5 rounded-xl bg-[#f7f6f4] p-3 ring-1 ring-inset ring-stone-950/[0.08]">
+      <div className="space-y-2.5 rounded-xl bg-[#f4f2ee] p-3">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <span className="relative inline-flex shrink-0">
@@ -253,7 +253,7 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1 rounded-md bg-white px-2.5 py-1 text-xs font-medium text-stone-700 ring-1 ring-stone-950/10"
+            className="inline-flex items-center gap-1 rounded-md bg-white px-2.5 py-1 text-xs font-medium text-stone-700"
           >
             {copied ? (
               <>
@@ -282,7 +282,7 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
           <button
             type="button"
             onClick={() => disconnect()}
-            className="flex-1 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-red-700 ring-1 ring-red-500/20"
+            className="flex-1 rounded-lg bg-[#f6dddd] px-3 py-1.5 text-xs font-semibold text-[#872020]"
           >
             Disconnect
           </button>
@@ -298,9 +298,9 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
           <button
             type="button"
             onClick={() => switchChain({ chainId: TARGET_CHAIN_ID })}
-            className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-amber-400/60 bg-amber-50 px-3 text-[13px] font-semibold text-amber-900 transition-colors hover:bg-amber-100"
+            className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#f6e8cc] px-3 text-[13px] font-semibold text-[#784908] transition-colors hover:bg-[#edd9ad]"
           >
-            <AlertTriangle className="h-3.5 w-3.5 text-amber-600" />
+            <AlertTriangle className="h-3.5 w-3.5 text-[#c77d0a]" />
             Switch to BNB
           </button>
         )}
@@ -310,7 +310,7 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-haspopup="menu"
-          className="group inline-flex h-10 items-center gap-2.5 rounded-lg border border-stone-300 bg-white pl-2.5 pr-3 text-[14px] font-semibold text-stone-900 transition-colors duration-150 hover:border-stone-400 hover:bg-[#f7f6f4] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]/40"
+          className="group inline-flex h-10 items-center gap-2.5 rounded-lg bg-[#eeebe6] pl-2.5 pr-3 text-[14px] font-semibold text-stone-900 transition-colors duration-150 hover:bg-[#e4e0d8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]/40"
         >
           <span className="relative inline-flex shrink-0">
             <ChainIcon chainId={chainId} size={22} />
@@ -341,10 +341,10 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 5, scale: 0.97 }}
             transition={{ duration: 0.22, ease: WATER_EASE }}
-            className="absolute right-0 mt-2 w-72 origin-top-right overflow-hidden rounded-2xl bg-white p-2 ring-1 ring-stone-950/10 shadow-[0_12px_32px_rgba(28,25,23,0.12)]"
+            className="absolute right-0 mt-2 w-72 origin-top-right overflow-hidden rounded-2xl bg-white p-2 shadow-[0_16px_44px_rgba(28,25,23,0.14)]"
           >
             {/* Account Header Card */}
-            <div className="rounded-xl bg-[#f7f6f4] p-3 ring-1 ring-inset ring-stone-950/[0.05]">
+            <div className="rounded-xl bg-[#f4f2ee] p-3">
               <div className="flex items-center gap-2.5">
                 <span className="relative inline-flex shrink-0">
                   <ChainIcon chainId={chainId} size={34} />
@@ -369,7 +369,7 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-white px-2.5 py-1.5 text-xs font-medium text-stone-800 ring-1 ring-stone-950/10 transition-colors hover:bg-stone-50"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-white px-2.5 py-1.5 text-xs font-semibold text-stone-800 transition-colors hover:bg-[#e9e6e0]"
                 >
                   {copied ? (
                     <>
@@ -387,7 +387,7 @@ export function WalletAccountMenu({ mobile = false }: { mobile?: boolean }) {
                   href={`https://bscscan.com/address/${address}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-white px-2.5 py-1.5 text-xs font-medium text-stone-800 ring-1 ring-stone-950/10 transition-colors hover:bg-stone-50"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-white px-2.5 py-1.5 text-xs font-semibold text-stone-800 transition-colors hover:bg-[#e9e6e0]"
                 >
                   BscScan
                   <ExternalLink className="h-3 w-3 text-stone-500" />

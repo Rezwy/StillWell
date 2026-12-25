@@ -266,8 +266,8 @@ export function WellWalkthrough() {
                 />
               </svg>
 
-              {/* Floating warm-basalt glass proof panel */}
-              <div className="animate-float-gentle relative z-10 w-[86%] max-w-[300px] overflow-hidden rounded-2xl border border-white/12 bg-[#1a1613]/92 p-4 shadow-[0_18px_50px_rgba(0,0,0,0.5)] backdrop-blur-md sm:p-5">
+              {/* Floating warm-basalt solid proof panel */}
+              <div className="animate-float-gentle relative z-10 w-[86%] max-w-[300px] overflow-hidden rounded-2xl bg-[#1e1a16] p-5 shadow-[0_20px_56px_rgba(0,0,0,0.55)]">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div
                     key={current.id}

@@ -18,9 +18,7 @@ const SLIP_MODES: Array<{
 const WATER_EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
- * Interactive floating surface slip card for the Above-the-Surface hero.
- * Lets visitors flip between raw public exposure, shielded direct patronage,
- * and no-loss ppUSDT yield right above the waterline.
+ * Interactive floating surface slip card — clean solid surfaces with zero outline strokes.
  */
 export function HeroSlipCard() {
   const [mode, setMode] = useState<SlipMode>("exposed");
@@ -32,21 +30,9 @@ export function HeroSlipCard() {
       transition={{ duration: 0.7, delay: 0.14, ease: WATER_EASE }}
       className="relative mx-auto w-full max-w-[380px]"
     >
-      {/* Subtle concentric surface ripples around the floating slip */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-x-8 -bottom-7 top-10 flex items-end justify-center"
-      >
-        <div className="relative h-24 w-full max-w-[360px]">
-          <span className="animate-ripple-slow absolute inset-x-0 bottom-2 h-14 rounded-[100%] border border-stone-400/25" />
-          <span className="animate-ripple-slower absolute inset-x-6 bottom-0 h-16 rounded-[100%] border border-stone-400/20" />
-          <span className="animate-ripple-slow absolute inset-x-12 bottom-3 h-10 rounded-[100%] border border-[#c2410c]/20" />
-        </div>
-      </div>
-
-      <div className="animate-float-gentle relative overflow-hidden rounded-2xl bg-white/95 p-5 shadow-[0_18px_48px_rgba(28,25,23,0.08)] ring-1 ring-stone-950/[0.08] backdrop-blur-sm transition-shadow duration-300 hover:shadow-[0_24px_60px_rgba(28,25,23,0.12)]">
+      <div className="animate-float-gentle relative overflow-hidden rounded-2xl bg-white p-5 shadow-[0_18px_48px_rgba(28,25,23,0.08)] transition-shadow duration-300 hover:shadow-[0_24px_60px_rgba(28,25,23,0.12)]">
         {/* Card top switcher */}
-        <div className="flex items-center justify-between gap-2 border-b border-stone-100 pb-3">
+        <div className="flex items-center justify-between gap-2 pb-3.5">
           <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-stone-500">
             {mode === "exposed"
               ? "Public BscScan"
@@ -58,7 +44,7 @@ export function HeroSlipCard() {
           <div
             role="tablist"
             aria-label="Hero preview mode"
-            className="inline-flex rounded-full bg-[#f7f6f4] p-0.5 ring-1 ring-inset ring-stone-950/[0.06]"
+            className="inline-flex rounded-lg bg-[#eeebe6] p-0.5"
           >
             {SLIP_MODES.map((item) => {
               const active = mode === item.id;
@@ -69,10 +55,10 @@ export function HeroSlipCard() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setMode(item.id)}
-                  className={`relative rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                  className={`relative rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                     active
                       ? "text-stone-950"
-                      : "text-stone-500 hover:text-stone-800"
+                      : "text-stone-500 hover:text-stone-900"
                   }`}
                 >
                   {active && (
@@ -83,7 +69,7 @@ export function HeroSlipCard() {
                         stiffness: 430,
                         damping: 32,
                       }}
-                      className="absolute inset-0 rounded-full bg-white shadow-2xs ring-1 ring-stone-950/[0.08]"
+                      className="absolute inset-0 rounded-md bg-white shadow-[0_1px_2px_rgba(28,25,23,0.08)]"
                     />
                   )}
                   <span className="relative z-10">{item.label}</span>
@@ -94,7 +80,7 @@ export function HeroSlipCard() {
         </div>
 
         {/* Dynamic preview body */}
-        <div className="mt-4 min-h-[152px]">
+        <div className="min-h-[156px]">
           <AnimatePresence mode="wait" initial={false}>
             {mode === "exposed" && (
               <motion.div
@@ -114,26 +100,26 @@ export function HeroSlipCard() {
                       Direct ERC-20 transfer
                     </p>
                   </div>
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-orange-50 px-2 py-0.5 text-[11px] font-semibold text-[#9a3412] ring-1 ring-inset ring-[#c2410c]/20">
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#c2410c] px-2.5 py-0.5 text-[11px] font-semibold text-white">
                     <Eye className="h-3 w-3" />
                     Exposed
                   </span>
                 </div>
 
-                <div className="space-y-2 rounded-xl bg-[#faf9f7] p-3 font-mono text-xs tabular-nums ring-1 ring-inset ring-stone-950/[0.05]">
+                <div className="space-y-2 rounded-xl bg-[#f4f2ee] p-3.5 font-mono text-xs tabular-nums">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-stone-500">Amount</span>
                     <span className="font-medium text-stone-900">
                       $100.00 USDT
                     </span>
                   </div>
-                  <div className="flex items-center justify-between gap-2 border-t border-stone-200/70 pt-2">
+                  <div className="flex items-center justify-between gap-2 border-t border-stone-200 pt-2">
                     <span className="text-stone-500">Sender balance</span>
                     <span className="font-medium text-[#9a3412]">
                       $42,810 visible
                     </span>
                   </div>
-                  <div className="flex items-center justify-between gap-2 border-t border-stone-200/70 pt-2">
+                  <div className="flex items-center justify-between gap-2 border-t border-stone-200 pt-2">
                     <span className="text-stone-500">Identity link</span>
                     <span className="text-stone-700">Permanent on-chain</span>
                   </div>
@@ -159,22 +145,22 @@ export function HeroSlipCard() {
                       Routed via PoolVault + Relay
                     </p>
                   </div>
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-stone-100 px-2 py-0.5 text-[11px] font-semibold text-stone-700 ring-1 ring-inset ring-stone-950/10">
-                    <ShieldCheck className="h-3 w-3 text-[#6b9980]" />
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#e6eee9] px-2.5 py-0.5 text-[11px] font-semibold text-[#284a38]">
+                    <ShieldCheck className="h-3 w-3" />
                     ASP clean
                   </span>
                 </div>
 
-                <div className="space-y-2 rounded-xl bg-[#faf9f7] p-3 font-mono text-xs tabular-nums ring-1 ring-inset ring-stone-950/[0.05]">
+                <div className="space-y-2 rounded-xl bg-[#f4f2ee] p-3.5 font-mono text-xs tabular-nums">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-stone-500">Patron wallet</span>
                     <span className="font-medium text-stone-900">Hidden</span>
                   </div>
-                  <div className="flex items-center justify-between gap-2 border-t border-stone-200/70 pt-2">
+                  <div className="flex items-center justify-between gap-2 border-t border-stone-200 pt-2">
                     <span className="text-stone-500">Commitment</span>
                     <span className="text-stone-900">0x4f9a…e8c2</span>
                   </div>
-                  <div className="flex items-center justify-between gap-2 border-t border-stone-200/70 pt-2">
+                  <div className="flex items-center justify-between gap-2 border-t border-stone-200 pt-2">
                     <span className="text-stone-500">Recipient gas</span>
                     <span className="text-stone-700">0 BNB claim</span>
                   </div>
@@ -200,26 +186,26 @@ export function HeroSlipCard() {
                       Aave-backed shielded principal
                     </p>
                   </div>
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-orange-50 px-2 py-0.5 text-[11px] font-semibold text-[#9a3412] ring-1 ring-inset ring-[#c2410c]/20">
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#f3dfd3] px-2.5 py-0.5 text-[11px] font-semibold text-[#8c2d09]">
                     <Droplets className="h-3 w-3" />
                     No-loss
                   </span>
                 </div>
 
-                <div className="space-y-2 rounded-xl bg-[#faf9f7] p-3 font-mono text-xs tabular-nums ring-1 ring-inset ring-stone-950/[0.05]">
+                <div className="space-y-2 rounded-xl bg-[#f4f2ee] p-3.5 font-mono text-xs tabular-nums">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-stone-500">Principal parked</span>
                     <span className="font-medium text-stone-900">
                       $500.00 USDT
                     </span>
                   </div>
-                  <div className="flex items-center justify-between gap-2 border-t border-stone-200/70 pt-2">
+                  <div className="flex items-center justify-between gap-2 border-t border-stone-200 pt-2">
                     <span className="text-stone-500">Routed yield / yr</span>
-                    <span className="font-medium text-[#c2410c]">
+                    <span className="font-medium text-[#9a3412]">
                       +$26.00 est.
                     </span>
                   </div>
-                  <div className="flex items-center justify-between gap-2 border-t border-stone-200/70 pt-2">
+                  <div className="flex items-center justify-between gap-2 border-t border-stone-200 pt-2">
                     <span className="text-stone-500">Ownership</span>
                     <span className="text-stone-700">Withdrawable anytime</span>
                   </div>

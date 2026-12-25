@@ -83,7 +83,7 @@ export default function CampaignDetailPage({
           </p>
           <Link
             href="/"
-            className="mt-6 inline-flex h-10 items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-4 text-[14px] font-semibold text-stone-900 transition-colors hover:bg-[#f7f6f4]"
+            className="mt-6 inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#eeebe6] px-4 text-[14px] font-semibold text-stone-900 transition-colors hover:bg-[#e3dfd8]"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Explore
@@ -291,7 +291,7 @@ export default function CampaignDetailPage({
                 </li>
                 <li className="py-3 last:pb-0">
                   Recipients claim payouts through{" "}
-                  <code className="inline rounded-[5px] bg-white px-1.5 py-0.5 font-mono text-xs text-stone-800 ring-1 ring-inset ring-stone-200">
+                  <code className="inline rounded-[5px] bg-[#e9e6e0] px-1.5 py-0.5 font-mono text-xs text-stone-900">
                     PrivacyPoolRelay
                   </code>{" "}
                   to a fresh 0 BNB wallet.
@@ -302,7 +302,7 @@ export default function CampaignDetailPage({
 
           {/* Right: Dual Patronage Box */}
           <aside className="min-w-0 lg:col-span-5">
-            <div className="rounded-xl border border-stone-200 bg-white p-5 sm:p-6 lg:sticky lg:top-24">
+            <div className="rounded-xl bg-white p-5 shadow-[0_2px_14px_rgba(28,25,23,0.04)] sm:p-6 lg:sticky lg:top-24">
               <SlidingTabs
                 layoutId="campaign-patronage-mode"
                 fullWidth
@@ -364,10 +364,10 @@ export default function CampaignDetailPage({
                               setSelectedTier(tier);
                               setCustomAmount("");
                             }}
-                            className={`h-10 rounded-lg border px-1 font-mono text-xs font-medium tabular-nums transition-colors sm:text-[13px] ${
+                            className={`h-10 rounded-lg px-1 font-mono text-xs font-semibold tabular-nums transition-colors sm:text-[13px] ${
                               active
-                                ? "border-[#c2410c] bg-[#c2410c]/[0.08] text-[#9a3412]"
-                                : "border-stone-200 text-stone-700 hover:bg-[#f7f6f4]"
+                                ? "bg-[#c2410c] text-white"
+                                : "bg-[#f2f0ec] text-stone-700 hover:bg-[#e6e2db]"
                             }`}
                           >
                             ${tier}
@@ -387,7 +387,7 @@ export default function CampaignDetailPage({
                         value={customAmount}
                         onChange={(e) => setCustomAmount(e.target.value)}
                         placeholder="Custom amount"
-                        className="no-spinner h-10 w-full rounded-lg border border-stone-300 pl-7 pr-12 font-mono text-[15px] text-stone-900 placeholder:text-stone-400 focus:border-[#c2410c] focus:outline-none focus:ring-2 focus:ring-[#c2410c]/15 tabular-nums"
+                        className="no-spinner h-10 w-full rounded-lg bg-[#f4f2ee] pl-7 pr-12 font-mono text-[15px] text-stone-900 placeholder:text-stone-400 transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#c2410c]/30 tabular-nums"
                       />
                       <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 font-mono text-xs font-medium text-stone-400">
                         USD
@@ -441,7 +441,7 @@ export default function CampaignDetailPage({
                       step="10"
                       value={yieldPrincipal}
                       onChange={(e) => setYieldPrincipal(e.target.value)}
-                      className="no-spinner mt-1.5 h-10 w-full rounded-lg border border-stone-300 px-3 font-mono text-[15px] text-stone-900 focus:border-[#c2410c] focus:outline-none tabular-nums"
+                      className="no-spinner mt-1.5 h-10 w-full rounded-lg bg-[#f4f2ee] px-3 font-mono text-[15px] text-stone-900 transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#c2410c]/30 tabular-nums"
                     />
                   </div>
 
@@ -455,10 +455,10 @@ export default function CampaignDetailPage({
                           key={days}
                           type="button"
                           onClick={() => setYieldHorizonDays(days)}
-                          className={`h-10 rounded-lg border text-[13px] font-semibold transition-colors ${
+                          className={`h-10 rounded-lg text-[13px] font-semibold transition-colors ${
                             yieldHorizonDays === days
-                              ? "border-[#c2410c] bg-[#c2410c]/[0.08] text-[#9a3412]"
-                              : "border-stone-200 text-stone-600 hover:bg-[#f7f6f4]"
+                              ? "bg-[#c2410c] text-white"
+                              : "bg-[#f2f0ec] text-stone-700 hover:bg-[#e6e2db]"
                           }`}
                         >
                           {days === 365 ? "1 year" : `${days} days`}

@@ -61,8 +61,8 @@ export function Select<T extends string>({
         aria-controls={id ? `${id}-listbox` : undefined}
         aria-label={ariaLabel}
         onClick={() => setOpen((v) => !v)}
-        className={`flex w-full items-center justify-between gap-2 rounded-lg border bg-white px-3 py-2 text-left text-[15px] font-medium text-stone-900 shadow-2xs transition-colors focus:outline-none focus:ring-2 focus:ring-orange-700/15 ${
-          open ? "border-[#c2410c]" : "border-stone-200 hover:border-stone-300"
+        className={`flex h-10 w-full items-center justify-between gap-2 rounded-lg bg-[#f4f2ee] px-3 text-left text-[14px] font-medium text-stone-900 transition-colors focus:outline-none focus:ring-2 focus:ring-[#c2410c]/30 ${
+          open ? "bg-white ring-2 ring-[#c2410c]/30" : "hover:bg-[#ebe7e0]"
         }`}
       >
         <span className="min-w-0 truncate">{selected?.label}</span>
@@ -82,7 +82,7 @@ export function Select<T extends string>({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 3, scale: 0.98 }}
             transition={{ duration: 0.12, ease: "easeOut" }}
-            className="absolute left-0 right-0 z-30 mt-1.5 overflow-hidden rounded-xl bg-white p-1 ring-1 ring-stone-950/10 shadow-[0_10px_28px_rgba(28,25,23,0.12)]"
+            className="absolute left-0 right-0 z-30 mt-1.5 overflow-hidden rounded-xl bg-white p-1 shadow-[0_14px_34px_rgba(28,25,23,0.14)]"
           >
             {options.map((opt) => {
               const active = opt.value === value;

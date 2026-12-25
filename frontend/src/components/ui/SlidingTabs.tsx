@@ -10,7 +10,7 @@ export interface SlidingTabOption<T extends string> {
 }
 
 /**
- * Motion Primitives-inspired sliding pill segmented control using shared `layoutId`.
+ * Solid stroke-free sliding segmented control using shared `layoutId`.
  */
 export function SlidingTabs<T extends string>({
   options,
@@ -34,7 +34,7 @@ export function SlidingTabs<T extends string>({
   return (
     <div
       role="tablist"
-      className={`max-w-full rounded-lg border border-stone-200 bg-[#f7f6f4] p-0.5 ${
+      className={`max-w-full rounded-lg bg-[#eeebe6] p-1 ${
         fullWidth
           ? "grid w-full"
           : wrap
@@ -56,11 +56,11 @@ export function SlidingTabs<T extends string>({
             role="tab"
             aria-selected={active}
             onClick={() => onChange(option.value)}
-            className={`relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-700/40 sm:px-3.5 ${
+            className={`relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-1.5 text-[13px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]/40 sm:px-3.5 ${
               active
                 ? variant === "dark"
                   ? "text-white"
-                  : "text-stone-900"
+                  : "text-stone-950"
                 : "text-stone-600 hover:text-stone-900"
             }`}
           >
@@ -70,8 +70,8 @@ export function SlidingTabs<T extends string>({
                 transition={{ type: "spring", stiffness: 420, damping: 34 }}
                 className={`absolute inset-0 rounded-md ${
                   variant === "dark"
-                    ? "bg-stone-900"
-                    : "bg-white shadow-xs ring-1 ring-stone-200/70"
+                    ? "bg-[#1c1917]"
+                    : "bg-white shadow-[0_1px_2px_rgba(28,25,23,0.08)]"
                 }`}
               />
             )}
