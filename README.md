@@ -11,7 +11,7 @@
 
 **StillWell** lets patrons fund open-source maintainers, independent researchers, and public-goods initiatives on **BNB Chain** without exposing their primary wallet balance or transaction history on BscScan.
 
-Designed around the **Above & Below** metaphor (warm alabaster `#faf9f7` above the surface, deep calm well `#0d1314` below the waterline) with Warm Humanist typography (**Fraunces**, **Source Sans 3**, **DM Mono**), StillWell combines five **0xbow Privacy Pools v2 SDK** (`@0xbow/privacy-pools-v2-sdk@1.1.0`) capabilities in one cohesive product:
+Designed around the **Above & Below** metaphor (warm alabaster `#faf9f7` above the surface, warm espresso-obsidian `#12100e` below the waterline, and warm terracotta `#c2410c` accents) with editorial typography (**Fraunces**, **Plus Jakarta Sans**, **DM Mono**), StillWell combines five **0xbow Privacy Pools v2 SDK** (`@0xbow/privacy-pools-v2-sdk@1.1.0`) capabilities in one cohesive product:
 
 1. **Shielded Deposits (`PoolVault` / `Entrypoint`)** — Shield `BNB` (min `0.02 BNB`), `FDUSD` (min `10 FDUSD`), or `USDT` (automatically routed as `ppUSDT`, min `10 shares`) using client-side Groth16 proofs (`ppv2-ceremony` circuits).
 2. **No-Loss Yield Patronage (`ppUSDT`)** — Park principal privately inside Aave v3-backed `ppUSDT` shares via `PPRouter` and withdraw principal anytime (`withdrawPrincipalPpUsdt`) while routing yield to campaigns.
@@ -25,10 +25,10 @@ Designed around the **Above & Below** metaphor (warm alabaster `#faf9f7` above t
 
 | Route | Purpose |
 | :--- | :--- |
-| `/` | **Above & Below** landing page: interactive hero slip (`BscScan` / `Direct` / `ppUSDT`), **Waterline** wave transition into the deep well, **“Drag the droplet”** surface wipe (`SurfaceWipeDemo`, responsive toggle on mobile), privacy & leakage matrix, 4-step **Concentric Well Walkthrough** (`WellWalkthrough`), filterable campaign catalog, and monogram sign-off. |
-| `/campaign/[slug]` | Campaign detail + deep-well protection summary + **Dual Patronage Box** (*Direct Gift* with standard privacy tiers `$10/$25/$50/$100/$250` & `RelaySwaps`, plus *No-Loss Yield `ppUSDT`* simulator & pledge). |
-| `/patron` | *My Shielded Well*: EIP-712 deterministic key derivation, `PoolSession` lifecycle, deep-well `ASP active notes` tracker, deposits (`USDT` auto-routed via `PPRouter`), `RelaySwaps`, archive RPC notice, and deep-well **XChaCha20-Poly1305 + scrypt** encrypted backup/restore vault. |
-| `/recipient` | *Recipient Desk*: **Relayed Withdrawal (`PrivacyPoolRelay`)** form with custom accessible `Select` dropdowns, real-time **Privacy Leakage Guard** risk score (`0–100`), clean-origin deep-well guide, and lightweight campaign creator. |
+| `/` | **Above & Below** landing page: interactive hero slip (`BscScan` / `Direct` / `ppUSDT`), animated multi-layer **Waterline** wave transition into the deep well, fluid spring **“Drag the droplet”** surface wipe (`SurfaceWipeDemo`, responsive toggle on mobile), privacy & leakage matrix, 4-step **Concentric Well Walkthrough** (`WellWalkthrough`), filterable campaign catalog, and compact return-to-top sign-off. |
+| `/campaign/[slug]` | Campaign detail + calm protection summary + **Dual Patronage Box** (*Direct Gift* with standard privacy tiers `$10/$25/$50/$100/$250` & `RelaySwaps`, plus *No-Loss Yield `ppUSDT`* simulator & pledge). |
+| `/patron` | *My Shielded Well*: EIP-712 deterministic key derivation, `PoolSession` lifecycle, open hairline metric strip, `ASP active notes` tracker, deposits (`USDT` auto-routed via `PPRouter`), `RelaySwaps`, archive RPC notice, and **XChaCha20-Poly1305 + scrypt** encrypted backup/restore vault. |
+| `/recipient` | *Recipient Desk*: **Relayed Withdrawal (`PrivacyPoolRelay`)** form with custom accessible `Select` dropdowns, real-time **Privacy Leakage Guard** risk score (`0–100`, honest `Pending` state when incomplete), and a lightweight campaign creator with **Live campaign preview** & ASP listing rules. |
 
 Every privacy action surfaces a **3-stage progress stepper** (`Generating Groth16 proof (local)` → `Checking ASP approved root` → `Confirmed on BNB Chain`) plus an expandable **Technical proof details** drawer for judges.
 
